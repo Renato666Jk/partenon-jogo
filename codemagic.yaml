@@ -31,6 +31,27 @@ workflows:
           xml = xml.replace('android:label="partenon_jogo"', 'android:label="Partenon"')
           path.write_text(xml, encoding="utf-8")
           PY
+      - name: Desativar lint vital do release (bug Java no webview_flutter_android)
+        script: |
+          python3 - <<'PY'
+          import pathlib
+          kts = pathlib.Path("android/app/build.gradle.kts")
+          groovy = pathlib.Path("android/app/build.gradle")
+          if kts.exists():
+              text = kts.read_text(encoding="utf-8")
+              if "checkReleaseBuilds" not in text:
+                  text += "\nandroid {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n}\n"
+                  kts.write_text(text, encoding="utf-8")
+              print("lint desativado em", kts)
+          elif groovy.exists():
+              text = groovy.read_text(encoding="utf-8")
+              if "checkReleaseBuilds" not in text:
+                  text += "\nandroid {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n}\n"
+                  groovy.write_text(text, encoding="utf-8")
+              print("lint desativado em", groovy)
+          else:
+              raise SystemExit("build.gradle(.kts) nao encontrado")
+          PY
       - name: Dependências
         script: flutter pub get
       - name: Análise estática
