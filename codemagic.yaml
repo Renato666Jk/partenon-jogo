@@ -1,0 +1,43 @@
+workflows:
+  android-debug:
+    name: Partenon Jogo - APK release arm64
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Gerar pastas nativas preservando o código
+        script: |
+          cp -r lib /tmp/lib_backup
+          cp pubspec.yaml /tmp/pubspec_backup.yaml
+          cp analysis_options.yaml /tmp/analysis_backup.yaml
+          cp -r test /tmp/test_backup
+          cp -r assets /tmp/assets_backup
+          flutter create . --platforms=android --project-name partenon_jogo --org br.com.partenon
+          rm -rf lib test assets
+          mv /tmp/lib_backup lib
+          mv /tmp/test_backup test
+          mv /tmp/assets_backup assets
+          cp /tmp/pubspec_backup.yaml pubspec.yaml
+          cp /tmp/analysis_backup.yaml analysis_options.yaml
+      - name: Ajustar AndroidManifest
+        script: |
+          python3 - <<'PY'
+          import pathlib
+          path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          xml = path.read_text(encoding="utf-8")
+          if "android.permission.INTERNET" not in xml:
+              xml = xml.replace("<application", '<uses-permission android:name="android.permission.INTERNET"/>\n    <application', 1)
+          xml = xml.replace('android:label="partenon_jogo"', 'android:label="Partenon"')
+          path.write_text(xml, encoding="utf-8")
+          PY
+      - name: Dependências
+        script: flutter pub get
+      - name: Análise estática
+        script: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Testes
+        script: flutter test
+      - name: Compilar APK release arm64
+        script: flutter build apk --release --split-per-abi --target-platform android-arm64
+    artifacts:
+      - build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
