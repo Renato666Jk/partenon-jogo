@@ -180,6 +180,61 @@ canvas{position:fixed;inset:0;left:0;top:0;transform:none;width:100vw;height:100
 .mapPreview>img{width:44%;height:118px;max-height:118px}
 .mapNode .mapLabel{font-size:9px}
 }
+
+/* v57: mapa NOVO — lista de cards grandes rolaveis (sem miniaturas) */
+#modal:has(.journeyList){padding:0;align-items:stretch;justify-content:stretch}
+.card:has(.journeyList){width:100%;max-width:none;height:100dvh;height:100svh;max-height:100svh;border-radius:0;padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.journeyHead{flex:none;padding:14px 16px 10px;background:linear-gradient(135deg,#7a4a21,#a86a2c);color:#fff7e6;box-shadow:0 3px 12px rgba(0,0,0,.35);z-index:2}
+.journeyHead h2{margin:0;font-size:26px;line-height:1.15}
+.journeySub{margin:5px 0 0;font-size:15.5px;line-height:1.35}
+.journeySub small{display:block;margin-top:2px;font-size:13.5px;opacity:.92}
+.journeyList{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px;display:grid;grid-template-columns:1fr;gap:14px;align-content:start;background:#f3e2bb}
+.journeyItem{min-width:0}
+.card button.journeyCard{display:grid;grid-template-columns:minmax(150px,44%) 1fr;width:100%;margin:0;padding:0;overflow:hidden;text-align:left;background:#fff8e6;color:#3a2818;border:3px solid #c9a86a;border-radius:16px;box-shadow:0 4px 14px rgba(58,40,24,.25);font-weight:400}
+.card button.journeyCard:active{transform:none}
+.journeyPhoto{position:relative;min-height:168px;background:#2b1c10}
+.journeyPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.journeyNum{position:absolute;top:8px;left:8px;min-width:34px;height:34px;padding:0 7px;border-radius:999px;background:rgba(58,40,24,.92);color:#ffe2a0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;border:2px solid #ffe2a0;z-index:2}
+.journeyBody{padding:13px 14px;min-width:0;display:flex;flex-direction:column;gap:7px;justify-content:center}
+.journeyTitle{font-size:20px;line-height:1.18;font-weight:900}
+.journeyStatus{align-self:flex-start;font-size:13.5px;font-weight:900;line-height:1;padding:7px 10px;border-radius:999px;background:#e8ddc8;color:#5c4630}
+.journeyCard.done{border-color:#3f9e4d}.journeyCard.done .journeyStatus{background:#dff3e2;color:#1f6b2d}
+.journeyCard.current{border-color:#e8a020;box-shadow:0 0 0 4px rgba(232,160,32,.45),0 5px 16px rgba(58,40,24,.35)}
+.journeyCard.current .journeyStatus{background:#ffe9b8;color:#7a4a00}
+.journeyCard.future .journeyPhoto img{filter:saturate(.82)}
+.journeyStars{font-size:19px;line-height:1;letter-spacing:2px;color:#b97a25;min-height:19px}
+.journeyStars .noStars{font-size:13.5px;letter-spacing:0;color:#8a7558;font-weight:700}
+.journeyMedal{font-size:14.5px;line-height:1.3;font-weight:700;color:#6b4d2c}
+.journeyHeroRow{display:flex;align-items:center;gap:10px;margin-top:2px;background:#fff0cd;border:2px solid #e8bd72;border-radius:12px;padding:6px 10px 6px 6px}
+.journeyHeroRow img{height:54px;width:auto;max-width:54px;object-fit:contain;display:block;flex:none}
+.journeyHeroRow b{font-size:15.5px;line-height:1.25}
+.card button.journeyCard.selected{outline:4px solid #7a4a21;outline-offset:-4px}
+.journeyPreview{display:none;margin-top:8px;border:3px solid #7a4a21;border-radius:16px;background:#fff8e6;padding:14px;box-shadow:0 4px 14px rgba(58,40,24,.25)}
+.journeyPreview.open{display:block}
+.journeyPreview img{width:100%;height:210px;object-fit:cover;object-position:center;border-radius:12px;display:block;background:#2b1c10}
+.journeyPreview h3{margin:12px 0 6px;font-size:21px;line-height:1.2}
+.journeyPreview p{margin:6px 0;font-size:16px;line-height:1.45}
+.journeyFoot{flex:none;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff4dc;border-top:3px solid #c48a26;box-shadow:0 -4px 14px rgba(0,0,0,.22);z-index:2}
+.card .journeyFoot button{flex:1;width:auto;margin:0;padding:14px 8px;font-size:16.5px}
+.card .journeyFoot button.goNext{flex:1.35}
+@media (orientation:landscape){
+.journeyHead{padding:9px 16px 7px}.journeyHead h2{font-size:22px}.journeySub{font-size:14px}.journeySub small{display:inline;margin-left:8px;font-size:13px}
+.journeyList{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px}
+.card button.journeyCard{grid-template-columns:minmax(150px,42%) 1fr}
+.journeyPhoto{min-height:150px}
+.journeyTitle{font-size:18.5px}
+.journeyPreview img{height:180px}
+.journeyFoot{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.card .journeyFoot button{padding:11px 8px}
+}
+@media (orientation:portrait) and (max-width:430px){
+.card button.journeyCard{grid-template-columns:42% 1fr}
+.journeyPhoto{min-height:154px}
+.journeyBody{padding:11px}
+.journeyTitle{font-size:18.5px}
+.journeyPreview img{height:190px}
+}
+
 </style></head><body><div id="wrap">
 <h1>📚 Partenon: A Jornada das Letras</h1>
 <div id="bar"><button id="bTheo" class="sel">Jogar com Theo</button><button id="bToninha">Jogar com Toninha</button>
@@ -345,32 +400,37 @@ function hurt(){if(inv>0)return;toast('Traça do Esquecimento! Sem memória, a h
 
 function showMap(nextLevel){lastMap=nextLevel;const m=document.getElementById('modal'),c=document.getElementById('card');
 const SHORT=['Fundação — 1868','Revista Mensal','Biblioteca e Museu','Luciana de Abreu','Bairro Partenon','Theatro São Pedro','Biblioteca Pública','Mario Quintana','Feira do Livro','Matriz e Piratini','Mercado Público','Museu J. Castilhos','Igreja das Dores','Catedral Matriz','Trilhos do Conhecimento','Prédio do Skate','Solar dos Câmara','MARGS','Chalé da Praça XV','Observatório UFRGS','Ponte de Pedra','Usina do Gasômetro','Orla do Guaíba'];
-const COLS=[10,30,50,70,90],ROWS=[10,30,50,70,90];
-let pts=LEVELS.map((l,i)=>{let r=Math.floor(i/5),col=i%5;if(r%2)col=4-col;return [COLS[col],ROWS[r]]});
 let heroSrc=(character=='toninha'?TNEW:THEONEW)[0].src,heroName=character=='theo'?'Theo':'Toninha',selected=nextLevel;
-let nodes=pts.map((p,i)=>{let r=Math.floor(i/5),col=i%5;if(r%2)col=4-col;let st=0;try{st=+localStorage.getItem('partenon-'+i)||0}catch(e){}
+let cards=LEVELS.map((l,i)=>{let st=0;try{st=+localStorage.getItem('partenon-'+i)||0}catch(e){}
 let cls=i<nextLevel?'done':i==nextLevel?'current':'future';
-return '<button class="mapNode '+cls+'" data-map="'+i+'" style="grid-column:'+(col+1)+';grid-row:'+(r+1)+'" aria-label="'+LEVELS[i].t+'"><span class="mapNum">'+(i<nextLevel?'✓':i+1)+'</span><img src="'+MAPTHUMBS[i]+'" alt="">'+(i==nextLevel?'<img class="mapHero" src="'+heroSrc+'" alt="'+heroName+'">':'')+'<span class="mapLabel">'+SHORT[i]+'</span>'+(st?'<span class="mapStars">'+'⭐'.repeat(st)+'</span>':'')+'</button>'}).join('');
-let path=pts.map(p=>p[0]+','+p[1]).join(' '),hp=pts[nextLevel];
-c.innerHTML='<h2>🗺️ Mapa de Porto Alegre</h2><p class="mapSub"><b>'+heroName+'</b> está aqui: <b>'+LEVELS[nextLevel].t+'</b><br><small>Toca num monumento para ver a prévia do prédio histórico</small></p>'
-+'<div class="mapLegend">🟢 concluída &nbsp; 🟡 você está aqui &nbsp; ⚪ a caminho</div>'
-+'<div class="mapScroll" id="mapScroll"><div class="mapBoard" style="background-image:url('+MAPIMG+')">'
-+'<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+path+'" fill="none" stroke="#8a6238" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" opacity=".75" vector-effect="non-scaling-stroke"/></svg>'
-+nodes+'</div></div>'
-+'<div class="mapPreview" id="mapPreview"></div>'
-+'<button class="shopFromMap">🛒 Loja · 📄 '+bank+'</button><button class="advance goNext">▶ Iniciar a fase</button>';
+let status=i<nextLevel?'✅ Concluída':i==nextLevel?'🧭 Você está aqui':'🛤️ A caminho';
+let stars=st?'⭐'.repeat(st)+'☆'.repeat(3-st):'<span class="noStars">Sem estrelas ainda</span>';
+let hero=i==nextLevel?'<span class="journeyHeroRow"><img src="'+heroSrc+'" alt="'+heroName+'"><b>'+heroName+' está aqui —<br>é a próxima fase!</b></span>':'';
+return '<div class="journeyItem"><button class="journeyCard '+cls+'" data-map="'+i+'" aria-label="'+l.t+'">'
++'<span class="journeyPhoto"><span class="journeyNum">'+(i<nextLevel?'✓':i+1)+'</span><img src="'+BGS[i]+'" alt="'+SHORT[i]+'"></span>'
++'<span class="journeyBody"><span class="journeyTitle">'+l.t+'</span><span class="journeyStatus">'+status+'</span>'
++'<span class="journeyStars">'+stars+'</span><span class="journeyMedal">'+MEDALS[i][0]+' '+MEDALS[i][1]+'</span>'+hero+'</span></button>'
++'<div class="journeyPreview" id="journeyPreview'+i+'"></div></div>'}).join('');
+c.innerHTML='<div class="journeyHead"><h2>🗺️ Mapa de Porto Alegre</h2><p class="journeySub"><b>'+heroName+'</b> está aqui: <b>'+LEVELS[nextLevel].t+'</b><small>Role para ver as fases · toque num card para ver a prévia do prédio histórico</small></p></div>'
++'<div class="journeyList" id="journeyList">'+cards+'</div>'
++'<div class="journeyFoot"><button class="shopFromMap">🛒 Loja · 📄 '+bank+'</button><button class="advance goNext">▶ Iniciar a fase</button></div>';
 m.style.display='flex';c.scrollTop=0;
 try{localStorage.setItem('partenon-next',nextLevel)}catch(e){}
-const sc=document.getElementById('mapScroll'),pv=document.getElementById('mapPreview'),go=c.querySelector('.goNext');
+const list=document.getElementById('journeyList'),go=c.querySelector('.goNext');
 function selectMap(i,scroll){selected=i;let st=0;try{st=+localStorage.getItem('partenon-'+i)||0}catch(e){}
-c.querySelectorAll('.mapNode').forEach(n=>n.classList.toggle('selected',+n.dataset.map==i));
+c.querySelectorAll('.journeyCard').forEach(n=>n.classList.toggle('selected',+n.dataset.map==i));
+c.querySelectorAll('.journeyPreview').forEach(p=>{p.classList.remove('open');p.innerHTML=''});
 let status=i<nextLevel?'✅ Fase concluída'+(st?' · '+'⭐'.repeat(st):''):i==nextLevel?'🧭 '+heroName+' está aqui — é a próxima fase!':'🛤️ Ainda a caminho na jornada';
-pv.innerHTML='<img src="'+BGS[i]+'" alt=""><div class="mapPrevText"><h3>'+LEVELS[i].t+'</h3><p>'+LEVELS[i].card+'</p>'+((typeof FACTS!=='undefined'&&FACTS[i]&&FACTS[i][0])?'<p><i>'+FACTS[i][0]+'</i></p>':'')+'<p>'+MEDALS[i][0]+' <b>'+MEDALS[i][1]+'</b></p><p><b>'+status+'</b></p></div>';
+let pv=document.getElementById('journeyPreview'+i);
+pv.innerHTML='<img src="'+BGS[i]+'" alt="'+SHORT[i]+'"><h3>'+LEVELS[i].t+'</h3><p>'+LEVELS[i].card+'</p>'+((typeof FACTS!=='undefined'&&FACTS[i]&&FACTS[i][0])?'<p><i>'+FACTS[i][0]+'</i></p>':'')+'<p>'+MEDALS[i][0]+' <b>'+MEDALS[i][1]+'</b></p><p><b>'+status+'</b></p>';
+pv.classList.add('open');
 go.textContent='▶ Iniciar: '+SHORT[i];
+if(scroll)pv.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-c.querySelectorAll('.mapNode').forEach(n=>n.onclick=()=>selectMap(+n.dataset.map,false));
+c.querySelectorAll('.journeyCard').forEach(n=>n.onclick=()=>selectMap(+n.dataset.map,true));
 selectMap(nextLevel,false);
-c.querySelectorAll('.shopFromMap').forEach(b=>b.onclick=()=>showShop('map'));
+requestAnimationFrame(()=>{let cur=c.querySelector('.journeyCard.current');if(cur)cur.scrollIntoView({block:'center'})});
+c.querySelectorAll('.shopFromMap').forEach(b=>b.onclick=()=>{showShop('map')});
 go.onclick=()=>{m.style.display='none';sel.selectedIndex=selected;sel.value=String(selected);level=selected;setup()}}
 
 let quizOpen=false;function quiz(){if(quizOpen)return;quizOpen=true;playing=false;const doneLevel=level,L=LEVELS[doneLevel],m=document.getElementById('modal'),c=document.getElementById('card');
