@@ -1,7 +1,7 @@
-const CACHE = 'partenon-pwa-v47-avanco';
+const CACHE = 'partenon-pwa-v48-avanco';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u => fetch(u,{cache:'reload'}).then(r => c.put(u,r))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys =>
