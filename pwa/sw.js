@@ -1,4 +1,4 @@
-const CACHE = 'partenon-pwa-v1';
+const CACHE = 'partenon-pwa-v44';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
