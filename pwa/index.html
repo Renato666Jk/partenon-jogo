@@ -235,6 +235,9 @@ canvas{position:fixed;inset:0;left:0;top:0;transform:none;width:100vw;height:100
 .journeyPreview img{height:190px}
 }
 
+
+/* v58: toque na tela esconde/mostra cabecalho e botoes do mapa */
+.card.journeyChromeHidden .journeyHead,.card.journeyChromeHidden .journeyFoot{display:none!important}
 </style></head><body><div id="wrap">
 <h1>📚 Partenon: A Jornada das Letras</h1>
 <div id="bar"><button id="bTheo" class="sel">Jogar com Theo</button><button id="bToninha">Jogar com Toninha</button>
@@ -398,7 +401,7 @@ ctx.fillStyle='#3a2818';ctx.textAlign='center';lines.forEach((l,i)=>ctx.fillText
 function hurtMsg(msg){if(inv>0)return;if(feather){feather=false;inv=120;toast('🪶 A Pena Dourada te protegeu!');return}hearts--;inv=120;toast(msg);if(hearts<=0)setup()}
 function hurt(){if(inv>0)return;toast('Traça do Esquecimento! Sem memória, a história se apaga — protege as páginas.');if(feather){feather=false;inv=100;hud.textContent='A Pena Dourada te protegeu!';return}hearts--;inv=100;player.vy=-8;if(hearts<=0){hud.textContent='As traças venceram desta vez. Tenta de novo!';setup()}}
 
-function showMap(nextLevel){lastMap=nextLevel;const m=document.getElementById('modal'),c=document.getElementById('card');
+function showMap(nextLevel){lastMap=nextLevel;const m=document.getElementById('modal'),c=document.getElementById('card');c.classList.remove('journeyChromeHidden');
 const SHORT=['Fundação — 1868','Revista Mensal','Biblioteca e Museu','Luciana de Abreu','Bairro Partenon','Theatro São Pedro','Biblioteca Pública','Mario Quintana','Feira do Livro','Matriz e Piratini','Mercado Público','Museu J. Castilhos','Igreja das Dores','Catedral Matriz','Trilhos do Conhecimento','Prédio do Skate','Solar dos Câmara','MARGS','Chalé da Praça XV','Observatório UFRGS','Ponte de Pedra','Usina do Gasômetro','Orla do Guaíba'];
 let heroSrc=(character=='toninha'?TNEW:THEONEW)[0].src,heroName=character=='theo'?'Theo':'Toninha',selected=nextLevel;
 let cards=LEVELS.map((l,i)=>{let st=0;try{st=+localStorage.getItem('partenon-'+i)||0}catch(e){}
@@ -411,7 +414,7 @@ return '<div class="journeyItem"><button class="journeyCard '+cls+'" data-map="'
 +'<span class="journeyBody"><span class="journeyTitle">'+l.t+'</span><span class="journeyStatus">'+status+'</span>'
 +'<span class="journeyStars">'+stars+'</span><span class="journeyMedal">'+MEDALS[i][0]+' '+MEDALS[i][1]+'</span>'+hero+'</span></button>'
 +'<div class="journeyPreview" id="journeyPreview'+i+'"></div></div>'}).join('');
-c.innerHTML='<div class="journeyHead"><h2>🗺️ Mapa de Porto Alegre</h2><p class="journeySub"><b>'+heroName+'</b> está aqui: <b>'+LEVELS[nextLevel].t+'</b><small>Role para ver as fases · toque num card para ver a prévia do prédio histórico</small></p></div>'
+c.innerHTML='<div class="journeyHead"><h2>🗺️ Mapa de Porto Alegre</h2><p class="journeySub"><b>'+heroName+'</b> está aqui: <b>'+LEVELS[nextLevel].t+'</b><small>Role para ver as fases · toque num card para a prévia · toque na tela para esconder/mostrar o topo e os botões</small></p></div>'
 +'<div class="journeyList" id="journeyList">'+cards+'</div>'
 +'<div class="journeyFoot"><button class="shopFromMap">🛒 Loja · 📄 '+bank+'</button><button class="advance goNext">▶ Iniciar a fase</button></div>';
 m.style.display='flex';c.scrollTop=0;
@@ -431,7 +434,7 @@ c.querySelectorAll('.journeyCard').forEach(n=>n.onclick=()=>selectMap(+n.dataset
 selectMap(nextLevel,false);
 requestAnimationFrame(()=>{let cur=c.querySelector('.journeyCard.current');if(cur)cur.scrollIntoView({block:'center'})});
 c.querySelectorAll('.shopFromMap').forEach(b=>b.onclick=()=>{showShop('map')});
-go.onclick=()=>{m.style.display='none';sel.selectedIndex=selected;sel.value=String(selected);level=selected;setup()}}
+go.onclick=()=>{m.style.display='none';sel.selectedIndex=selected;sel.value=String(selected);level=selected;setup()};let tapStart=null;c.onpointerdown=e=>{tapStart={x:e.clientX,y:e.clientY,t:Date.now()}};c.onpointerup=e=>{if(!tapStart)return;let dx=e.clientX-tapStart.x,dy=e.clientY-tapStart.y,dt=Date.now()-tapStart.t;tapStart=null;if(dx*dx+dy*dy>144||dt>500)return;if(!c.querySelector('.journeyList'))return;if(e.target.closest&&e.target.closest('.journeyFoot'))return;c.classList.toggle('journeyChromeHidden')}}
 
 let quizOpen=false;function quiz(){if(quizOpen)return;quizOpen=true;playing=false;const doneLevel=level,L=LEVELS[doneLevel],m=document.getElementById('modal'),c=document.getElementById('card');
 c.innerHTML='<h2>⭐ Fase completa!</h2><p>'+L.card+'</p><h3>'+L.q+'</h3>'+L.o.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('');
