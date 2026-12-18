@@ -238,6 +238,10 @@ canvas{position:fixed;inset:0;left:0;top:0;transform:none;width:100vw;height:100
 
 /* v58: toque na tela esconde/mostra cabecalho e botoes do mapa */
 .card.journeyChromeHidden .journeyHead,.card.journeyChromeHidden .journeyFoot{display:none!important}
+/* v59: toque confiavel (click) + botao flutuante sempre visivel, nas duas orientacoes */
+.journeyToggle{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:30;width:auto!important;margin:0!important;padding:9px 13px!important;font-size:14px!important;font-weight:800;border-radius:999px;background:rgba(58,38,18,.88)!important;color:#fff7e6!important;border:2px solid #e8b64c!important;box-shadow:0 3px 10px rgba(0,0,0,.45);touch-action:manipulation}
+@media (orientation:landscape){.journeyToggle{top:6px;right:8px;padding:7px 11px!important;font-size:13px!important}}
+
 </style></head><body><div id="wrap">
 <h1>📚 Partenon: A Jornada das Letras</h1>
 <div id="bar"><button id="bTheo" class="sel">Jogar com Theo</button><button id="bToninha">Jogar com Toninha</button>
@@ -414,7 +418,7 @@ return '<div class="journeyItem"><button class="journeyCard '+cls+'" data-map="'
 +'<span class="journeyBody"><span class="journeyTitle">'+l.t+'</span><span class="journeyStatus">'+status+'</span>'
 +'<span class="journeyStars">'+stars+'</span><span class="journeyMedal">'+MEDALS[i][0]+' '+MEDALS[i][1]+'</span>'+hero+'</span></button>'
 +'<div class="journeyPreview" id="journeyPreview'+i+'"></div></div>'}).join('');
-c.innerHTML='<div class="journeyHead"><h2>🗺️ Mapa de Porto Alegre</h2><p class="journeySub"><b>'+heroName+'</b> está aqui: <b>'+LEVELS[nextLevel].t+'</b><small>Role para ver as fases · toque num card para a prévia · toque na tela para esconder/mostrar o topo e os botões</small></p></div>'
+c.innerHTML='<button class="journeyToggle" type="button" aria-label="Esconder ou mostrar topo e botões">⛶ Esconder topo/botões</button><div class="journeyHead"><h2>🗺️ Mapa de Porto Alegre</h2><p class="journeySub"><b>'+heroName+'</b> está aqui: <b>'+LEVELS[nextLevel].t+'</b><small>Role para ver as fases · toque num card para a prévia · toque na tela (ou no botão ⛶) para esconder/mostrar o topo e os botões</small></p></div>'
 +'<div class="journeyList" id="journeyList">'+cards+'</div>'
 +'<div class="journeyFoot"><button class="shopFromMap">🛒 Loja · 📄 '+bank+'</button><button class="advance goNext">▶ Iniciar a fase</button></div>';
 m.style.display='flex';c.scrollTop=0;
@@ -434,7 +438,14 @@ c.querySelectorAll('.journeyCard').forEach(n=>n.onclick=()=>selectMap(+n.dataset
 selectMap(nextLevel,false);
 requestAnimationFrame(()=>{let cur=c.querySelector('.journeyCard.current');if(cur)cur.scrollIntoView({block:'center'})});
 c.querySelectorAll('.shopFromMap').forEach(b=>b.onclick=()=>{showShop('map')});
-go.onclick=()=>{m.style.display='none';sel.selectedIndex=selected;sel.value=String(selected);level=selected;setup()};let tapStart=null;c.onpointerdown=e=>{tapStart={x:e.clientX,y:e.clientY,t:Date.now()}};c.onpointerup=e=>{if(!tapStart)return;let dx=e.clientX-tapStart.x,dy=e.clientY-tapStart.y,dt=Date.now()-tapStart.t;tapStart=null;if(dx*dx+dy*dy>144||dt>500)return;if(!c.querySelector('.journeyList'))return;if(e.target.closest&&e.target.closest('.journeyFoot'))return;c.classList.toggle('journeyChromeHidden')}}
+go.onclick=()=>{m.style.display='none';sel.selectedIndex=selected;sel.value=String(selected);level=selected;setup()};
+const tg=c.querySelector('.journeyToggle');
+function toggleChrome(){let hidden=c.classList.toggle('journeyChromeHidden');if(tg)tg.textContent=hidden?'👁️ Mostrar topo/botões':'⛶ Esconder topo/botões'}
+if(tg){tg.onclick=e=>{e.stopPropagation();toggleChrome()}}
+let tapStart=null;
+c.onpointerdown=e=>{tapStart={x:e.clientX,y:e.clientY}};
+c.onpointercancel=()=>{tapStart=null};
+c.onclick=e=>{if(!c.querySelector('.journeyList'))return;if(e.target.closest&&e.target.closest('.journeyFoot,.journeyToggle'))return;if(tapStart){let dx=e.clientX-tapStart.x,dy=e.clientY-tapStart.y;tapStart=null;if(dx*dx+dy*dy>576)return}toggleChrome()}}
 
 let quizOpen=false;function quiz(){if(quizOpen)return;quizOpen=true;playing=false;const doneLevel=level,L=LEVELS[doneLevel],m=document.getElementById('modal'),c=document.getElementById('card');
 c.innerHTML='<h2>⭐ Fase completa!</h2><p>'+L.card+'</p><h3>'+L.q+'</h3>'+L.o.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('');
