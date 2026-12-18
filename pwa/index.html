@@ -90,6 +90,26 @@ body.playing #shoot{display:block}
 .card:has(.mapScroll)>button.shopFromMap{grid-area:shop;width:100%;margin:7px 0 0;padding:7px 6px;font-size:14px}
 .card:has(.mapScroll)>button.goNext{grid-area:go;width:100%;margin:5px 0 0;padding:7px 6px;font-size:14.5px}
 }
+
+/* v53: mapa sem cortes — nos dentro da grade e imagem inteira (contain) */
+.mapBoard{overflow:hidden}
+.card button.mapNode{width:18.2%;height:17.6%;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.mapNode img{flex:1 1 auto;min-height:0;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:#2b1c10}
+.mapNode .mapLabel{position:absolute;left:0;right:0;bottom:0;background:rgba(255,248,230,.90);font-size:8.5px;line-height:1.05;min-height:0;margin:0;padding:1px 2px}
+.mapNode .mapStars{position:absolute;top:2px;right:3px;font-size:8px;text-shadow:0 1px 2px #fff}
+.mapNum{top:2px;left:2px;width:17px;height:17px;font-size:9.5px}
+.card button.mapNode.selected{transform:translate(-50%,-50%) scale(1.04)}
+.mapHero{height:30px;transform:translate(55%,-88%)}
+.mapPreview>img{object-fit:contain;background:#2b1c10}
+.mapSub small{margin-left:6px}
+@media (orientation:landscape){
+.mapNode img{height:auto;flex:1 1 auto;min-height:0;object-fit:contain}
+.mapNode .mapLabel{font-size:8px;min-height:0}
+.mapPreview>img{height:64px;max-height:64px;object-fit:contain}
+}
+@media (orientation:portrait){
+.mapPreview>img{height:96px;object-fit:contain}
+}
 </style></head><body><div id="wrap">
 <h1>📚 Partenon: A Jornada das Letras</h1>
 <div id="bar"><button id="bTheo" class="sel">Jogar com Theo</button><button id="bToninha">Jogar com Toninha</button>
@@ -255,7 +275,7 @@ function hurt(){if(inv>0)return;toast('Traça do Esquecimento! Sem memória, a h
 
 function showMap(nextLevel){lastMap=nextLevel;const m=document.getElementById('modal'),c=document.getElementById('card');
 const SHORT=['Fundação — 1868','Revista Mensal','Biblioteca e Museu','Luciana de Abreu','Bairro Partenon','Theatro São Pedro','Biblioteca Pública','Mario Quintana','Feira do Livro','Matriz e Piratini','Mercado Público','Museu J. Castilhos','Igreja das Dores','Catedral Matriz','Trilhos do Conhecimento','Prédio do Skate','Solar dos Câmara','MARGS','Chalé da Praça XV','Observatório UFRGS','Ponte de Pedra','Usina do Gasômetro','Orla do Guaíba'];
-const COLS=[10,30,50,70,90],ROWS=[10,30,50,70,90];
+const COLS=[10.4,30.2,50,69.8,89.6],ROWS=[10.8,30.4,50,69.6,89.2];
 let pts=LEVELS.map((l,i)=>{let r=Math.floor(i/5),col=i%5;if(r%2)col=4-col;return [COLS[col],ROWS[r]]});
 let heroSrc=(character=='toninha'?TNEW:THEONEW)[0].src,heroName=character=='theo'?'Theo':'Toninha',selected=nextLevel;
 let nodes=pts.map((p,i)=>{let st=0;try{st=+localStorage.getItem('partenon-'+i)||0}catch(e){}
