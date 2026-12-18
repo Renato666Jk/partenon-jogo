@@ -112,7 +112,7 @@ moths=[{x:760,y:420,a:700,b:880,d:1},{x:1400,y:420,a:1320,b:1500,d:1},{x:2000,y:
 playing=true;document.body.classList.add('playing');toast(LEVELS[level].card);hud.textContent=LEVELS[level].t+' · '+(character=='theo'?'Theo':'Toninha')+', '+age+' anos · coleta '+totalArt+' artefatos literários e chega à porta dourada!'}
 document.getElementById('start').onclick=()=>{setup()};sel.onchange=()=>{level=+sel.value;bg.src=BGS[level];playing=false;document.body.classList.remove('playing');drawMenu()};
 function drawBg(offset=0){ctx.fillStyle='#2b1c10';ctx.fillRect(0,0,960,540);if(!bg.complete||!bg.naturalWidth)return;let w=Math.max(960,540*bg.naturalWidth/bg.naturalHeight),h=w*bg.naturalHeight/bg.naturalWidth;if(h<540){h=540;w=h*bg.naturalWidth/bg.naturalHeight}let max=Math.max(0,w-960),x=-Math.min(max,offset);ctx.drawImage(bg,x,(540-h)/2,w,h)}
-function drawMenu(){drawBg(0);ctx.fillStyle='rgba(43,28,16,.72)';ctx.fillRect(130,150,700,230);ctx.fillStyle='#ffe2a0';ctx.font='bold 42px Arial';ctx.textAlign='center';ctx.fillText(LEVELS[level].t,480,225);ctx.fillStyle='#fff7e6';ctx.font='27px Arial';ctx.fillText('Coleta as Páginas Perdidas',480,285);ctx.fillText('Evita as Traças do Esquecimento',480,330);if(sprite.complete)ctx.drawImage(sprite,395,340,170,170)}
+function drawMenu(){drawBg(0);ctx.fillStyle='rgba(43,28,16,.72)';ctx.fillRect(130,150,700,230);ctx.fillStyle='#ffe2a0';ctx.font='bold 42px Arial';ctx.textAlign='center';ctx.fillText(LEVELS[level].t,480,225);ctx.fillStyle='#fff7e6';ctx.font='27px Arial';ctx.fillText('Coleta as Páginas Perdidas',480,285);ctx.fillText('Evita as Traças do Esquecimento',480,330);if(sprite.complete&&sprite.naturalWidth){let sw=170*sprite.naturalWidth/sprite.naturalHeight;ctx.drawImage(sprite,480-sw/2,340,sw,170)}}
 function rect(r,c){ctx.fillStyle=c;ctx.fillRect(r.x-cam,r.y,r.w,r.h)}
 function draw(){drawBg(cam*.18);let th=THEMES[level];
 platforms.forEach((p,i)=>{if(i==0)return;rect(p,th[0]);rect({x:p.x,y:p.y,w:p.w,h:9},th[1]);ctx.font='24px Arial';ctx.textAlign='center';ctx.fillText(th[2],p.x+24-cam,p.y+21);ctx.fillText(th[2],p.x+p.w-24-cam,p.y+21)});
@@ -125,11 +125,11 @@ ctx.fillStyle='#8a5a1d';ctx.fillRect(2420-cam,350,82,120);ctx.fillStyle='#ffd968
 if(!feather){ctx.font='44px Arial';ctx.fillText('🪶',platforms[4].x+platforms[4].w/2-cam,platforms[4].y-92+Math.sin(frame/12)*7)}
 
 if(shootCd>0)shootCd--;
-if((keys.x||keys.X||keys.shoot)&&shootCd==0&&playing){shots.push({x:player.x+player.w/2,y:player.y+30,vx:player.face*9});shootCd=16;playNote(1568)}
+if((keys.x||keys.X||keys.shoot)&&shootCd==0&&playing){shots.push({x:player.x+player.w/2,y:player.y+player.h-42,vx:player.face*9});shootCd=16;playNote(1568)}
 shots=shots.filter(s=>s.x>cam-50&&s.x<cam+1050);
 shots.forEach(s=>{s.x+=s.vx;
 moths.forEach(m=>{if(m.alive&&Math.abs(s.x-m.x)<42&&Math.abs(s.y-m.y)<42){m.alive=false;s.x=-9999;score+=100;toast('🦋 Traça do esquecimento eliminada! +100 pontos')}});
-if(boss&&boss.alive&&Math.abs(s.x-boss.x)<70&&Math.abs(s.y-boss.y)<80){boss.hp--;s.x=-9999;score+=50;toast('💥 Acerto no '+boss.n+'! Faltam '+boss.hp+' acertos!');if(boss.hp<=0){boss.alive=false;score+=500;toast('🏆 '+boss.n+' derrotado! A cultura de Porto Alegre está a salvo! +500 pontos')}}books.forEach(b=>{if(b.alive&&Math.abs(s.x-b.x)<46&&Math.abs(s.y-b.y)<52){b.alive=false;s.x=-9999;score+=150;toast('📕 Livro velho derrotado! +150 pontos')}})});
+if(boss&&boss.alive&&Math.abs(s.x-boss.x)<70&&Math.abs(s.y-boss.y)<80){boss.hp--;s.x=-9999;score+=50;toast('💥 Acerto no '+boss.n+'! Faltam '+boss.hp+' acertos!');if(boss.hp<=0){boss.alive=false;score+=500;toast('🏆 '+boss.n+' derrotado! A cultura de Porto Alegre está a salvo! +500 pontos')}}books.forEach(b=>{if(b.alive&&Math.abs(s.x-b.x)<46&&Math.abs(s.y-b.y)<60){b.alive=false;s.x=-9999;score+=150;toast('📕 Livro velho derrotado! +150 pontos')}})});
 books.forEach(b=>{if(!b.alive)return;b.x+=b.d*[1.1,1.5,2][diff];if(b.x<b.a||b.x>b.b)b.d*=-1;
 if(inv==0&&Math.abs(player.x+player.w/2-b.x)<44&&Math.abs(player.y+40-b.y)<58){if(feather){feather=false;inv=120;toast('🪶 A Pena Dourada te protegeu!')}else{hearts--;inv=120;toast('📕 O livro velho te acertou! Atira com 🖋️ ou X.');if(hearts<=0)setup()}}});
 if(boss&&boss.alive){boss.x+=boss.d*1.4;if(boss.x<1900||boss.x>2320)boss.d*=-1;
@@ -147,7 +147,7 @@ if(boat&&level==16){let bx=player.x-cam+player.w/2,by=player.y+player.h+6+Math.s
 if(level==15){let sx=player.x-cam+player.w/2,sy=player.y+player.h+8;ctx.save();ctx.translate(sx,sy);ctx.rotate(player.ground?0:-0.12*player.face);ctx.fillStyle='#7a3a8a';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-52,-7,104,11,6);else ctx.rect(-52,-7,104,11);ctx.fill();ctx.fillStyle='#ffd968';ctx.fillRect(-52,-7,104,4);ctx.fillStyle='#222';[-34,34].forEach(wx=>{ctx.beginPath();ctx.arc(wx,8,8,0,7);ctx.fill()});ctx.restore()}
 ctx.save();if(inv>0&&frame%8<4)ctx.globalAlpha=.35;
 ctx.translate(player.x-cam+player.w/2,player.y+player.h-bob);ctx.rotate(tilt);ctx.scale(player.face*(2-squash)*0.5+player.face*0.5,squash);
-{let ti;if(!player.ground)ti=player.vy<0?8:9;else if(moving){const cyc=[4,2,5,3,6,2,7,3];ti=cyc[Math.floor(walkDist/18)%8]}else ti=Math.floor(frame/28)%2;let dh=player.h*1.08;ctx.drawImage((character=='toninha'?TNEW:THEONEW)[ti],-dh/2,-dh,dh,dh)}ctx.restore();
+{let ti;if(!player.ground)ti=player.vy<0?8:9;else if(moving){const cyc=[4,2,5,3,6,2,7,3];ti=cyc[Math.floor(walkDist/18)%8]}else ti=Math.floor(frame/28)%2;let dh=player.h*1.08;let img=(character=='toninha'?TNEW:THEONEW)[ti];let dw=img.naturalWidth?dh*img.naturalWidth/img.naturalHeight:dh;ctx.drawImage(img,-dw/2,-dh,dw,dh)}ctx.restore();
 // placas do local
 ctx.font='bold 21px Arial';ctx.textAlign='center';
 [[260,SIGNS[level]],[1250,'Pena Dourada'],[2350,'Saída · Cartão Cultural']].forEach(([x,txt])=>{let sx=x-cam;if(sx>-260&&sx<1220){let w=ctx.measureText(txt).width+28;ctx.fillStyle='rgba(255,240,205,.94)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(sx-w/2,128,w,40,10);else ctx.rect(sx-w/2,128,w,40);ctx.fill();ctx.strokeStyle='#8a6238';ctx.stroke();ctx.fillStyle='#4a3018';ctx.fillText(txt,sx,155)}});
@@ -162,11 +162,10 @@ function hurt(){if(inv>0)return;toast('Traça do Esquecimento! Sem memória, a h
 
 function showMap(nextLevel){const m=document.getElementById('modal'),c=document.getElementById('card');
 let pts=[[78,62],[72,55],[66,48],[60,42],[82,38],[52,36],[47,33],[42,30],[38,27],[50,24],[34,22],[44,20],[40,17],[48,15],[30,14],[36,11],[16,18]];
-let dots=pts.map((p,i)=>'<div style="position:absolute;left:'+p[0]+'%;top:'+p[1]+'%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:'+(i<nextLevel?'#3f9e4d':i==nextLevel?'#e8a020':'#999')+';color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff">'+(i+1)+'</div>').join('');
+let dots=pts.map((p,i)=>'<div style="position:absolute;left:'+p[0]+'%;top:'+p[1]+'%;transform:translate(-50%,-50%);width:22px;height:22px;font-size:12px;border-radius:50%;background:'+(i<nextLevel?'#3f9e4d':i==nextLevel?'#e8a020':'#999')+';color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff">'+(i+1)+'</div>').join('');
 let p=pts[nextLevel];
 c.innerHTML='<h2>🗺️ Mapa de Porto Alegre</h2><p>'+(character=='theo'?'Theo':'Toninha')+' está aqui: <b>'+LEVELS[nextLevel].t+'</b></p>'
-+'<button class="advance goNext">▶ Iniciar a fase: '+LEVELS[nextLevel].t+'</button>'
-+'<div style="position:relative;border-radius:14px;overflow:hidden"><img src="'+MAPIMG+'" style="width:100%;max-height:42dvh;object-fit:cover;display:block">'+dots
++'<div style="position:relative;border-radius:14px;overflow:hidden"><img src="'+MAPIMG+'" style="width:100%;height:auto;display:block">'+dots
 +'<div style="position:absolute;left:'+p[0]+'%;top:'+(p[1]-9)+'%;transform:translateX(-50%);font-size:38px">📍'+(character=='theo'?'👦':'👧')+'</div></div>'
 +'<button class="advance goNext">▶ Iniciar a fase</button>';
 m.style.display='flex';c.scrollTop=0;
@@ -175,10 +174,10 @@ c.querySelectorAll('.goNext').forEach(b=>b.onclick=()=>{m.style.display='none';s
 let quizOpen=false;function quiz(){if(quizOpen)return;quizOpen=true;playing=false;const doneLevel=level,L=LEVELS[doneLevel],m=document.getElementById('modal'),c=document.getElementById('card');
 c.innerHTML='<h2>⭐ Fase completa!</h2><p>'+L.card+'</p><h3>'+L.q+'</h3>'+L.o.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('');
 m.style.display='flex';c.scrollTop=0;c.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.i==L.a){let stars=pagesGot>=totalArt?3:pagesGot>=totalArt*.6?2:1;try{localStorage.setItem('partenon-'+doneLevel,stars);localStorage.setItem('partenon-next',Math.min(doneLevel+1,LEVELS.length-1))}catch(e){}
-let final=doneLevel>=LEVELS.length-1;let nextLevel=Math.min(doneLevel+1,LEVELS.length-1);let advanceBtns=final?'<button class="advance closeBtn">Voltar ao mapa</button>':'<button class="advance goDirect">▶ Próxima fase: '+LEVELS[nextLevel].t+'</button><button class="advance nextBtn">Ver no mapa 🗺️</button>';
+let final=doneLevel>=LEVELS.length-1;let nextLevel=Math.min(doneLevel+1,LEVELS.length-1);let advanceBtns=final?'<button class="advance closeBtn">Voltar ao mapa</button>':'<button class="advance nextBtn">Ver no mapa 🗺️</button>';
 c.innerHTML='<div style="border:4px double #8a6238;border-radius:14px;padding:18px;background:linear-gradient(#fff8e6,#ffeec4)">'
 +'<div style="font-size:44px">📚🌿</div><h2 style="margin:4px">Sociedade Partenon Literário</h2><div style="letter-spacing:2px">CERTIFICADO DE CONQUISTA</div>'
-+advanceBtns+'<p>'+(character=='theo'?'Theo':'Antônia, a Toninha')+' concluiu a fase <b>'+LEVELS[doneLevel].t+'</b> com '+'⭐'.repeat(stars)+' e coletou '+pagesGot+' de '+totalArt+' artefatos literários.</p>'
++'<p>'+(character=='theo'?'Theo':'Antônia, a Toninha')+' concluiu a fase <b>'+LEVELS[doneLevel].t+'</b> com '+'⭐'.repeat(stars)+' e coletou '+pagesGot+' de '+totalArt+' artefatos literários.</p>'
 +'<p>'+LEVELS[doneLevel].card+'</p>'+(doneLevel==15?'<p>🛹 Toninha desceu a rampa do conhecimento no prédio do skate e aprendeu a história do Centro Administrativo Fernando Ferrari.</p>':'')
 +'<div style="font-size:64px">'+MEDALS[doneLevel][0]+'</div><h3>'+MEDALS[doneLevel][1]+'</h3>'
 +(final?'<div style="font-size:76px">🏆🌿</div><h2>Guardião ou Guardiã das Letras</h2><p>Todas as medalhas conquistadas:</p><div style="font-size:34px">'+MEDALS.map(m=>m[0]).join(' ')+'</div><p>Com louros de sabedoria, a memória de Porto Alegre continua viva.</p>':'')
