@@ -47,26 +47,49 @@ body.playing #bar,body.playing h1,body.playing #hud,body.playing #wrap>p{display
 body.playing #shoot{display:block}
 .touch button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 
-.mapScroll{overflow:auto;max-height:54dvh;border-radius:14px;border:3px solid #c48a26;background:#f3e2bb;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
-.mapBoard{position:relative;width:980px;height:660px;background-size:cover;background-position:center}
+#modal:has(.mapScroll){padding:8px}
+.card:has(.mapScroll){width:min(97vw,680px);max-width:680px;max-height:97dvh;overflow:hidden;padding:12px 14px}
+.card:has(.mapScroll) h2{margin:0;font-size:21px;line-height:1.15}
+.mapSub{margin:3px 0;font-size:13.5px;line-height:1.25}
+.mapScroll{overflow:hidden;border-radius:14px;border:3px solid #c48a26;background:#f3e2bb;touch-action:manipulation}
+.mapBoard{position:relative;width:100%;height:min(48dvh,430px);background-size:cover;background-position:center}
 .mapBoard:before{content:'';position:absolute;inset:0;background:rgba(255,244,220,.80)}
-.mapBoard svg{position:absolute;inset:0;z-index:1}
-.card button.mapNode{position:absolute;transform:translate(-50%,-50%);width:142px;padding:4px;margin:0;background:#fff8e6;border:3px solid #9a9a9a;border-radius:12px;color:#3a2818;z-index:2;box-shadow:0 3px 8px rgba(58,40,24,.35)}
-.mapNode img{width:100%;height:72px;object-fit:cover;border-radius:8px;display:block}
-.mapNode .mapLabel{display:block;font-size:12.5px;line-height:1.15;font-weight:800;margin-top:3px;min-height:28px}
-.mapNode .mapStars{display:block;font-size:12px;line-height:1.1;color:#b97a25}
-.mapNum{position:absolute;top:-11px;left:-11px;width:29px;height:29px;border-radius:50%;background:#7a4a21;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;border:2px solid #fff;z-index:3}
+.mapBoard svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.card button.mapNode{position:absolute;transform:translate(-50%,-50%);width:18.6%;padding:2px;margin:0;background:#fff8e6;border:2px solid #9a9a9a;border-radius:9px;color:#3a2818;z-index:2;box-shadow:0 2px 6px rgba(58,40,24,.35)}
+.mapNode img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.mapNode .mapLabel{display:block;font-size:9.5px;line-height:1.1;font-weight:800;margin-top:2px;min-height:19px}
+.mapNode .mapStars{display:block;font-size:9px;line-height:1;color:#b97a25}
+.mapNum{position:absolute;top:-7px;left:-7px;width:19px;height:19px;border-radius:50%;background:#7a4a21;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;border:2px solid #fff;z-index:3}
 .mapNode.done{border-color:#3f9e4d}.mapNode.done .mapNum{background:#3f9e4d}
-.mapNode.current{border-color:#e8a020;box-shadow:0 0 0 4px rgba(232,160,32,.45),0 4px 12px rgba(58,40,24,.45)}
+.mapNode.current{border-color:#e8a020;box-shadow:0 0 0 3px rgba(232,160,32,.45),0 3px 9px rgba(58,40,24,.45)}
 .mapNode.future img{filter:saturate(.55);opacity:.94}
-.card button.mapNode.selected{transform:translate(-50%,-50%) scale(1.08);outline:4px solid #7a4a21;z-index:4}
-.mapHero{position:absolute;height:62px;width:auto;transform:translate(-50%,-100%);z-index:5;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45));animation:mapBounce 1s ease-in-out infinite;pointer-events:none}
-@keyframes mapBounce{0%,100%{margin-top:0}50%{margin-top:-10px}}
-.mapLegend{font-size:14px;font-weight:700;margin:6px 0}
-.mapPreview{margin-top:12px;border:3px solid #c48a26;border-radius:14px;background:#fff8e6;padding:10px;text-align:left}
-.mapPreview img{width:100%;max-height:240px;object-fit:cover;border-radius:10px;display:block}
-.mapPreview h3{margin:8px 0 4px}.mapPreview p{margin:5px 0;line-height:1.4}
-@media (orientation:landscape){.mapScroll{max-height:46dvh}}
+.card button.mapNode.selected{transform:translate(-50%,-50%) scale(1.07);outline:3px solid #7a4a21;z-index:4}
+.mapHero{position:absolute;height:36px;width:auto;transform:translate(-50%,-118%);z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));animation:mapBounce 1s ease-in-out infinite;pointer-events:none}
+@keyframes mapBounce{0%,100%{margin-top:0}50%{margin-top:-6px}}
+.mapLegend{font-size:12.5px;font-weight:700;margin:3px 0 6px}
+.mapPreview{margin-top:8px;border:3px solid #c48a26;border-radius:14px;background:#fff8e6;padding:8px;text-align:left;display:flex;gap:9px;align-items:flex-start}
+.mapPreview>img{width:34%;max-height:104px;object-fit:cover;border-radius:9px;display:block;flex:none}
+.mapPrevText{min-width:0}
+.mapPreview h3{margin:0 0 3px;font-size:15.5px;line-height:1.2}
+.mapPreview p{margin:2px 0;line-height:1.3;font-size:12.5px}
+.card:has(.mapScroll)>button.shopFromMap,.card:has(.mapScroll)>button.goNext{display:inline-block;width:calc(50% - 5px);margin:8px 2px 0;padding:10px 6px;font-size:15.5px;vertical-align:top}
+.card:has(.mapScroll)>button.goNext{position:static}
+@media (orientation:landscape){
+.card:has(.mapScroll){width:min(98vw,920px);max-width:920px;height:98dvh;padding:7px 12px;display:grid;grid-template-columns:57% 1fr;grid-template-rows:auto auto 1fr auto auto;column-gap:10px;grid-template-areas:"title legend" "sub sub" "map preview" "map shop" "map go"}
+.card:has(.mapScroll) h2{grid-area:title;text-align:left;font-size:19px}
+.mapSub{grid-area:sub;text-align:left;font-size:12px;margin:0 0 3px}.mapSub br{display:none}
+.mapLegend{grid-area:legend;text-align:right;margin:2px 0}
+.mapScroll{grid-area:map;min-height:0}
+.mapBoard{height:100%}
+.mapNode img{height:27px;aspect-ratio:auto}.mapNode .mapLabel{font-size:8.5px;min-height:17px}
+.mapHero{height:30px}
+.mapPreview{grid-area:preview;margin-top:0;min-height:0;overflow:hidden;flex-direction:column;gap:5px;padding:7px}
+.mapPreview>img{width:100%;max-height:44px}
+.mapPreview h3{font-size:14.5px}
+.mapPreview p{font-size:11.5px;line-height:1.25}
+.card:has(.mapScroll)>button.shopFromMap{grid-area:shop;width:100%;margin:7px 0 0;padding:7px 6px;font-size:14px}
+.card:has(.mapScroll)>button.goNext{grid-area:go;width:100%;margin:5px 0 0;padding:7px 6px;font-size:14.5px}
+}
 </style></head><body><div id="wrap">
 <h1>📚 Partenon: A Jornada das Letras</h1>
 <div id="bar"><button id="bTheo" class="sel">Jogar com Theo</button><button id="bToninha">Jogar com Toninha</button>
@@ -232,18 +255,18 @@ function hurt(){if(inv>0)return;toast('Traça do Esquecimento! Sem memória, a h
 
 function showMap(nextLevel){lastMap=nextLevel;const m=document.getElementById('modal'),c=document.getElementById('card');
 const SHORT=['Fundação — 1868','Revista Mensal','Biblioteca e Museu','Luciana de Abreu','Bairro Partenon','Theatro São Pedro','Biblioteca Pública','Mario Quintana','Feira do Livro','Matriz e Piratini','Mercado Público','Museu J. Castilhos','Igreja das Dores','Catedral Matriz','Trilhos do Conhecimento','Prédio do Skate','Solar dos Câmara','MARGS','Chalé da Praça XV','Observatório UFRGS','Ponte de Pedra','Usina do Gasômetro','Orla do Guaíba'];
-const COLS=[105,295,485,675,865],ROWS=[110,228,346,464,582];
+const COLS=[10,30,50,70,90],ROWS=[10,30,50,70,90];
 let pts=LEVELS.map((l,i)=>{let r=Math.floor(i/5),col=i%5;if(r%2)col=4-col;return [COLS[col],ROWS[r]]});
 let heroSrc=(character=='toninha'?TNEW:THEONEW)[0].src,heroName=character=='theo'?'Theo':'Toninha',selected=nextLevel;
 let nodes=pts.map((p,i)=>{let st=0;try{st=+localStorage.getItem('partenon-'+i)||0}catch(e){}
 let cls=i<nextLevel?'done':i==nextLevel?'current':'future';
-return '<button class="mapNode '+cls+'" data-map="'+i+'" style="left:'+p[0]+'px;top:'+p[1]+'px" aria-label="'+LEVELS[i].t+'"><span class="mapNum">'+(i<nextLevel?'✓':i+1)+'</span><img src="'+BGS[i]+'" alt=""><span class="mapLabel">'+SHORT[i]+'</span>'+(st?'<span class="mapStars">'+'⭐'.repeat(st)+'</span>':'')+'</button>'}).join('');
+return '<button class="mapNode '+cls+'" data-map="'+i+'" style="left:'+p[0]+'%;top:'+p[1]+'%" aria-label="'+LEVELS[i].t+'"><span class="mapNum">'+(i<nextLevel?'✓':i+1)+'</span><img src="'+BGS[i]+'" alt=""><span class="mapLabel">'+SHORT[i]+'</span>'+(st?'<span class="mapStars">'+'⭐'.repeat(st)+'</span>':'')+'</button>'}).join('');
 let path=pts.map(p=>p[0]+','+p[1]).join(' '),hp=pts[nextLevel];
-c.innerHTML='<h2>🗺️ Mapa de Porto Alegre</h2><p><b>'+heroName+'</b> está aqui: <b>'+LEVELS[nextLevel].t+'</b><br><small>Toca num monumento para ver a prévia do prédio histórico · arrasta o mapa para explorar</small></p>'
+c.innerHTML='<h2>🗺️ Mapa de Porto Alegre</h2><p class="mapSub"><b>'+heroName+'</b> está aqui: <b>'+LEVELS[nextLevel].t+'</b><br><small>Toca num monumento para ver a prévia do prédio histórico</small></p>'
 +'<div class="mapLegend">🟢 concluída &nbsp; 🟡 você está aqui &nbsp; ⚪ a caminho</div>'
 +'<div class="mapScroll" id="mapScroll"><div class="mapBoard" style="background-image:url('+MAPIMG+')">'
-+'<svg width="980" height="660" viewBox="0 0 980 660"><polyline points="'+path+'" fill="none" stroke="#8a6238" stroke-width="7" stroke-dasharray="14 10" stroke-linecap="round" opacity=".75"/></svg>'
-+nodes+'<img class="mapHero" src="'+heroSrc+'" alt="'+heroName+'" style="left:'+hp[0]+'px;top:'+(hp[1]-58)+'px"></div></div>'
++'<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+path+'" fill="none" stroke="#8a6238" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" opacity=".75" vector-effect="non-scaling-stroke"/></svg>'
++nodes+'<img class="mapHero" src="'+heroSrc+'" alt="'+heroName+'" style="left:'+hp[0]+'%;top:'+hp[1]+'%"></div></div>'
 +'<div class="mapPreview" id="mapPreview"></div>'
 +'<button class="shopFromMap">🛒 Loja · 📄 '+bank+'</button><button class="advance goNext">▶ Iniciar a fase</button>';
 m.style.display='flex';c.scrollTop=0;
@@ -252,12 +275,11 @@ const sc=document.getElementById('mapScroll'),pv=document.getElementById('mapPre
 function selectMap(i,scroll){selected=i;let st=0;try{st=+localStorage.getItem('partenon-'+i)||0}catch(e){}
 c.querySelectorAll('.mapNode').forEach(n=>n.classList.toggle('selected',+n.dataset.map==i));
 let status=i<nextLevel?'✅ Fase concluída'+(st?' · '+'⭐'.repeat(st):''):i==nextLevel?'🧭 '+heroName+' está aqui — é a próxima fase!':'🛤️ Ainda a caminho na jornada';
-pv.innerHTML='<img src="'+BGS[i]+'" alt=""><h3>'+LEVELS[i].t+'</h3><p>'+LEVELS[i].card+'</p>'+((typeof FACTS!=='undefined'&&FACTS[i]&&FACTS[i][0])?'<p><i>'+FACTS[i][0]+'</i></p>':'')+'<p>'+MEDALS[i][0]+' <b>'+MEDALS[i][1]+'</b></p><p><b>'+status+'</b></p>';
+pv.innerHTML='<img src="'+BGS[i]+'" alt=""><div class="mapPrevText"><h3>'+LEVELS[i].t+'</h3><p>'+LEVELS[i].card+'</p>'+((typeof FACTS!=='undefined'&&FACTS[i]&&FACTS[i][0])?'<p><i>'+FACTS[i][0]+'</i></p>':'')+'<p>'+MEDALS[i][0]+' <b>'+MEDALS[i][1]+'</b></p><p><b>'+status+'</b></p></div>';
 go.textContent='▶ Iniciar: '+SHORT[i];
-if(scroll&&pv.scrollIntoView)pv.scrollIntoView({behavior:'smooth',block:'nearest'})}
-c.querySelectorAll('.mapNode').forEach(n=>n.onclick=()=>selectMap(+n.dataset.map,true));
+}
+c.querySelectorAll('.mapNode').forEach(n=>n.onclick=()=>selectMap(+n.dataset.map,false));
 selectMap(nextLevel,false);
-if(sc){sc.scrollLeft=Math.max(0,hp[0]-sc.clientWidth/2);sc.scrollTop=Math.max(0,hp[1]-sc.clientHeight/2)}
 c.querySelectorAll('.shopFromMap').forEach(b=>b.onclick=()=>showShop('map'));
 go.onclick=()=>{m.style.display='none';sel.selectedIndex=selected;sel.value=String(selected);level=selected;setup()}}
 
