@@ -169,11 +169,11 @@ c.innerHTML='<h2>🗺️ Mapa de Porto Alegre</h2><p>'+(character=='theo'?'Theo'
 +'<div style="position:absolute;left:'+p[0]+'%;top:'+(p[1]-9)+'%;transform:translateX(-50%);font-size:38px">📍'+(character=='theo'?'👦':'👧')+'</div></div>'
 +'<button id="goNext">▶ Iniciar a fase</button>';
 m.style.display='flex';
-document.getElementById('goNext').onclick=()=>{m.style.display='none';sel.value=nextLevel;setup()}}
+document.getElementById('goNext').onclick=()=>{m.style.display='none';sel.selectedIndex=nextLevel;sel.value=String(nextLevel);level=nextLevel;setup()}}
 function quiz(){playing=false;const L=LEVELS[level],m=document.getElementById('modal'),c=document.getElementById('card');
 c.innerHTML='<h2>⭐ Fase completa!</h2><p>'+L.card+'</p><h3>'+L.q+'</h3>'+L.o.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('');
 m.style.display='flex';c.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.i==L.a){let stars=pagesGot>=totalArt?3:pagesGot>=totalArt*.6?2:1;try{localStorage.setItem('partenon-'+level,stars)}catch(e){}
-let final=level>=16;
+let final=level>=LEVELS.length-1;
 c.innerHTML='<div style="border:4px double #8a6238;border-radius:14px;padding:18px;background:linear-gradient(#fff8e6,#ffeec4)">'
 +'<div style="font-size:44px">📚🌿</div><h2 style="margin:4px">Sociedade Partenon Literário</h2><div style="letter-spacing:2px">CERTIFICADO DE CONQUISTA</div>'
 +'<p>'+(character=='theo'?'Theo':'Antônia, a Toninha')+' concluiu a fase <b>'+LEVELS[level].t+'</b> com '+'⭐'.repeat(stars)+' e coletou '+pagesGot+' de '+totalArt+' artefatos literários.</p>'
@@ -181,7 +181,7 @@ c.innerHTML='<div style="border:4px double #8a6238;border-radius:14px;padding:18
 +'<div style="font-size:64px">'+MEDALS[level][0]+'</div><h3>'+MEDALS[level][1]+'</h3>'
 +(final?'<div style="font-size:76px">🏆🌿</div><h2>Guardião ou Guardiã das Letras</h2><p>Todas as medalhas conquistadas:</p><div style="font-size:34px">'+MEDALS.map(m=>m[0]).join(' ')+'</div><p>Com louros de sabedoria, a memória de Porto Alegre continua viva.</p>':'')
 +'</div>'+(final?'<button id="close">Voltar ao mapa</button>':'<button id="next">Ver no mapa 🗺️</button>');
-let n=document.getElementById('next');if(n)n.onclick=()=>showMap(level+1);
+let n=document.getElementById('next');if(n)n.onclick=()=>showMap(Math.min(level+1,LEVELS.length-1));
 document.getElementById('close')&&(document.getElementById('close').onclick=()=>{m.style.display='none';document.body.classList.remove('playing');drawMenu()});
 }
 else{c.innerHTML='<h2>Quase!</h2><p>'+L.card+'</p><button id="again">Tentar outra vez</button>';document.getElementById('again').onclick=quiz}})}
