@@ -1,4 +1,4 @@
-const CACHE = 'partenon-pwa-v55-tela-cheia';
+const CACHE = 'partenon-pwa-v56-mapa-legivel';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u => fetch(u,{cache:'reload'}).then(r => c.put(u,r))))).then(() => self.skipWaiting()));
