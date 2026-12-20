@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vapt.AI — Demo | Renato Machado</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}
+header{padding:28px 20px;background:linear-gradient(135deg,#16a34a,#111827)}h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}main{max-width:1050px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#151c33;border:1px solid #2a3557;border-radius:16px;padding:18px}
+.big{font-size:32px;font-weight:800}button,input,select{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #33406b;background:#0f1730;color:#fff}
+button{background:#16a34a;border:0;cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #2a3557;text-align:left}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;background:#22305a}a{color:#9ec1ff}.note{opacity:.75;font-size:14px;margin-top:18px}
+.bar{height:12px;background:#22305a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#16a34a}
+</style></head><body><header><div style="max-width:1050px;margin:auto"><a href="../">← Todas as demos</a><h1>📦 Vapt.AI</h1><p>Adeus, caos no estoque — controle de estoque com IA para material de construção.</p></div></header>
+<main><div class="grid"><div class="card"><div>Itens em estoque</div><div class="big">128</div><p>cadastrados por foto com IA</p></div><div class="card"><div>Alertas</div><div class="big">3</div><p>produtos abaixo do mínimo</p></div><div class="card"><div>Valor em estoque</div><div class="big">R$ 48.250</div><p>estimativa automática</p></div></div><div class="card" style="margin-top:14px"><h2>Estoque</h2><table><tr><th>Produto</th><th>Qtd.</th><th>Preço sugerido</th><th>Status</th></tr>
+<tr><td>Cimento CP-II 50kg</td><td>42</td><td>R$ 38,90</td><td><span class=badge>OK</span></td></tr>
+<tr><td>Tijolo cerâmico 9 furos</td><td>850</td><td>R$ 1,45</td><td><span class=badge>OK</span></td></tr>
+<tr><td>Tinta acrílica branca 18L</td><td>4</td><td>R$ 289,00</td><td>⚠️ Repor</td></tr></table>
+<p><input id=n placeholder="Nome do produto"> <button onclick="alert('Demo: a IA identificaria e cadastraria: '+document.getElementById('n').value)">📷 Cadastrar com IA</button></p></div><p class="note">Demonstração de interface com dados de exemplo — sem backend, login ou dados reais.<br>Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</p></main></body></html>

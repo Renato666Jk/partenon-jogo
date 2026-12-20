@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Trunfo em C — Demo | Renato Machado</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}
+header{padding:28px 20px;background:linear-gradient(135deg,#475569,#111827)}h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}main{max-width:1050px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#151c33;border:1px solid #2a3557;border-radius:16px;padding:18px}
+.big{font-size:32px;font-weight:800}button,input,select{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #33406b;background:#0f1730;color:#fff}
+button{background:#475569;border:0;cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #2a3557;text-align:left}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;background:#22305a}a{color:#9ec1ff}.note{opacity:.75;font-size:14px;margin-top:18px}
+.bar{height:12px;background:#22305a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#475569}
+</style></head><body><header><div style="max-width:1050px;margin:auto"><a href="../">← Todas as demos</a><h1>🃏 Super Trunfo em C</h1><p>Cadastro e comparação de cartas de cidades, originalmente um programa de console em C.</p></div></header>
+<main><div class="card"><h2>Cadastrar carta</h2><p><input id=c placeholder="Cidade" value="Porto Alegre"> <input id=p type=number placeholder="População" value=1332570> <input id=a type=number placeholder="Área km²" value=496></p>
+<button onclick="document.getElementById('r').textContent=document.getElementById('c').value+': densidade = '+(document.getElementById('p').value/document.getElementById('a').value).toFixed(1)+' hab/km²'">Calcular densidade</button><p id=r class=big></p></div><p class="note">Versão web demonstrativa da lógica do programa em C (cadastro_carta.c).<br>Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</p></main></body></html>
