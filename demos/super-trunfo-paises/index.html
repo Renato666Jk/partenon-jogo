@@ -1,239 +1,538 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<!-- Demo estática: supertrufosdepaises.html original de Renato666Jk/Super-Trunfo---Pa-ses---Cadastro-das-Cartas; única adaptação é o shim local que substitui Firebase Auth/Firestore (ver comentário DEMO no script). -->
+<html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Super Trunfo - Países</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e5e7eb;min-height:100vh;padding:22px 16px 50px;
-background:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/50px 50px,linear-gradient(135deg,#111827,#172554 55%,#000)}
-h1,h2,button{font-family:"Arial Black",system-ui,sans-serif;letter-spacing:.02em}
-header{text-align:center;margin:18px 0 30px}
-h1{font-size:clamp(32px,6vw,52px);color:#22d3ee;margin:0 0 8px;text-shadow:2px 0 #f0f,-2px 0 #0ff}
-header p{color:#9ca3af;font-size:18px;margin:0}
-main{max-width:1120px;margin:auto;background:rgba(17,24,39,.96);padding:clamp(20px,4vw,44px);border-radius:24px;border:2px solid #a855f7;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-h2{color:#22d3ee;border-bottom:2px solid #a855f7;padding-bottom:8px;font-size:24px}
-.levels{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px}
-.btn{border:0;border-radius:999px;padding:13px 30px;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:scale(1.05)}
-.primary{background:#0891b2;color:#000;box-shadow:0 0 14px rgba(0,191,255,.55)}
-.primary:hover{background:#22d3ee;box-shadow:0 0 26px rgba(0,191,255,.85)}
-.secondary{background:#9333ea;color:#fff;box-shadow:0 0 14px rgba(147,51,234,.55)}
-.secondary:hover{background:#a855f7}
-.ghost{background:transparent;color:#22d3ee;border:1px solid #22d3ee}
-.level-card{text-align:center;max-width:280px}
-.level-card p{color:#9ca3af;font-size:14px;line-height:1.5}
-.hidden{display:none!important}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:34px}
-label{display:grid;gap:6px;color:#d1d5db;font-weight:600}
-input,select{width:100%;padding:12px;border:1px solid #374151;border-radius:10px;background:#374151;color:#fff;font:inherit}
-input:focus,select:focus{outline:2px solid #a855f7}
-.form-actions{grid-column:1/-1;text-align:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:22px}
-.card{padding:22px;border-radius:18px;border:1px solid #374151;background:linear-gradient(135deg,#1f2937,#0f172a);box-shadow:0 0 6px rgba(0,255,255,.45);transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-5px);box-shadow:0 0 18px rgba(0,255,255,.8)}
-.card .code{font-size:13px;font-weight:700;color:#9ca3af}
-.card h3{color:#22d3ee;font-size:22px;margin:6px 0 2px}
-.card .country{color:#9ca3af;margin:0 0 14px}
-.card ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:14px;color:#d1d5db}
-.card ul b{color:#fff}
-.super{margin-top:16px;padding-top:14px;border-top:1px solid #374151;text-align:center;font-size:18px;font-weight:900;color:#c084fc}
-.card .del{margin-top:14px;background:none;border:1px solid #4b5563;color:#9ca3af;border-radius:999px;padding:6px 14px;cursor:pointer}
-.card .del:hover{color:#f87171;border-color:#f87171}
-.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:end;margin-bottom:20px}
-.results{background:#1f2937;padding:24px;border-radius:16px;border:1px solid #374151;margin-top:22px}
-.results table{width:100%;border-collapse:collapse}
-.results td,.results th{padding:11px 8px;border-bottom:1px solid #374151;text-align:left}
-.win{color:#4ade80;font-weight:800}
-.score{text-align:center;font-size:20px;margin:18px 0 4px}
-.toast{position:fixed;top:20px;right:20px;z-index:99;background:#2563eb;color:#fff;padding:14px 20px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.45);transform:scale(0);transition:transform .25s;max-width:88vw}
-.toast.show{transform:scale(1)}.toast.err{background:#dc2626}
-.note{text-align:center;color:#6b7280;font-size:12px;margin-top:26px}
-.empty{text-align:center;color:#6b7280;padding:26px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Trunfo - Países</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efeito de fundo parallax animado */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 150%; 
+            height: 150%;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move-background 100s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        @keyframes move-background {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(-50px, -50px);
+            }
+        }
+
+        /* Classes de fonte e layout */
+        h1, h2, button {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .card-container {
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+        .message-box {
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        /* Efeitos visuais para os cards */
+        .card-item {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            background-image: linear-gradient(135deg, #1f2937 0%, #0f172a 100%);
+        }
+        .card-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.8), 0 0 25px rgba(0, 255, 255, 0.2);
+        }
+
+        /* Efeitos para os botões */
+        .btn-primary {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.8), 0 0 30px rgba(0, 191, 255, 0.4);
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(76, 29, 149, 0.5);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 0 20px rgba(76, 29, 149, 0.8), 0 0 30px rgba(76, 29, 149, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Efeito de Falha (Glitch Effect) no Título */
+        .glitch {
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #0ff;
+            background: rgba(0, 0, 0, 0);
+            overflow: hidden;
+            animation: glitch-anim-1 2s linear infinite;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #f0f;
+            background: rgba(0, 0, 0, 0);
+            overflow: hidden;
+            animation: glitch-anim-2 2s linear infinite;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip-path: inset(45% 0 30% 0); }
+            20% { clip-path: inset(10% 0 80% 0); }
+            40% { clip-path: inset(70% 0 5% 0); }
+            60% { clip-path: inset(20% 0 70% 0); }
+            80% { clip-path: inset(55% 0 10% 0); }
+            100% { clip-path: inset(45% 0 30% 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip-path: inset(75% 0 10% 0); }
+            20% { clip-path: inset(50% 0 20% 0); }
+            40% { clip-path: inset(5% 0 85% 0); }
+            60% { clip-path: inset(80% 0 10% 0); }
+            80% { clip-path: inset(25% 0 65% 0); }
+            100% { clip-path: inset(75% 0 10% 0); }
+        }
+    </style>
 </head>
-<body>
-<div class="toast" id="toast"></div>
-<header>
- <h1>Super Trunfo - Países</h1>
- <p>Cadastre e compare cartas de cidades.</p>
-</header>
-<main>
- <section id="levelMenu">
-  <h2 style="text-align:center">Selecione o Nível</h2>
-  <div class="levels">
-   <div class="level-card"><button class="btn primary" onclick="setLevel('novice')">Novato</button>
-    <p>Área, PIB e Pontos Turísticos. Ideal para conhecer o jogo.</p></div>
-   <div class="level-card"><button class="btn primary" onclick="setLevel('adventurer')">Aventureiro</button>
-    <p>Novato + População, Densidade Populacional e PIB per capita.</p></div>
-   <div class="level-card"><button class="btn primary" onclick="setLevel('master')">Mestre</button>
-    <p>Todos os atributos + o Super Poder de cada carta.</p></div>
-  </div>
-  <p style="text-align:center;color:#9ca3af">Sem login: abre e joga direto. Já vem com cartas de exemplo — cadastre as suas e compare.</p>
- </section>
+<body class="p-4 md:p-10 bg-gradient-to-br from-gray-900 via-blue-950 to-black min-h-screen text-gray-200">
 
- <section id="levelContent" class="hidden">
-  <div class="toolbar">
-   <button class="btn secondary" onclick="backToMenu()">← Voltar</button>
-   <span id="levelLabel" style="color:#c084fc;font-weight:800"></span>
-  </div>
+    <!-- Mensagem de carregamento ou erro -->
+    <div id="message-container" class="message-box fixed rounded-lg shadow-xl p-4 transition-transform duration-300 transform scale-0 bg-blue-500 text-white">
+        <span id="message-text"></span>
+    </div>
 
-  <h2>Cadastrar Nova Carta</h2>
-  <form id="cardForm" onsubmit="addCard(event)">
-   <label>Nome da Cidade<input id="cidade" required placeholder="Ex.: Porto Alegre"></label>
-   <label>Nome do País<input id="pais" required placeholder="Ex.: Brasil"></label>
-   <label>População<input id="populacao" type="number" min="1" required placeholder="Ex.: 1332570"></label>
-   <label>Área (km²)<input id="area" type="number" min="0.01" step="0.01" required placeholder="Ex.: 496.8"></label>
-   <label>PIB (milhões de US$)<input id="pib" type="number" min="0" required placeholder="Ex.: 20000"></label>
-   <label>Pontos Turísticos<input id="pontos" type="number" min="0" required placeholder="Ex.: 25"></label>
-   <div class="form-actions"><button class="btn primary" type="submit">Cadastrar Carta</button></div>
-  </form>
+    <!-- Título e Introdução -->
+    <header class="text-center mb-10 mt-6">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-cyan-400 leading-tight mb-2 glitch" data-text="Super Trunfo - Países">Super Trunfo - Países</h1>
+        <p class="text-lg text-gray-400 font-medium">Cadastre e compare cartas de cidades.</p>
+    </header>
 
-  <h2>Cartas Cadastradas</h2>
-  <div class="cards" id="cards"></div>
-  <p class="empty hidden" id="emptyMsg">Nenhuma carta cadastrada ainda.</p>
-  <p style="text-align:center"><button class="btn ghost" onclick="restoreExamples()">Restaurar cartas de exemplo</button></p>
+    <main class="max-w-7xl mx-auto bg-gray-900 p-8 md:p-12 rounded-3xl shadow-2xl border-2 border-purple-500">
 
-  <section id="comparison">
-   <h2>Comparar Cartas</h2>
-   <div class="compare-grid">
-    <label>Primeira Carta<select id="sel1"></select></label>
-    <label>Segunda Carta<select id="sel2"></select></label>
-    <button class="btn secondary" onclick="compare()">Comparar!</button>
-   </div>
-   <div class="results hidden" id="results"></div>
-  </section>
- </section>
-</main>
-<p class="note">Demo interativa reconstruída para portfólio — suas cartas ficam salvas só neste navegador (localStorage), sem autenticação.</p>
+        <!-- Menu Principal de Níveis -->
+        <section id="level-menu" class="text-center">
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6 border-b-2 border-purple-500 pb-2">Selecione o Nível</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <button data-level="novice" class="level-button btn-primary bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-3 px-8 rounded-full shadow-lg">
+                    Novato
+                </button>
+                <button data-level="adventurer" class="level-button btn-primary bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-3 px-8 rounded-full shadow-lg">
+                    Aventureiro
+                </button>
+                <button data-level="master" class="level-button btn-primary bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-3 px-8 rounded-full shadow-lg">
+                    Mestre
+                </button>
+            </div>
+        </section>
+        
+        <!-- Conteúdo do Nível (oculto por padrão) -->
+        <section id="level-content" class="hidden">
+            <button id="back-to-menu-button" class="btn-secondary bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 px-6 rounded-full shadow-lg mb-6">
+                &larr; Voltar
+            </button>
+            
+            <!-- Formulário de Cadastro -->
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6 border-b-2 border-purple-500 pb-2">Cadastrar Nova Carta</h2>
+            <form id="card-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1" for="cidade">Nome da Cidade</label>
+                    <input class="w-full p-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-700 text-white" type="text" id="cidade" required>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1" for="pais">Nome do País</label>
+                    <input class="w-full p-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-700 text-white" type="text" id="pais" required>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1" for="populacao">População</label>
+                    <input class="w-full p-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-700 text-white" type="number" id="populacao" required>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1" for="area">Área (km²)</label>
+                    <input class="w-full p-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-700 text-white" type="number" step="0.01" id="area" required>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1" for="pib">PIB (milhões de US$)</label>
+                    <input class="w-full p-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-700 text-white" type="number" id="pib" required>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1" for="pontos_turisticos">Pontos Turísticos</label>
+                    <input class="w-full p-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-700 text-white" type="number" id="pontos_turisticos" required>
+                </div>
+                <div class="md:col-span-2 lg:col-span-3 text-center pt-4">
+                    <button type="submit" class="btn-primary bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-3 px-8 rounded-full shadow-lg">
+                        Cadastrar Carta
+                    </button>
+                </div>
+            </form>
 
-<script>
-const PROPS=[
- {key:"populacao",name:"População",maiorVence:true,levels:["adventurer","master"],fmt:v=>Math.round(v).toLocaleString("pt-BR")},
- {key:"area",name:"Área",maiorVence:true,levels:["novice","adventurer","master"],fmt:v=>v.toFixed(2)+" km²"},
- {key:"pib",name:"PIB",maiorVence:true,levels:["novice","adventurer","master"],fmt:v=>Math.round(v).toLocaleString("pt-BR")+" mi US$"},
- {key:"pontos_turisticos",name:"Pontos Turísticos",maiorVence:true,levels:["novice","adventurer","master"],fmt:v=>String(v)},
- {key:"densidade_populacional",name:"Densidade Populacional",maiorVence:false,levels:["adventurer","master"],fmt:v=>v.toFixed(2)+" hab/km²"},
- {key:"pib_per_capita",name:"PIB per capita",maiorVence:true,levels:["adventurer","master"],fmt:v=>v.toFixed(2)+" US$"},
- {key:"super_poder",name:"Super Poder",maiorVence:true,levels:["master"],fmt:v=>Math.round(v).toLocaleString("pt-BR")}
-];
-const LEVEL_NAMES={novice:"Novato",adventurer:"Aventureiro",master:"Mestre"};
-const EXAMPLES=[
- {nome_cidade:"Porto Alegre",nome_pais:"Brasil",populacao:1332570,area:496.8,pib:20500,pontos_turisticos:28},
- {nome_cidade:"São Paulo",nome_pais:"Brasil",populacao:11451245,area:1521.11,pib:145000,pontos_turisticos:45},
- {nome_cidade:"Rio de Janeiro",nome_pais:"Brasil",populacao:6211223,area:1200.18,pib:92000,pontos_turisticos:50},
- {nome_cidade:"Lisboa",nome_pais:"Portugal",populacao:545796,area:100.05,pib:32000,pontos_turisticos:38},
- {nome_cidade:"Buenos Aires",nome_pais:"Argentina",populacao:3121707,area:203,pib:82000,pontos_turisticos:34},
- {nome_cidade:"Toledo",nome_pais:"Brasil (PR)",populacao:150470,area:1196.76,pib:2800,pontos_turisticos:12}
-];
-let level="master", cards=[];
-const $=id=>document.getElementById(id);
-function toast(msg,err){const t=$("toast");t.textContent=msg;t.className="toast show"+(err?" err":"");setTimeout(()=>t.classList.remove("show"),3000)}
-function calc(c){
- c.densidade_populacional=c.area>0?c.populacao/c.area:0;
- c.pib_per_capita=c.populacao>0?c.pib/c.populacao:0;
- c.super_poder=c.populacao+c.area+c.pib+c.pontos_turisticos;
- return c;
-}
-function codeFor(i){return String.fromCharCode(65+Math.floor(i/4))+String((i%4)+1).padStart(2,"0")}
-function save(){try{localStorage.setItem("super-trunfo-paises",JSON.stringify(cards))}catch(e){}}
-function load(){
- try{const raw=localStorage.getItem("super-trunfo-paises");if(raw){cards=JSON.parse(raw).map(calc);return}}catch(e){}
- cards=EXAMPLES.map(c=>calc(Object.assign({},c)));
-}
-function setLevel(l){
- level=l;
- $("levelMenu").classList.add("hidden");
- $("levelContent").classList.remove("hidden");
- $("levelLabel").textContent="Nível: "+LEVEL_NAMES[l];
- render();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function backToMenu(){
- $("levelContent").classList.add("hidden");
- $("levelMenu").classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function visibleProps(){return PROPS.filter(p=>p.levels.includes(level))}
-function render(){
- const box=$("cards");
- $("emptyMsg").classList.toggle("hidden",cards.length>0);
- box.innerHTML=cards.map((c,i)=>{
-  const rows=[
-   '<li><b>População:</b> '+Math.round(c.populacao).toLocaleString("pt-BR")+'</li>',
-   '<li><b>Área:</b> '+c.area.toFixed(2)+' km²</li>',
-   '<li><b>PIB:</b> '+Math.round(c.pib).toLocaleString("pt-BR")+' mi US$</li>',
-   '<li><b>Pontos Turísticos:</b> '+c.pontos_turisticos+'</li>'
-  ];
-  if(level!=="novice"){
-   rows.push('<li><b>Densidade Populacional:</b> '+c.densidade_populacional.toFixed(2)+' hab/km²</li>');
-   rows.push('<li><b>PIB per capita:</b> '+c.pib_per_capita.toFixed(2)+' US$</li>');
-  }
-  return '<article class="card"><div class="code">'+codeFor(i)+'</div><h3>'+esc(c.nome_cidade)+'</h3>'+
-   '<p class="country">'+esc(c.nome_pais)+'</p><ul>'+rows.join("")+'</ul>'+
-   (level==="master"?'<div class="super">Super Poder: '+Math.round(c.super_poder).toLocaleString("pt-BR")+'</div>':"")+
-   '<button class="del" onclick="removeCard('+i+')">Excluir carta</button></article>';
- }).join("");
- const opts=cards.map((c,i)=>'<option value="'+i+'">'+esc(c.nome_cidade)+' ('+codeFor(i)+')</option>').join("");
- $("sel1").innerHTML=opts;$("sel2").innerHTML=opts;
- if(cards.length>1)$("sel2").selectedIndex=1;
-}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function addCard(e){
- e.preventDefault();
- const c=calc({
-  nome_cidade:$("cidade").value.trim(),
-  nome_pais:$("pais").value.trim(),
-  populacao:parseInt($("populacao").value,10),
-  area:parseFloat($("area").value),
-  pib:parseInt($("pib").value,10),
-  pontos_turisticos:parseInt($("pontos").value,10)
- });
- if(!c.nome_cidade||!c.nome_pais||!(c.populacao>0)||!(c.area>0)||isNaN(c.pib)||isNaN(c.pontos_turisticos)){
-  toast("Preencha todos os campos com valores válidos.",true);return;
- }
- cards.push(c);save();render();
- e.target.reset();
- toast("Carta cadastrada com sucesso! Código "+codeFor(cards.length-1));
- document.querySelector("#comparison").scrollIntoView({behavior:"smooth"});
-}
-function removeCard(i){
- const name=cards[i].nome_cidade;
- cards.splice(i,1);save();render();
- $("results").classList.add("hidden");
- toast("Carta de "+name+" excluída.");
-}
-function restoreExamples(){
- cards=EXAMPLES.map(c=>calc(Object.assign({},c)));
- save();render();$("results").classList.add("hidden");
- toast("Cartas de exemplo restauradas!");
-}
-function compare(){
- if(cards.length<2){toast("Cadastre pelo menos 2 cartas para comparar.",true);return}
- const i1=parseInt($("sel1").value,10),i2=parseInt($("sel2").value,10);
- if(i1===i2){toast("Selecione cartas diferentes para comparar.",true);return}
- const a=cards[i1],b=cards[i2];
- let winsA=0,winsB=0;
- const rows=visibleProps().map(p=>{
-  const va=a[p.key],vb=b[p.key];
-  let winner;
-  if(va===vb)winner="Empate";
-  else if(p.maiorVence?(va>vb):(va<vb)){winner='<span class="win">Vencedora: Carta 1 ('+esc(a.nome_cidade)+')</span>';winsA++}
-  else{winner='<span class="win">Vencedora: Carta 2 ('+esc(b.nome_cidade)+')</span>';winsB++}
-  return '<tr><td><b>'+p.name+'</b>'+(p.maiorVence?"":" <small>(menor vence)</small>")+'</td><td>'+p.fmt(va)+'</td><td>'+p.fmt(vb)+'</td><td>'+winner+'</td></tr>';
- }).join("");
- const champion=winsA>winsB?esc(a.nome_cidade):winsB>winsA?esc(b.nome_cidade):null;
- $("results").innerHTML='<h3 style="text-align:center;color:#d1d5db;margin-top:0">Resultado da Comparação</h3>'+
- '<p style="text-align:center;font-size:18px">Comparando: <b style="color:#22d3ee">'+esc(a.nome_cidade)+'</b> vs <b style="color:#c084fc">'+esc(b.nome_cidade)+'</b></p>'+
- '<div style="overflow-x:auto"><table><tr><th>Atributo</th><th>Carta 1</th><th>Carta 2</th><th>Resultado</th></tr>'+rows+'</table></div>'+
- '<p class="score">Placar: <b style="color:#22d3ee">'+winsA+'</b> × <b style="color:#c084fc">'+winsB+'</b> — '+
- (champion?'🏆 <b>'+champion+'</b> venceu a rodada!':'🤝 Empate na rodada!')+'</p>';
- $("results").classList.remove("hidden");
- $("results").scrollIntoView({behavior:"smooth"});
-}
-load();
-</script>
+            <!-- Exibição de Cartas -->
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6 border-b-2 border-purple-500 pb-2">Cartas Cadastradas</h2>
+            <div id="user-id-display" class="mb-4 text-sm text-gray-500 text-center"></div>
+            <div id="cards-display" class="grid card-container gap-6">
+                <!-- As cartas serão renderizadas aqui -->
+            </div>
+            
+            <!-- Comparação de Cartas (Visível apenas no Nível Mestre) -->
+            <section id="comparison-section" class="mt-10 hidden">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-6 border-b-2 border-purple-500 pb-2">Comparar Cartas</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-end mb-6">
+                    <div>
+                        <label class="block text-gray-300 font-medium mb-1" for="card1-select">Primeira Carta</label>
+                        <select id="card1-select" class="w-full p-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-700 text-white"></select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 font-medium mb-1" for="card2-select">Segunda Carta</label>
+                        <select id="card2-select" class="w-full p-3 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-gray-700 text-white"></select>
+                    </div>
+                </div>
+                <div class="text-center mb-6">
+                    <button id="compare-button" class="btn-secondary bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-8 rounded-full shadow-lg">
+                        Comparar!
+                    </button>
+                </div>
+                
+                <div id="comparison-results" class="bg-gray-800 p-6 rounded-xl shadow-inner hidden border border-gray-700">
+                    <h3 class="text-xl font-semibold text-gray-300 mb-4 text-center">Resultado da Comparação</h3>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        // DEMO ESTÁTICA (única adaptação): shim local no lugar do Firebase Auth/Firestore,
+        // com os mesmos nomes de função usados pelo código original abaixo (que segue idêntico).
+        // Cartas ficam no localStorage do navegador; sem login e sem servidor.
+        const setLogLevel = () => {};
+        const initializeApp = () => ({});
+        const getAuth = () => ({});
+        const getFirestore = () => ({});
+        const signInAnonymously = async () => {};
+        const signInWithCustomToken = async () => {};
+        const onAuthStateChanged = (auth, cb) => cb({ uid: 'demo-local' });
+        const collection = (...parts) => parts.join('/');
+        const _demoListeners = [];
+        const _demoLoad = () => { try { return JSON.parse(localStorage.getItem('super-trunfo-paises-demo') || '[]'); } catch (e) { return []; } };
+        const _demoEmit = () => {
+            const cards = _demoLoad();
+            const snapshot = { forEach: (fn) => cards.forEach((data, i) => fn({ id: 'demo-' + i, data: () => data })) };
+            _demoListeners.forEach((cb) => cb(snapshot));
+        };
+        const onSnapshot = (col, cb) => { _demoListeners.push(cb); _demoEmit(); return () => {}; };
+        const addDoc = async (col, data) => {
+            const cards = _demoLoad(); cards.push(data);
+            localStorage.setItem('super-trunfo-paises-demo', JSON.stringify(cards));
+            _demoEmit();
+        };
+
+        setLogLevel('debug');
+
+        const appId = 'demo-local';
+        const firebaseConfig = {};
+        const initialAuthToken = null;
+
+        const levelMenu = document.getElementById('level-menu');
+        const levelContent = document.getElementById('level-content');
+        const backToMenuButton = document.getElementById('back-to-menu-button');
+        const form = document.getElementById('card-form');
+        const cardsDisplay = document.getElementById('cards-display');
+        const card1Select = document.getElementById('card1-select');
+        const card2Select = document.getElementById('card2-select');
+        const compareButton = document.getElementById('compare-button');
+        const comparisonResults = document.getElementById('comparison-results');
+        const comparisonSection = document.getElementById('comparison-section');
+        const userIdDisplay = document.getElementById('user-id-display');
+        const messageContainer = document.getElementById('message-container');
+        const messageText = document.getElementById('message-text');
+
+        let db, auth, userId;
+        let allCards = [];
+        let cartaCount = 0;
+        let currentLevel = '';
+        
+        const properties = {
+            'populacao': { name: 'População', maiorVence: true, visibleAt: ['adventurer', 'master'] },
+            'area': { name: 'Área', maiorVence: true, visibleAt: ['novice', 'adventurer', 'master'] },
+            'pib': { name: 'PIB', maiorVence: true, visibleAt: ['novice', 'adventurer', 'master'] },
+            'pontos_turisticos': { name: 'Pontos Turísticos', maiorVence: true, visibleAt: ['novice', 'adventurer', 'master'] },
+            'densidade_populacional': { name: 'Densidade Populacional', maiorVence: false, visibleAt: ['adventurer', 'master'] }, 
+            'pib_per_capita': { name: 'PIB per capita', maiorVence: true, visibleAt: ['adventurer', 'master'] },
+            'super_poder': { name: 'Super Poder', maiorVence: true, visibleAt: ['master'] },
+        };
+        
+        const showMessage = (msg, isError = false) => {
+            messageText.textContent = msg;
+            messageContainer.style.backgroundColor = isError ? '#ef4444' : '#3b82f6';
+            messageContainer.classList.remove('scale-0');
+            messageContainer.classList.add('scale-100');
+            setTimeout(() => {
+                messageContainer.classList.remove('scale-100');
+                messageContainer.classList.add('scale-0');
+            }, 3000);
+        };
+
+        const calcularPropriedades = (carta) => {
+            carta.densidade_populacional = carta.area > 0 ? carta.populacao / carta.area : 0;
+            carta.pib_per_capita = carta.populacao > 0 ? carta.pib / carta.populacao : 0;
+            carta.super_poder = carta.populacao + carta.area + carta.pib + carta.pontos_turisticos;
+            return carta;
+        };
+
+        const renderCards = (cartas, level) => {
+            cardsDisplay.innerHTML = '';
+            card1Select.innerHTML = '';
+            card2Select.innerHTML = '';
+
+            if (cartas.length === 0) {
+                cardsDisplay.innerHTML = '<p class="text-center text-gray-500 md:col-span-2 lg:col-span-3">Nenhuma carta cadastrada ainda.</p>';
+                return;
+            }
+
+            cartas.forEach(carta => {
+                const isMasterLevel = level === 'master';
+                const isAdventurerLevel = level === 'adventurer';
+                
+                let propertiesHtml = `
+                    <li><span class="font-medium">População:</span> ${carta.populacao.toLocaleString()}</li>
+                    <li><span class="font-medium">Área:</span> ${carta.area.toFixed(2)} km²</li>
+                    <li><span class="font-medium">PIB:</span> ${carta.pib.toLocaleString()} mi US$</li>
+                    <li><span class="font-medium">Pontos Turísticos:</span> ${carta.pontos_turisticos}</li>
+                `;
+
+                if (isAdventurerLevel || isMasterLevel) {
+                    propertiesHtml += `
+                        <li><span class="font-medium">Densidade Populacional:</span> ${carta.densidade_populacional.toFixed(2)} hab/km²</li>
+                        <li><span class="font-medium">PIB per capita:</span> ${carta.pib_per_capita.toFixed(2)} US$</li>
+                    `;
+                }
+
+                let superPowerHtml = '';
+                if (isMasterLevel) {
+                    superPowerHtml = `
+                        <div class="mt-4 pt-4 border-t border-gray-700 text-center">
+                            <span class="text-lg font-extrabold text-purple-400">Super Poder: ${carta.super_poder.toLocaleString()}</span>
+                        </div>
+                    `;
+                }
+
+                const cardHtml = `
+                    <div class="card-item p-6 rounded-2xl shadow-lg border border-gray-700">
+                        <div class="text-sm font-semibold text-gray-400 mb-2">${carta.codigo}</div>
+                        <h3 class="text-xl font-bold text-cyan-400">${carta.nome_cidade}</h3>
+                        <p class="text-gray-400 mb-4">${carta.nome_pais}</p>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            ${propertiesHtml}
+                        </ul>
+                        ${superPowerHtml}
+                    </div>
+                `;
+                cardsDisplay.innerHTML += cardHtml;
+
+                if (isMasterLevel) {
+                    const option = `<option value="${carta.codigo}" class="bg-gray-700 text-white">${carta.nome_cidade} (${carta.codigo})</option>`;
+                    card1Select.innerHTML += option;
+                    card2Select.innerHTML += option;
+                }
+            });
+        };
+
+        const compararCartas = () => {
+            const codigo1 = card1Select.value;
+            const codigo2 = card2Select.value;
+
+            if (!codigo1 || !codigo2) {
+                showMessage('Selecione duas cartas para comparar.', true);
+                return;
+            }
+            if (codigo1 === codigo2) {
+                showMessage('Selecione cartas diferentes para comparar.', true);
+                return;
+            }
+
+            const carta1 = allCards.find(c => c.codigo === codigo1);
+            const carta2 = allCards.find(c => c.codigo === codigo2);
+            
+            comparisonResults.innerHTML = '';
+            comparisonResults.classList.remove('hidden');
+
+            let resultHtml = `
+                <p class="text-lg font-semibold text-gray-300 mb-4 text-center">
+                    Comparando: <span class="text-cyan-400 font-bold">${carta1.nome_cidade}</span> vs <span class="text-purple-400 font-bold">${carta2.nome_cidade}</span>
+                </p>
+                <ul class="space-y-2">
+            `;
+
+            for (const prop in properties) {
+                if (properties[prop].visibleAt.includes('master')) {
+                    const val1 = carta1[prop];
+                    const val2 = carta2[prop];
+                    const maiorVence = properties[prop].maiorVence;
+                    let vencedor = '';
+
+                    if (maiorVence) {
+                        if (val1 > val2) {
+                            vencedor = 'Vencedora: <span class="text-green-400 font-bold">Carta 1</span>';
+                        } else if (val2 > val1) {
+                            vencedor = 'Vencedora: <span class="text-green-400 font-bold">Carta 2</span>';
+                        } else {
+                            vencedor = 'Empate';
+                        }
+                    } else { 
+                        if (val1 < val2) {
+                            vencedor = 'Vencedora: <span class="text-green-400 font-bold">Carta 1</span>';
+                        } else if (val2 < val1) {
+                            vencedor = 'Vencedora: <span class="text-green-400 font-bold">Carta 2</span>';
+                        } else {
+                            vencedor = 'Empate';
+                        }
+                    }
+                    
+                    resultHtml += `<li class="border-b border-gray-700 pb-2"><span class="font-medium">${properties[prop].name}:</span> ${vencedor}</li>`;
+                }
+            }
+            
+            resultHtml += '</ul>';
+            comparisonResults.innerHTML = resultHtml;
+        };
+        
+        const init = async () => {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        userIdDisplay.textContent = `Seu ID de usuário: ${userId}`;
+                        const userCardsCollection = collection(db, 'artifacts', appId, 'users', userId, 'cartas_super_trunfo');
+                        
+                        onSnapshot(userCardsCollection, (snapshot) => {
+                            allCards = [];
+                            cartaCount = 0;
+                            snapshot.forEach(doc => {
+                                const data = doc.data();
+                                const carta = calcularPropriedades({ id: doc.id, ...data });
+                                allCards.push(carta);
+                                cartaCount++;
+                            });
+                            // Re-renderiza as cartas no nível atual
+                            if (currentLevel) {
+                                renderCards(allCards, currentLevel);
+                            }
+                        });
+
+                    } else {
+                        showMessage('Erro de autenticação.', true);
+                    }
+                });
+            } catch (error) {
+                console.error("Erro ao inicializar o Firebase:", error);
+                showMessage('Falha ao conectar com o banco de dados.', true);
+            }
+        };
+
+        document.querySelectorAll('.level-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                currentLevel = e.target.dataset.level;
+                levelMenu.classList.add('hidden');
+                levelContent.classList.remove('hidden');
+                
+                // Gerencia a visibilidade de elementos com base no nível
+                if (currentLevel === 'master') {
+                    comparisonSection.classList.remove('hidden');
+                } else {
+                    comparisonSection.classList.add('hidden');
+                }
+                
+                // Renderiza as cartas com base no nível
+                renderCards(allCards, currentLevel);
+            });
+        });
+        
+        backToMenuButton.addEventListener('click', () => {
+            levelContent.classList.add('hidden');
+            levelMenu.classList.remove('hidden');
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const estado_char = String.fromCharCode(65 + Math.floor(cartaCount / 4));
+            const cidade_num = (cartaCount % 4) + 1;
+            const codigo_carta = `${estado_char}${String(cidade_num).padStart(2, '0')}`;
+            cartaCount++;
+
+            const novaCarta = {
+                codigo: codigo_carta,
+                nome_cidade: document.getElementById('cidade').value,
+                nome_pais: document.getElementById('pais').value,
+                populacao: parseInt(document.getElementById('populacao').value),
+                area: parseFloat(document.getElementById('area').value),
+                pib: parseInt(document.getElementById('pib').value),
+                pontos_turisticos: parseInt(document.getElementById('pontos_turisticos').value),
+            };
+
+            if (userId) {
+                try {
+                    const userCardsCollection = collection(db, 'artifacts', appId, 'users', userId, 'cartas_super_trunfo');
+                    await addDoc(userCardsCollection, novaCarta);
+                    showMessage('Carta cadastrada com sucesso!');
+                    form.reset();
+                } catch (error) {
+                    console.error("Erro ao adicionar documento:", error);
+                    showMessage('Erro ao salvar a carta.', true);
+                }
+            } else {
+                showMessage('Aguardando autenticação...', true);
+            }
+        });
+
+        compareButton.addEventListener('click', compararCartas);
+        
+        window.onload = init;
+    </script>
 </body>
 </html>

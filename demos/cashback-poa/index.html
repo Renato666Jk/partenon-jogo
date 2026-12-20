@@ -1,641 +1,496 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cashback POA — Demo interativa | Renato Machado</title>
-<meta name="description" content="Demo web navegável do app Cashback POA: ofertas, programas de cashback de Porto Alegre, calculadora, comparador de preços e favoritos.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashback POA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 <style>
-:root{--green:#0e9f6e;--deep:#063b2a;--deep2:#065f46;--bg:#f4f7f5;--card:#fff;--ink:#14201a;--mut:#64736b;--line:#e3eae5;--red:#c81e1e;--amber:#b45309;--radius:16px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 600px at 15% 0%,#0a5c40 0,transparent 60%),radial-gradient(800px 500px at 90% 100%,#123a2c 0,transparent 55%),#04150f;color:var(--ink);min-height:100dvh}
-a{color:var(--deep2)}
-button{font:inherit;cursor:pointer}
-.stage{max-width:1180px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:1fr 430px;gap:44px;align-items:center;min-height:100dvh}
-.intro{color:#e8f5ee}
-.intro .back{color:#9fd8bd;text-decoration:none;font-size:14px}
-.intro h1{font-size:clamp(38px,5vw,58px);line-height:1.05;margin:18px 0 14px;letter-spacing:-.02em}
-.intro h1 span{color:#3ddc97}
-.intro p{color:#c4ddd0;font-size:17px;line-height:1.6;max-width:52ch}
-.intro ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;color:#dcefe4;font-size:15px}
-.intro li::before{content:"✓";color:#3ddc97;font-weight:800;margin-right:10px}
-.pill{display:inline-block;padding:5px 12px;border:1px solid #2b6b50;border-radius:99px;font-size:12.5px;color:#a9e6c6;background:rgba(14,159,110,.12)}
-.note{font-size:13px;color:#8fb3a1;line-height:1.55;margin-top:26px;max-width:52ch}
-/* ---------- phone ---------- */
-.phone{width:430px;max-width:100%;height:min(900px,calc(100dvh - 40px));background:var(--bg);border-radius:42px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 10px #0c0f0e,0 0 0 12px #2a2f2d;margin:0 auto}
-.appbar{background:#fff;padding:14px 18px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);z-index:5}
-.appbar .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--deep2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
-.appbar b{font-size:16.5px}
-.appbar .demo-tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--deep2);background:#e6f4ee;padding:4px 9px;border-radius:99px}
-.screen{flex:1;overflow-y:auto;overscroll-behavior:contain;display:none;padding-bottom:26px;scrollbar-width:none}
-.screen::-webkit-scrollbar{display:none}
-.screen.active{display:block}
-.bottomnav{background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
-.bottomnav button{background:none;border:0;color:var(--mut);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px}
-.bottomnav button .ic{font-size:21px;line-height:1;filter:grayscale(1);opacity:.55}
-.bottomnav button.on{color:var(--deep2)}
-.bottomnav button.on .ic{filter:none;opacity:1;background:#e6f4ee;border-radius:99px;padding:2px 16px}
-/* home */
-.hero{background:var(--deep);border-radius:0 0 28px 28px;padding:18px 20px 22px;color:#fff}
-.hero .row{display:flex;align-items:center;gap:10px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:19px;flex:none}
-.hero small{color:#ffffffb3;display:block;font-size:12px}
-.hero .hello{font-weight:700}
-.iconbtn{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:17px}
-.balance-label{color:#ffffffb3;font-size:12px;margin-top:18px}
-.balance{font-size:30px;font-weight:800;letter-spacing:-.01em}
-.balance-sub{font-size:11.5px;color:#9fd8bd}
-.search{margin-top:14px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:0 16px}
-.search input{flex:1;border:0;outline:0;padding:13px 0;font:inherit;font-size:14.5px;background:none;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;font-family:Roboto,system-ui,sans-serif;background:#e8ecea;color:#191c1a}
+#phone{max-width:560px;margin:0 auto;background:#f7faf8;min-height:100dvh;display:flex;flex-direction:column;box-shadow:0 0 24px rgba(0,0,0,.15)}
+header{position:sticky;top:0;z-index:20;background:#f7faf8;padding:14px 16px;font-size:20px;font-weight:500;display:flex;align-items:center;gap:8px}
+header button{border:0;background:none;cursor:pointer;padding:4px}
+main{flex:1;padding-bottom:24px;overflow-x:hidden}
+nav{position:sticky;bottom:0;z-index:20;background:#eef3f0;display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;cursor:pointer;font:500 12px Roboto;color:#3f4943;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav .pill{padding:3px 18px;border-radius:999px;line-height:1}
+nav button.sel .pill{background:#a8e8c8;color:#063b2a}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;vertical-align:middle}
+.ms.fill{font-variation-settings:'FILL' 1}
+.card{background:#fff;border:1px solid #e3e8e4;border-radius:16px;margin:6px 16px;padding:14px}
+button.card{width:calc(100% - 32px);text-align:left;font:inherit;cursor:pointer}
+.banner{margin:12px 16px 4px;padding:12px;border-radius:12px;background:#d9e8dc;color:#24352a;display:flex;gap:10px;font-size:14px}
+.hero{background:#063b2a;border-radius:0 0 28px 28px;padding:18px 20px 22px;color:#fff}
+.avatar{border-radius:30%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.searchbar{width:100%;border:0;border-radius:999px;padding:14px 16px 14px 48px;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' viewBox='0 -960 960 960' width='24'%3E%3Cpath d='M784-120 532-372q-30 24-69 36t-83 12q-109 0-184.5-75.5T120-584q0-109 75.5-184.5T380-844q109 0 184.5 75.5T640-584q0 44-12 83t-36 69l252 252-60 60ZM380-624q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29Z'/%3E%3C/svg%3E") 14px center no-repeat;outline:none}
 .cats{display:flex;justify-content:space-between;padding:18px 16px 2px}
-.cat{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ink);width:64px}
-.cat .circ{width:52px;height:52px;border-radius:50%;background:#e6f4ee;display:grid;place-items:center;font-size:23px;transition:.15s}
-.cat.on .circ{background:var(--green)}
-.cat.calc .circ{background:#fff1e0}
-.banner{margin:16px;padding:16px;border-radius:18px;background:linear-gradient(120deg,var(--green),var(--deep2));color:#fff;display:flex;gap:12px;align-items:center}
-.banner b{font-size:17px}
-.banner p{margin:4px 0 0;font-size:12px;color:#ffffffc9;line-height:1.45}
-.banner .big-ic{font-size:42px;margin-left:auto}
-.actions{display:flex;gap:10px;padding:2px 16px}
-.actions button{flex:1;padding:12px 6px;border-radius:14px;border:1.5px solid #bcd8c9;background:#fff;font-weight:700;color:var(--deep2);font-size:13.5px}
-.actions button:active{background:#e6f4ee}
-h2.sec{font-size:16.5px;margin:20px 16px 4px;display:flex;align-items:center;gap:7px}
-.sub{font-size:11.5px;color:var(--mut);margin:0 16px 8px;line-height:1.45}
-.offers{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 10px;scrollbar-width:none}
-.offers::-webkit-scrollbar{display:none}
-.offer{flex:0 0 168px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;padding:0;color:var(--ink)}
-.offer .ph{height:92px;position:relative;background:linear-gradient(135deg,#dcefe4,#bfe3d2);display:grid;place-items:center;font-size:42px}
-.offer .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.offer .off{position:absolute;top:6px;left:6px;background:#b91c1c;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;z-index:2}
-.offer .bd{padding:9px 11px 11px}
-.offer .name{font-weight:700;font-size:13.5px;line-height:1.3;min-height:35px}
-.store{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);margin:3px 0}
-.store .dot{width:20px;height:20px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
-.old{font-size:11px;color:var(--mut);text-decoration:line-through}
-.price{font-size:17px;font-weight:800;color:#15803d}
-.cb{font-size:11px;font-weight:700;color:#166534}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:10px 16px;padding:15px}
+.cats button{border:0;background:none;cursor:pointer;font:600 11px Roboto;color:#191c1a;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:19%}
+.cats .circ{width:52px;height:52px;border-radius:50%;background:#e6f4ee;color:#065f46;display:flex;align-items:center;justify-content:center}
+.cats button.sel .circ{background:#0e9f6e;color:#fff}
+.promo{margin:16px 16px 4px;padding:16px;border-radius:18px;background:linear-gradient(90deg,#0e9f6e,#065f46);color:#fff;display:flex;align-items:center;gap:12px}
+.rowbtns{display:flex;gap:10px;padding:8px 16px}
+.btn{border-radius:14px;padding:13px 16px;font:600 14px Roboto;cursor:pointer;border:0}
+.btn.out{background:transparent;border:1px solid #8a938c;color:#065f46;flex:1}
+.btn.fill{background:#0e9f6e;color:#fff;width:100%}
+.btn.fill:disabled{background:#b9c4bc;cursor:default}
+.btn.out:disabled{color:#9aa39c;border-color:#cfd6d0;cursor:default}
+h2.sec{font-size:16px;margin:16px 16px 4px;display:flex;align-items:center;gap:6px}
+.small{font-size:12px}.muted{color:#5b665e}.pad{padding:0 16px}
+.offers{display:flex;gap:8px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
+.offer{flex:0 0 168px;background:#fff;border:1px solid #e3e8e4;border-radius:16px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit}
+.offer .img{height:92px;position:relative;background:#eef3f0}
+.offer img{width:100%;height:92px;object-fit:cover;display:block}
+.offer .disc{position:absolute;top:6px;left:6px;background:#b71c1c;color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:8px}
+.offer .bd{padding:8px 10px 10px}
 .prog{display:flex;gap:12px;align-items:flex-start}
-.pav{width:52px;height:52px;border-radius:16px;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
-.prog .info{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:var(--ink)}
-.prog .name{font-weight:700;font-size:15.5px}
-.prog .meta{font-size:12px;color:var(--mut);margin:2px 0}
-.prog .head{font-size:12.5px;color:#3d4a43;line-height:1.4}
-.badge{display:inline-flex;gap:4px;align-items:center;background:#d9f2e4;color:#065f46;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;margin-top:8px;max-width:100%}
-.heart{background:none;border:0;font-size:21px;color:#b6c2ba;padding:2px;line-height:1}
-.heart.fav{color:var(--red)}
-.empty{padding:28px 24px;text-align:center;color:var(--mut);font-size:14px;line-height:1.55}
-.market{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:8px 16px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;color:var(--ink)}
-.market .info{flex:1}.market b{font-size:14.5px}.market small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.4}
-.market .dist{font-size:12px;font-weight:800;color:var(--deep2);background:#e6f4ee;padding:4px 9px;border-radius:99px;white-space:nowrap}
-.foot-note{font-size:11.5px;color:var(--mut);line-height:1.55;margin:18px 16px 0}
-/* generic screens */
-.page{padding:18px 16px 0}
-.page h2{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
-.page .lead{font-size:13.5px;color:var(--mut);line-height:1.55;margin:0 0 16px}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12.5px;font-weight:700;color:#3d4a43;margin-bottom:5px}
-.field input,.field select{width:100%;padding:13px 14px;border:1.5px solid #cfdcd3;border-radius:14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline:none}
-.field input:focus,.field select:focus{border-color:var(--green)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:8px 14px;border-radius:99px;border:1.5px solid #cfdcd3;background:#fff;font-weight:600;font-size:13px;color:#3d4a43}
-.chip.on{background:var(--deep2);border-color:var(--deep2);color:#fff}
-.search2{margin:16px 16px 10px;display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid #cfdcd3;border-radius:99px;padding:0 16px}
-.search2 input{flex:1;border:0;outline:0;padding:12px 0;font:inherit;font-size:14px;background:none}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:15px}
-.btn:active{background:var(--deep2)}
-.btn.ghost{background:#fff;color:var(--deep2);border:1.5px solid #bcd8c9}
-.check{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;margin-bottom:9px;cursor:pointer}
-.check input{width:20px;height:20px;accent-color:var(--green);flex:none}
-.check .info{flex:1}.check b{font-size:14.5px}.check small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-.check .val{font-weight:800;color:#15803d}
-.result{background:#d9f2e4;border-radius:var(--radius);padding:16px;margin-top:16px}
-.result .r{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:14px}
-.result .r.bold{font-weight:800;font-size:15.5px}
-.result hr{border:0;border-top:1px solid #b7dfc9;margin:6px 0}
-.result .fine{font-size:11.5px;color:#2c5543;line-height:1.5;margin-top:8px}
-.switchrow{display:flex;align-items:center;gap:12px}
-.switchrow .info{flex:1}
-.toggle{width:50px;height:29px;border-radius:99px;background:#cbd5cf;border:0;position:relative;flex:none;transition:.15s}
-.toggle::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.toggle.on{background:var(--green)}.toggle.on::after{left:24px}
-.group-card .suggest{background:#d9f2e4;color:#064e3b;border-radius:12px;padding:12px;font-size:13.5px;font-weight:600;line-height:1.5;margin:8px 0}
-.rank{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--line)}
-.rank .pos{width:36px;height:36px;border-radius:50%;background:#eef3f0;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
-.rank.first .pos{background:var(--green);color:#fff}
-.rank .info{flex:1}.rank b{font-size:14px}.rank small{display:block;color:var(--mut);font-size:11.5px}
-.rank .p{font-weight:800;font-size:15.5px}
-.del{background:none;border:0;color:#9aa8a0;font-size:17px;padding:4px}
-/* profile */
-.profile-head{text-align:center;padding:26px 20px 8px}
-.profile-head .avatar{width:80px;height:80px;font-size:36px;margin:0 auto;background:#e6f4ee}
-.profile-head h3{margin:12px 0 2px;font-size:20px}
-.profile-head p{margin:4px 0;color:var(--mut);font-size:13px;line-height:1.5}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:#e6efe9;border-radius:99px;padding:4px;margin:14px 16px 4px}
-.seg button{border:0;background:none;padding:10px;border-radius:99px;font-weight:700;color:var(--mut)}
-.seg button.on{background:#fff;color:var(--deep2);box-shadow:0 1px 5px rgba(0,0,0,.12)}
-.listcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:14px 16px;overflow:hidden}
-.listrow{display:flex;align-items:center;gap:12px;padding:15px 16px;width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left;color:var(--ink);font-size:14.5px}
-.listrow:first-child{border-top:0}
-.listrow .info{flex:1}.listrow small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.4}
-.listrow .count{font-weight:800;color:var(--deep2)}
-.demo-banner{margin:14px 16px 0;background:#e0ecff;color:#1e3a5f;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.55}
-input[type=range]{width:100%;accent-color:var(--green)}
-/* sheet + toast */
-.sheet-wrap{position:absolute;inset:0;z-index:20;display:none}
-.sheet-wrap.open{display:block}
-.scrim{position:absolute;inset:0;background:rgba(4,21,15,.55)}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease;scrollbar-width:none}
-.sheet::-webkit-scrollbar{display:none}
-@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-.grab{width:44px;height:5px;border-radius:99px;background:#d5ded8;margin:4px auto 14px}
-.sheet h3{margin:0 0 4px;font-size:20px}
-.sheet .meta{color:var(--mut);font-size:13px}
-.sheet p{font-size:14px;line-height:1.6;color:#2c3a33}
-.sheet .kv{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
-.sheet .kv b{color:#15803d}
-.sheet .btn{margin-top:14px}
-.sheet .close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:#eef3f0;font-size:16px}
-.toast{position:absolute;left:16px;right:16px;bottom:92px;background:#14201a;color:#fff;padding:13px 16px;border-radius:14px;font-size:13.5px;line-height:1.45;z-index:30;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.toast.show{opacity:1;transform:none}
-.ai-answer{background:#eef7f1;border:1px solid #cde8d8;border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.6;margin-top:12px;display:none}
-.ai-answer.show{display:block}
-@media (max-width:920px){
-  .stage{grid-template-columns:1fr;padding:0;gap:0}
-  .intro{display:none}
-  .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
-}
+.prog .grow{flex:1;min-width:0}
+.prog .name{font-weight:700;font-size:16px}
+.badge{display:inline-flex;align-items:center;gap:4px;background:#b9f0d2;color:#063b2a;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700;max-width:100%}
+.badge span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge.grey{background:#e3e8e4;color:#3f4943}
+.heart{border:0;background:none;cursor:pointer;color:#5b665e;padding:6px}
+.heart.on{color:#c62828}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px;scrollbar-width:none}
+.chip{flex:none;border:1px solid #8a938c;background:transparent;border-radius:999px;padding:7px 14px;font:500 14px Roboto;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.sel{background:#b9f0d2;border-color:transparent}
+.chip .ms{font-size:18px}
+.field{margin:12px 16px 0}
+.field label{display:block;font-size:12px;color:#065f46;margin:0 0 4px 4px}
+.field input,.field select{width:100%;padding:14px;border:1px solid #8a938c;border-radius:14px;font-size:15px;background:#fff;outline:none}
+.field input:focus,.field select:focus{border-color:#0e9f6e;box-shadow:0 0 0 1px #0e9f6e}
+h1.page{font-size:24px;margin:16px 16px 6px}
+.checkrow{display:flex;align-items:center;gap:12px}
+.checkrow input[type=checkbox]{width:20px;height:20px;accent-color:#0e9f6e}
+.switch{position:relative;width:52px;height:32px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:#dfe5e0;border:2px solid #8a938c;border-radius:999px;transition:.15s}
+.switch i:after{content:'';position:absolute;top:3px;left:4px;width:16px;height:16px;border-radius:50%;background:#5b665e;transition:.15s}
+.switch input:checked + i{background:#0e9f6e;border-color:#0e9f6e}
+.switch input:checked + i:after{left:26px;width:20px;height:20px;top:1px;background:#fff}
+.result{background:#b9f0d2;border:0}
+.rrow{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px}
+.rrow.bold{font-weight:700;font-size:16px}
+hr{border:0;border-top:1px solid rgba(0,0,0,.15)}
+.listtile{display:flex;align-items:center;gap:14px}
+.listtile .grow{flex:1;min-width:0}
+.rank{width:40px;height:40px;border-radius:50%;background:#e3e8e4;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.rank.first{background:#0e9f6e;color:#fff}
+.suggest{background:#b9f0d2;border-radius:12px;padding:12px;display:flex;gap:10px;font-weight:600;color:#063b2a}
+.seg{display:flex;border:1px solid #8a938c;border-radius:999px;overflow:hidden;margin:12px 16px 0}
+.seg button{flex:1;border:0;background:transparent;padding:11px;font:600 14px Roboto;cursor:pointer}
+.seg button.sel{background:#b9f0d2}
+#snack{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#2c322d;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;z-index:50;display:none;max-width:90vw}
+.spin{width:18px;height:18px;border:2px solid #b9f0d2;border-top-color:#065f46;border-radius:50%;animation:sp .7s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+input[type=range]{flex:1;accent-color:#0e9f6e}
+.err{color:#b3261e}
+.detail-hero{margin:16px;padding:20px;border-radius:20px;color:#fff;display:flex;gap:14px;align-items:center}
 </style>
 </head>
 <body>
-<div class="stage">
-  <aside class="intro">
-    <a class="back" href="../">← Todas as demos</a>
-    <h1>Cashback <span>POA</span></h1>
-    <p>O app de cashback e comparativo de preços de Porto Alegre, recriado na web a partir do código Flutter: mesma home, mesmos programas, mesmas ofertas de exemplo.</p>
-    <span class="pill">▶ Demo navegável — sem login, toque e use</span>
-    <ul>
-      <li>Vitrine de ofertas e programas reais da zona sul (Bistek, Zaffari, Panvel…)</li>
-      <li>Busca, categorias, “perto de mim” e favoritos</li>
-      <li>Calculadora que empilha programas, com tetos e mensalidades</li>
-      <li>Comparador de preços entre mercados, com sugestão do mais barato</li>
-    </ul>
-    <p class="note">Demo web da interface do app Flutter, com dados de exemplo (catálogo levantado em 13/12/2026 das fontes oficiais). O app completo roda no celular.<br><br>Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</p>
-  </aside>
-
-  <div class="phone" id="phone">
-    <div class="appbar"><div class="logo">C</div><b id="appTitle">Cashback POA · Início</b><span class="demo-tag">DEMO</span></div>
-
-    <!-- ============ INÍCIO ============ -->
-    <section class="screen active" id="scr-home">
-      <div class="hero">
-        <div class="row">
-          <div class="avatar">👤</div>
-          <div><small>Olá!</small><span class="hello">Economize em Porto Alegre</span></div>
-          <button class="iconbtn" title="Minhas preferências" onclick="go('profile');setTimeout(()=>document.getElementById('prefs').scrollIntoView({behavior:'smooth'}),60)">⚙️</button>
-        </div>
-        <div class="balance-label">Cashback acumulado</div>
-        <div class="balance" id="balance">R$ 0,00</div>
-        <div class="balance-sub" id="balanceSub">Simule uma compra numa oferta para ver o saldo crescer</div>
-        <div class="search">🔎<input id="homeSearch" type="search" placeholder="Buscar loja, produto ou categoria" oninput="state.query=this.value;renderHome()"></div>
-      </div>
-
-      <div class="cats" id="cats"></div>
-
-      <div class="banner"><div><b>Empilhe e ganhe mais</b><p>Clube do mercado + CPF na nota + app/cartão na mesma compra.</p></div><div class="big-ic">🐷</div></div>
-
-      <div class="actions">
-        <button onclick="toggleNearby()">📍 Perto de mim</button>
-        <button onclick="openAI()">✨ Pesquisar com IA</button>
-      </div>
-      <div id="nearby"></div>
-
-      <div id="homeOffers"></div>
-      <div id="homeFavs"></div>
-      <h2 class="sec" id="progTitle">Estabelecimentos e programas</h2>
-      <div id="homePrograms"></div>
-      <p class="foot-note">Catálogo levantado em 13/12/2026 a partir das fontes oficiais de cada programa. Valores variáveis/promocionais podem mudar — confirme na fonte oficial antes de comprar.</p>
-    </section>
-
-    <!-- ============ EXPLORAR ============ -->
-    <section class="screen" id="scr-explore">
-      <div class="search2">🔎<input id="exploreSearch" type="search" placeholder="Pesquisar programa (ex.: Bistek, iFood, Panvel)" oninput="state.exploreQuery=this.value;renderExplore()"></div>
-      <div class="chips" id="exploreChips"></div>
-      <div id="exploreList"></div>
-    </section>
-
-    <!-- ============ CALCULADORA ============ -->
-    <section class="screen" id="scr-calc">
-      <div class="page">
-        <h2>Calculadora de cashback</h2>
-        <p class="lead">Informe o valor da compra e marque os programas que você usa juntos. Programas de desconto/cupom/sorteio (Clube Bistek, Nota Fiscal Gaúcha, Panvel Prime) não têm percentual fixo e ficam de fora da conta — eles somam por fora.</p>
-        <div id="calcBanner"></div>
-        <div class="field"><label>Valor da compra (R$)</label><input id="calcAmount" type="number" inputmode="decimal" min="0" step="0.01" value="200" oninput="renderCalc()"></div>
-        <h2 style="font-size:16px;margin:18px 0 10px">Programas com percentual calculável</h2>
-        <div id="calcPrograms"></div>
-        <div class="check" style="cursor:default">
-          <div class="info"><b>Cashback variável (Méliuz, Inter etc.)</b><small>Informe o percentual da oferta que você viu no app</small></div>
-          <button class="toggle" id="customToggle" aria-label="Usar percentual variável" onclick="state.useCustom=!state.useCustom;this.classList.toggle('on',state.useCustom);document.getElementById('customField').style.display=state.useCustom?'block':'none';renderCalc()"></button>
-        </div>
-        <div class="field" id="customField" style="display:none"><label>Percentual da oferta (%)</label><input id="customPercent" type="number" inputmode="decimal" min="0" step="0.1" value="5" oninput="renderCalc()"></div>
-        <div class="field"><label>Compras assim por mês</label><input id="calcTimes" type="number" inputmode="numeric" min="0" step="1" value="4" oninput="renderCalc()"></div>
-        <div class="result" id="calcResult"></div>
-      </div>
-    </section>
-
-    <!-- ============ COMPARADOR ============ -->
-    <section class="screen" id="scr-compare">
-      <div class="page">
-        <h2>Comparador de preços</h2>
-        <p class="lead">Registre o preço do mesmo produto em mercados diferentes e o app sugere onde comprar. Nesta demo os preços ficam salvos só neste navegador.</p>
-        <div class="field"><label>Produto (ex.: Leite integral 1L)</label><input id="cmpProduct" type="text" placeholder="Leite integral 1L"></div>
-        <div class="field"><label>Mercado</label><select id="cmpMarket"></select></div>
-        <div style="display:flex;gap:10px;align-items:end">
-          <div class="field" style="flex:1;margin:0"><label>Preço (R$)</label><input id="cmpPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="5,49"></div>
-          <button class="btn" style="width:auto;padding:14px 20px" onclick="addPrice()">＋ Adicionar</button>
-        </div>
-        <div id="compareList" style="margin:18px -16px 0"></div>
-      </div>
-    </section>
-
-    <!-- ============ PERFIL ============ -->
-    <section class="screen" id="scr-profile">
-      <div class="demo-banner">ℹ️ <b>Modo demonstração:</b> o cadastro abaixo é simulado e fica só neste navegador (a senha não é salva). No app, contas reais entram com o Supabase configurado.</div>
-      <div id="profileBody"></div>
-      <div class="listcard" id="prefs">
-        <div class="listrow"><span>🎛️</span><div class="info"><b>Minhas preferências</b><small>Categorias e mercados favoritos, raio de busca, notificações</small></div></div>
-        <div class="listrow"><div class="info">Raio de busca “perto de mim”<small id="radiusLabel">5 km a partir de Ipanema (simulado)</small>
-          <input type="range" id="radius" min="1" max="15" step="1" value="5" oninput="state.radius=+this.value;document.getElementById('radiusLabel').textContent=this.value+' km a partir de Ipanema (simulado)';if(state.nearbyOpen)renderNearby()"></div></div>
-        <div class="listrow"><span>🔔</span><div class="info">Notificações de ofertas<small>Avisar quando um favorito entrar em promoção</small></div>
-          <button class="toggle" id="notifToggle" aria-label="Notificações" onclick="this.classList.toggle('on');toast(this.classList.contains('on')?'Notificações ativadas (simulação).':'Notificações desativadas.')"></button></div>
-        <div class="listrow"><span>❤️</span><div class="info">Programas favoritos</div><span class="count" id="favCount">0</span></div>
-        <div class="listrow"><span>🏷️</span><div class="info">Preços registrados</div><span class="count" id="priceCount">0</span></div>
-        <div class="listrow"><span>☁️</span><div class="info">Supabase<small>Não configurado nesta demo (modo demonstração)</small></div></div>
-      </div>
-      <p class="foot-note">Cashback POA v1.1.0 — catálogo de programas levantado em 13/12/2026 a partir de fontes oficiais. Confira sempre as regras atuais de cada programa antes de comprar.<br><br>Demo web por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</p>
-    </section>
-
-    <nav class="bottomnav" id="bottomnav"></nav>
-
-    <div class="sheet-wrap" id="sheetWrap">
-      <div class="scrim" onclick="closeSheet()"></div>
-      <div class="sheet" id="sheet"></div>
-    </div>
-    <div class="toast" id="toast"></div>
-  </div>
+<div id="phone">
+<header id="appbar"></header>
+<main id="view"></main>
+<nav id="bottomnav"></nav>
 </div>
-
+<div id="snack"></div>
 <script>
-"use strict";
-/* ===== Dados fiéis ao app Flutter (lib/data/catalog.dart e offers.dart) ===== */
-const CATS={mercados:{label:"Mercados",icon:"🛒"},restaurantes:{label:"Restaurantes",icon:"🍽️"},farmacias:{label:"Farmácias",icon:"💊"},appsCartoes:{label:"Apps/cartões",icon:"💳"}};
-const PROGRAMS=[
-{id:"clube-bistek",name:"Clube Bistek",cat:"mercados",headline:"Desconto imediato no caixa, sem cashback em dinheiro",desc:"Clube gratuito do Bistek Supermercados: ofertas exclusivas e campanhas de selos informando o CPF no caixa. O retorno é desconto na hora, não dinheiro de volta.",rateLabel:"Desconto imediato (sem % fixo)",rate:null,conditions:"Cadastro gratuito no app/site do Bistek e CPF informado no caixa. Campanhas de selos têm regras e prazos próprios — confira a edição vigente no site oficial.",source:"https://institucional.bistek.com.br/clube-bistek",featured:true},
-{id:"nota-fiscal-gaucha",name:"Nota Fiscal Gaúcha",cat:"appsCartoes",headline:"CPF na nota: sorteios + até 5% de desconto no IPVA",desc:"Programa do governo do RS: pedindo CPF na nota você concorre a sorteios mensais e diários e acumula desconto no IPVA pelo Bom Cidadão (1%, 3% ou 5% conforme a quantidade de notas no ano).",rateLabel:"Sorteios + 1% a 5% no IPVA",rate:null,conditions:"Cadastro gratuito no site da Sefaz/RS e CPF na nota em toda compra. O desconto no IPVA depende da quantidade de notas acumuladas (51, 100 ou 150 notas).",source:"https://nfg.sefaz.rs.gov.br/",featured:true},
-{id:"meliuz",name:"Méliuz",cat:"appsCartoes",headline:"Cashback em dinheiro via Pix, saque a partir de R$ 20",desc:"Cashback em lojas parceiras online e campanhas de Nota Fiscal (produtos participantes). O percentual muda por loja/campanha e a confirmação pode levar semanas.",rateLabel:"Percentual variável por loja/campanha",rate:null,variable:true,conditions:"Saque a partir de R$ 20 confirmados, via Pix. Saldo tem validade (365 dias; campanhas podem ter prazo menor). Na calculadora, informe o percentual da oferta que você viu no app.",source:"https://www.meliuz.com.br/blog/o-que-e-cashback/",featured:true},
-{id:"zaffari-fidelidade",name:"Zaffari Fidelidade Premium",cat:"mercados",headline:"1% de volta em vale-compras",desc:"Programa de fidelidade da rede Zaffari/Bourbon/Cestto: a cada R$ 100 em compras, 1 ponto, que vale R$ 1 em vale-compras — ou seja, 1% de retorno calculável.",rateLabel:"1% em vale-compras",rate:1,conditions:"Exige cartão da rede (Zaffari Card) e pode ter tarifa — confirme valor e periodicidade antes de aderir. Pontos valem 12 meses e o resgate começa a partir de 20 pontos, segundo a página oficial.",source:"https://www.zaffaricard.com.br/novidades/programa-fidelidade-premium-resgate-a-partir-de-20-pontos",featured:true},
-{id:"meu-carrefour",name:"Meu Carrefour / Nacional",cat:"mercados",headline:"Metas mensais com cashback em voucher",desc:"Programa do Carrefour (inclui Nacional): metas mensais de compra geram cashback em voucher. As metas são personalizadas por CPF.",rateLabel:"Voucher por meta mensal (variável)",rate:null,variable:true,conditions:"O voucher costuma expirar no fim do mês. Confira suas metas no app antes de contar com o retorno.",source:"https://www.carrefour.com.br/atendimento/faq-app"},
-{id:"assai-app",name:"Assaí (app Meu Assaí)",cat:"mercados",headline:"Descontos no app para usar no mesmo dia",desc:"Ofertas exclusivas no aplicativo do Assaí Atacadista, ativadas antes da compra e válidas para a loja/dia selecionados.",rateLabel:"Desconto em itens selecionados",rate:null,variable:true,conditions:"Ative as ofertas no app antes de passar no caixa e confira a loja e a validade de cada desconto.",source:"https://www.assai.com.br/"},
-{id:"clube-ifood",name:"Clube iFood",cat:"restaurantes",headline:"5 cupons de 25% (teto R$ 10) por R$ 12,90/mês",desc:"Assinatura do iFood com cupons mensais de 25% de desconto (teto de R$ 10 por cupom) e benefícios de frete em restaurantes participantes. Compensa para quem pede 2 ou mais vezes por mês.",rateLabel:"25% por cupom, teto R$ 10",rate:25,cap:10,monthly:12.90,conditions:"R$ 12,90/mês, 5 cupons por mês, restaurantes participantes. Na calculadora o retorno é limitado ao teto de R$ 10 por pedido e a mensalidade entra na conta do mês.",source:"https://institucional.ifood.com.br/clientes/beneficios-do-clube-ifood/",featured:true},
-{id:"duo-gourmet",name:"Duo Gourmet",cat:"restaurantes",headline:"2 pratos pelo preço de 1 em restaurantes parceiros",desc:"Clube de restaurantes (via Inter) com prato em dobro em parceiros de Porto Alegre. Vale para quem come fora a dois com frequência.",rateLabel:"2º prato grátis (regras do parceiro)",rate:null,variable:true,monthly:59,conditions:"Mensalidade no plano anual em torno de R$ 59/mês na pesquisa de 13/12/2026 — confirme o preço atual e os parceiros na zona sul antes de assinar. Regras de uso variam por restaurante.",source:"https://inter.co/pra-voce/duo-gourmet"},
-{id:"panvel-prime",name:"Panvel Prime",cat:"farmacias",headline:"Cupons mensais sem mensalidade para quem gasta > R$ 250/mês",desc:"Programa da Panvel sem mensalidade: entrada automática para quem gasta mais de R$ 250/mês por 3 meses, com 6 cupons mensais (frete grátis, 20% em medicamentos selecionados, 20% em marca Panvel acima de R$ 60, entre outros).",rateLabel:"Cupons mensais (sem mensalidade)",rate:null,conditions:"É preciso manter gasto acima de R$ 250/mês para permanecer. Cupons têm regras próprias — confira no site oficial.",source:"https://www.panvel.com/panvel/lp/panvel-prime",featured:true},
-{id:"sao-joao-mais",name:"São João Mais",cat:"farmacias",headline:"Fidelidade gratuito + cashback digital variável",desc:"Programa gratuito das Farmácias São João, com descontos para cadastrados e cashback em compras digitais em condições variáveis (programa em reestruturação segundo a rede em out/2026).",rateLabel:"Desconto + cashback digital variável",rate:null,variable:true,conditions:"Cashback digital não acumula com outras promoções. Confirme as regras atuais no app/site da rede.",source:"https://www.saojoaofarmacias.com.br/"},
-{id:"stix-raia-drogasil",name:"Stix (Raia/Drogasil)",cat:"farmacias",headline:"Pontos que valem desconto: retorno de ~0,25%",desc:"Programa de pontos da Raia/Drogasil: 5 pontos a cada R$ 20 e 100 pontos = R$ 1 de desconto, o que dá cerca de 0,25% de retorno. Descontos de convênio/laboratório costumam valer mais.",rateLabel:"~0,25% em pontos",rate:0.25,conditions:"Pontos expiram (ciclo anual, em setembro). Não acumula com Livelo na mesma compra.",source:"https://www.stix.com.br/"},
-{id:"inter-shopping",name:"Inter Shopping",cat:"appsCartoes",headline:"Cashback variável em lojas parceiras pelo app Inter",desc:"Marketplace dentro do app do Banco Inter com cashback em dinheiro na conta, com percentual diferente por loja parceira.",rateLabel:"Percentual variável por loja",rate:null,variable:true,conditions:"Compre pelo link do Inter Shopping para o cashback ser registrado. Na calculadora, informe o percentual da oferta.",source:"https://shopping.inter.co/"}
-];
-const OFFERS=[
-{product:"Leite Integral 1L",brand:"Dália",emoji:"🥛",store:"Bistek",color:"#0b7a3e",old:6.49,price:4.99,cb:5,cat:"Mercado",img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80"},
-{product:"Leite Integral 1L",brand:"LG",emoji:"🥛",store:"Zaffari",color:"#b3001b",old:6.29,price:5.19,cb:1,cat:"Mercado",img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80"},
-{product:"Xis Salada",brand:"Lancheria do bairro",emoji:"🍔",store:"iFood",color:"#ea1d2c",old:32,price:24.90,cb:10,cat:"Lancheria",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80"},
-{product:"Cachorro-Quente Completo",brand:"Dogão da Zona Sul",emoji:"🌭",store:"iFood",color:"#ea1d2c",old:22,price:16.90,cb:10,cat:"Lancheria",img:"https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=600&q=80"},
-{product:"Churrasco p/ 2 pessoas",brand:"Espeto na Brasa",emoji:"🍖",store:"Duo Gourmet",color:"#6a1b9a",old:149.90,price:99.90,cb:5,cat:"Restaurante",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80"},
-{product:"Ala Minuta",brand:"Restaurante Modelo",emoji:"🍽️",store:"Duo Gourmet",color:"#6a1b9a",old:39.90,price:29.90,cb:5,cat:"Restaurante",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80"},
-{product:"Prato Feito (PF)",brand:"Sabor Caseiro",emoji:"🍛",store:"iFood",color:"#ea1d2c",old:26.90,price:19.90,cb:10,cat:"Restaurante",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80"},
-{product:"Arroz Branco 5kg",brand:"Tio João",emoji:"🍚",store:"Assaí",color:"#f26522",old:29.90,price:23.90,cb:3,cat:"Mercado",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"},
-{product:"Café Torrado 500g",brand:"Melitta",emoji:"☕",store:"Carrefour",color:"#004e9e",old:24.90,price:18.90,cb:4,cat:"Mercado",img:"https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80"},
-{product:"Protetor Solar FPS 60",brand:"Panvel",emoji:"🧴",store:"Panvel",color:"#0057a8",old:59.90,price:44.90,cb:8,cat:"Farmácia",img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80"}
-];
-const MARKETS=[
-{name:"Bistek Supermercados",hood:"Ipanema / zona sul",address:"Av. Juca Batista, 1305",note:"Clube Bistek: desconto imediato com CPF no caixa.",lat:-30.1235,lng:-51.2345,program:"clube-bistek"},
-{name:"Zaffari Ipanema",hood:"Ipanema / zona sul",address:"Av. Juca Batista, 925",note:"Fidelidade Premium: 1% em vale-compras.",lat:-30.1175,lng:-51.2325,program:"zaffari-fidelidade"},
-{name:"Nacional",hood:"Zona sul",note:"Meu Carrefour: metas mensais com voucher.",lat:-30.105,lng:-51.225,program:"meu-carrefour"},
-{name:"Carrefour",hood:"Zona sul",note:"Meu Carrefour: metas mensais com voucher.",lat:-30.095,lng:-51.23,program:"meu-carrefour"},
-{name:"Assaí Atacadista",hood:"Porto Alegre",note:"Descontos no app Meu Assaí, válidos no dia/loja.",lat:-30.01,lng:-51.18,program:"assai-app"},
-{name:"Atacadão",hood:"Porto Alegre",note:"Atacarejo — compare preços de itens em volume.",lat:-29.995,lng:-51.165},
-{name:"Panvel",hood:"Zona sul",note:"Panvel Prime para quem gasta > R$ 250/mês.",lat:-30.12,lng:-51.238,program:"panvel-prime"},
-{name:"Farmácias São João",hood:"Zona sul",note:"São João Mais gratuito.",lat:-30.115,lng:-51.228,program:"sao-joao-mais"},
-{name:"Droga Raia",hood:"Zona sul",note:"Pontos Stix (~0,25%).",lat:-30.11,lng:-51.22,program:"stix-raia-drogasil"}
-];
-const PALETTE=["#0e9f6e","#2563eb","#db2777","#ea580c","#7c3aed","#0891b2","#ca8a04","#dc2626"];
-const avatarColor=s=>{let h=0;for(const c of s)h=(h*31+c.codePointAt(0))&0x7fffffff;return PALETTE[h%PALETTE.length]};
-const brl=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const badge=p=>p.rate==null?p.rateLabel:(Number.isInteger(p.rate)?p.rate:p.rate.toFixed(2).replace(".",","))+"% de volta";
-const estimate=(p,amt)=>{if(p.rate==null||amt<=0)return null;let v=amt*p.rate/100;if(p.cap)v=Math.min(v,p.cap);return v};
-
-/* ===== Estado (persistido só neste navegador) ===== */
-const store={get(k,d){try{const v=localStorage.getItem("cbpoa_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("cbpoa_"+k,JSON.stringify(v))}catch(e){}}};
+const DATA={"programs": [{"id": "clube-bistek", "name": "Clube Bistek", "category": "mercados", "headline": "Desconto imediato no caixa, sem cashback em dinheiro", "description": "Clube gratuito do Bistek Supermercados: ofertas exclusivas e campanhas de selos informando o CPF no caixa. O retorno é desconto na hora, não dinheiro de volta.", "rateLabel": "Desconto imediato (sem % fixo)", "conditions": "Cadastro gratuito no app/site do Bistek e CPF informado no caixa. Campanhas de selos têm regras e prazos próprios — confira a edição vigente no site oficial.", "sourceUrl": "https://institucional.bistek.com.br/clube-bistek", "featured": true, "monthlyCost": 0, "isVariable": false, "stackable": true}, {"id": "nota-fiscal-gaucha", "name": "Nota Fiscal Gaúcha", "category": "appsCartoes", "headline": "CPF na nota: sorteios + até 5% de desconto no IPVA", "description": "Programa do governo do RS: pedindo CPF na nota você concorre a sorteios mensais e diários e acumula desconto no IPVA pelo Bom Cidadão (1%, 3% ou 5% conforme a quantidade de notas no ano).", "rateLabel": "Sorteios + 1% a 5% no IPVA", "conditions": "Cadastro gratuito no site da Sefaz/RS e CPF na nota em toda compra. O desconto no IPVA depende da quantidade de notas acumuladas (51, 100 ou 150 notas).", "sourceUrl": "https://nfg.sefaz.rs.gov.br/", "featured": true, "monthlyCost": 0, "isVariable": false, "stackable": true}, {"id": "meliuz", "name": "Méliuz", "category": "appsCartoes", "headline": "Cashback em dinheiro via Pix, saque a partir de R$ 20", "description": "Cashback em lojas parceiras online e campanhas de Nota Fiscal (produtos participantes). O percentual muda por loja/campanha e a confirmação pode levar semanas.", "rateLabel": "Percentual variável por loja/campanha", "conditions": "Saque a partir de R$ 20 confirmados, via Pix. Saldo tem validade (365 dias; campanhas podem ter prazo menor). Na calculadora, informe o percentual da oferta que você viu no app.", "sourceUrl": "https://www.meliuz.com.br/blog/o-que-e-cashback/", "isVariable": true, "featured": true, "monthlyCost": 0, "stackable": true}, {"id": "zaffari-fidelidade", "name": "Zaffari Fidelidade Premium", "category": "mercados", "headline": "1% de volta em vale-compras", "description": "Programa de fidelidade da rede Zaffari/Bourbon/Cestto: a cada R$ 100 em compras, 1 ponto, que vale R$ 1 em vale-compras — ou seja, 1% de retorno calculável.", "rateLabel": "1% em vale-compras", "ratePercent": 1, "conditions": "Exige cartão da rede (Zaffari Card) e pode ter tarifa — confirme valor e periodicidade antes de aderir. Pontos valem 12 meses e o resgate começa a partir de 20 pontos, segundo a página oficial.", "sourceUrl": "https://www.zaffaricard.com.br/novidades/programa-fidelidade-premium-resgate-a-partir-de-20-pontos", "featured": true, "monthlyCost": 0, "isVariable": false, "stackable": true}, {"id": "meu-carrefour", "name": "Meu Carrefour / Nacional", "category": "mercados", "headline": "Metas mensais com cashback em voucher", "description": "Programa do Carrefour (inclui Nacional): metas mensais de compra geram cashback em voucher. As metas são personalizadas por CPF.", "rateLabel": "Voucher por meta mensal (variável)", "conditions": "O voucher costuma expirar no fim do mês. Confira suas metas no app antes de contar com o retorno.", "sourceUrl": "https://www.carrefour.com.br/atendimento/faq-app", "isVariable": true, "monthlyCost": 0, "stackable": true, "featured": false}, {"id": "assai-app", "name": "Assaí (app Meu Assaí)", "category": "mercados", "headline": "Descontos no app para usar no mesmo dia", "description": "Ofertas exclusivas no aplicativo do Assaí Atacadista, ativadas antes da compra e válidas para a loja/dia selecionados.", "rateLabel": "Desconto em itens selecionados", "conditions": "Ative as ofertas no app antes de passar no caixa e confira a loja e a validade de cada desconto.", "sourceUrl": "https://www.assai.com.br/", "isVariable": true, "monthlyCost": 0, "stackable": true, "featured": false}, {"id": "clube-ifood", "name": "Clube iFood", "category": "restaurantes", "headline": "5 cupons de 25% (teto R$ 10) por R$ 12,90/mês", "description": "Assinatura do iFood com cupons mensais de 25% de desconto (teto de R$ 10 por cupom) e benefícios de frete em restaurantes participantes. Compensa para quem pede 2 ou mais vezes por mês.", "rateLabel": "25% por cupom, teto R$ 10", "ratePercent": 25, "capPerUse": 10, "monthlyCost": 12.9, "conditions": "R$ 12,90/mês, 5 cupons por mês, restaurantes participantes. Na calculadora o retorno é limitado ao teto de R$ 10 por pedido e a mensalidade entra na conta do mês.", "sourceUrl": "https://institucional.ifood.com.br/clientes/beneficios-do-clube-ifood/", "featured": true, "isVariable": false, "stackable": true}, {"id": "duo-gourmet", "name": "Duo Gourmet", "category": "restaurantes", "headline": "2 pratos pelo preço de 1 em restaurantes parceiros", "description": "Clube de restaurantes (via Inter) com prato em dobro em parceiros de Porto Alegre. Vale para quem come fora a dois com frequência.", "rateLabel": "2º prato grátis (regras do parceiro)", "monthlyCost": 59, "conditions": "Mensalidade no plano anual em torno de R$ 59/mês na pesquisa de 13/12/2026 — confirme o preço atual e os parceiros na zona sul antes de assinar. Regras de uso variam por restaurante.", "sourceUrl": "https://inter.co/pra-voce/duo-gourmet", "isVariable": true, "stackable": true, "featured": false}, {"id": "panvel-prime", "name": "Panvel Prime", "category": "farmacias", "headline": "Cupons mensais sem mensalidade para quem gasta > R$ 250/mês", "description": "Programa da Panvel sem mensalidade: entrada automática para quem gasta mais de R$ 250/mês por 3 meses, com 6 cupons mensais (frete grátis, 20% em medicamentos selecionados, 20% em marca Panvel acima de R$ 60, entre outros).", "rateLabel": "Cupons mensais (sem mensalidade)", "conditions": "É preciso manter gasto acima de R$ 250/mês para permanecer. Cupons têm regras próprias — confira no site oficial.", "sourceUrl": "https://www.panvel.com/panvel/lp/panvel-prime", "featured": true, "monthlyCost": 0, "isVariable": false, "stackable": true}, {"id": "sao-joao-mais", "name": "São João Mais", "category": "farmacias", "headline": "Fidelidade gratuito + cashback digital variável", "description": "Programa gratuito das Farmácias São João, com descontos para cadastrados e cashback em compras digitais em condições variáveis (programa em reestruturação segundo a rede em out/2026).", "rateLabel": "Desconto + cashback digital variável", "conditions": "Cashback digital não acumula com outras promoções. Confirme as regras atuais no app/site da rede.", "sourceUrl": "https://www.saojoaofarmacias.com.br/", "isVariable": true, "monthlyCost": 0, "stackable": true, "featured": false}, {"id": "stix-raia-drogasil", "name": "Stix (Raia/Drogasil)", "category": "farmacias", "headline": "Pontos que valem desconto: retorno de ~0,25%", "description": "Programa de pontos da Raia/Drogasil: 5 pontos a cada R$ 20 e 100 pontos = R$ 1 de desconto, o que dá cerca de 0,25% de retorno. Descontos de convênio/laboratório costumam valer mais.", "rateLabel": "~0,25% em pontos", "ratePercent": 0.25, "conditions": "Pontos expiram (ciclo anual, em setembro). Não acumula com Livelo na mesma compra.", "sourceUrl": "https://www.stix.com.br/", "monthlyCost": 0, "isVariable": false, "stackable": true, "featured": false}, {"id": "inter-shopping", "name": "Inter Shopping", "category": "appsCartoes", "headline": "Cashback variável em lojas parceiras pelo app Inter", "description": "Marketplace dentro do app do Banco Inter com cashback em dinheiro na conta, com percentual diferente por loja parceira.", "rateLabel": "Percentual variável por loja", "conditions": "Compre pelo link do Inter Shopping para o cashback ser registrado. Na calculadora, informe o percentual da oferta.", "sourceUrl": "https://shopping.inter.co/", "isVariable": true, "monthlyCost": 0, "stackable": true, "featured": false}], "markets": [{"id": "bistek-juca-batista", "name": "Bistek Supermercados", "neighborhood": "Ipanema / zona sul", "address": "Av. Juca Batista, 1305", "note": "Clube Bistek: desconto imediato com CPF no caixa.", "latitude": -30.1235, "longitude": -51.2345, "programId": "clube-bistek"}, {"id": "zaffari-ipanema", "name": "Zaffari Ipanema", "neighborhood": "Ipanema / zona sul", "address": "Av. Juca Batista, 925", "note": "Fidelidade Premium: 1% em vale-compras.", "latitude": -30.1175, "longitude": -51.2325, "programId": "zaffari-fidelidade"}, {"id": "nacional-zona-sul", "name": "Nacional", "neighborhood": "Zona sul", "note": "Meu Carrefour: metas mensais com voucher.", "latitude": -30.105, "longitude": -51.225, "programId": "meu-carrefour"}, {"id": "carrefour-zona-sul", "name": "Carrefour", "neighborhood": "Zona sul", "note": "Meu Carrefour: metas mensais com voucher.", "latitude": -30.095, "longitude": -51.23, "programId": "meu-carrefour"}, {"id": "assai-poa", "name": "Assaí Atacadista", "neighborhood": "Porto Alegre", "note": "Descontos no app Meu Assaí, válidos no dia/loja.", "latitude": -30.01, "longitude": -51.18, "programId": "assai-app"}, {"id": "atacadao-poa", "name": "Atacadão", "neighborhood": "Porto Alegre", "note": "Atacarejo — compare preços de itens em volume.", "latitude": -29.995, "longitude": -51.165}, {"id": "panvel-zona-sul", "name": "Panvel", "neighborhood": "Zona sul", "note": "Panvel Prime para quem gasta > R$ 250/mês.", "latitude": -30.12, "longitude": -51.238, "programId": "panvel-prime"}, {"id": "sao-joao-zona-sul", "name": "Farmácias São João", "neighborhood": "Zona sul", "note": "São João Mais gratuito.", "latitude": -30.115, "longitude": -51.228, "programId": "sao-joao-mais"}, {"id": "droga-raia-zona-sul", "name": "Droga Raia", "neighborhood": "Zona sul", "note": "Pontos Stix (~0,25%).", "latitude": -30.11, "longitude": -51.22, "programId": "stix-raia-drogasil"}], "offers": [{"product": "Leite Integral 1L", "brand": "Dália", "emoji": "🥛", "store": "Bistek", "storeColor": "#0B7A3E", "oldPrice": 6.49, "price": 4.99, "cashbackPercent": 5, "category": "Mercado", "imageUrl": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80"}, {"product": "Leite Integral 1L", "brand": "LG", "emoji": "🥛", "store": "Zaffari", "storeColor": "#B3001B", "oldPrice": 6.29, "price": 5.19, "cashbackPercent": 1, "category": "Mercado", "imageUrl": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80"}, {"product": "Xis Salada", "brand": "Lancheria do bairro", "emoji": "🍔", "store": "iFood", "storeColor": "#EA1D2C", "oldPrice": 32.0, "price": 24.9, "cashbackPercent": 10, "category": "Lancheria", "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80"}, {"product": "Cachorro-Quente Completo", "brand": "Dogão da Zona Sul", "emoji": "🌭", "store": "iFood", "storeColor": "#EA1D2C", "oldPrice": 22.0, "price": 16.9, "cashbackPercent": 10, "category": "Lancheria", "imageUrl": "https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=600&q=80"}, {"product": "Churrasco p/ 2 pessoas", "brand": "Espeto na Brasa", "emoji": "🍖", "store": "Duo Gourmet", "storeColor": "#6A1B9A", "oldPrice": 149.9, "price": 99.9, "cashbackPercent": 5, "category": "Restaurante", "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80"}, {"product": "Ala Minuta", "brand": "Restaurante Modelo", "emoji": "🍽️", "store": "Duo Gourmet", "storeColor": "#6A1B9A", "oldPrice": 39.9, "price": 29.9, "cashbackPercent": 5, "category": "Restaurante", "imageUrl": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80"}, {"product": "Prato Feito (PF)", "brand": "Sabor Caseiro", "emoji": "🍛", "store": "iFood", "storeColor": "#EA1D2C", "oldPrice": 26.9, "price": 19.9, "cashbackPercent": 10, "category": "Restaurante", "imageUrl": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80"}, {"product": "Arroz Branco 5kg", "brand": "Tio João", "emoji": "🍚", "store": "Assaí", "storeColor": "#F26522", "oldPrice": 29.9, "price": 23.9, "cashbackPercent": 3, "category": "Mercado", "imageUrl": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"}, {"product": "Café Torrado 500g", "brand": "Melitta", "emoji": "☕", "store": "Carrefour", "storeColor": "#004E9E", "oldPrice": 24.9, "price": 18.9, "cashbackPercent": 4, "category": "Mercado", "imageUrl": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80"}, {"product": "Protetor Solar FPS 60", "brand": "Panvel", "emoji": "🧴", "store": "Panvel", "storeColor": "#0057A8", "oldPrice": 59.9, "price": 44.9, "cashbackPercent": 8, "category": "Farmácia", "imageUrl": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80"}]};
+const CATS={mercados:{label:'Mercados',short:'Mercados',icon:'shopping_cart'},restaurantes:{label:'Restaurantes, lancherias e padarias',short:'Restaurantes',icon:'restaurant'},farmacias:{label:'Farmácias',short:'Farmácias',icon:'local_pharmacy'},appsCartoes:{label:'Apps e cartões',short:'Apps/cartões',icon:'credit_card'}};
+const PLACE_CATS={mercados:{label:'Mercados',icon:'shopping_cart'},cinemas:{label:'Cinemas',icon:'movie'},roupas:{label:'Roupas',icon:'checkroom'},farmacias:{label:'Farmácias',icon:'local_pharmacy'},restaurantes:{label:'Restaurantes',icon:'restaurant'},lojas:{label:'Lojas',icon:'storefront'}};
+const PALETTE=['#0E9F6E','#2563EB','#DB2777','#EA580C','#7C3AED','#0891B2','#CA8A04','#DC2626'];
+const DEMO_BANNER='Modo demonstração local: catálogo embutido e dados salvos só neste aparelho. O cadastro aqui é simulado, só para testar a interface — conta real (vários usuários) entra com o Supabase configurado. Veja o README.';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brlShort=v=>'R$ '+v.toFixed(2).replace('.',',');
+function parseBrl(t){t=String(t).trim().replaceAll('R$','').replaceAll(' ','');if(!t)return null;if(t.includes(','))t=t.replaceAll('.','').replaceAll(',','.');const n=Number(t);return isNaN(n)?null:n;}
+function avatarColor(seed){let h=0;for(const u of seed.split('').map(c=>c.codePointAt(0)))h=(h*31+u)&0x7fffffff;return PALETTE[h%PALETTE.length];}
+const avatar=(name,size=52,fs=22)=>`<div class="avatar" style="width:${size}px;height:${size}px;background:${avatarColor(name)};font-size:${fs}px">${esc((name.trim()[0]||'?').toUpperCase())}</div>`;
+function badgeLabel(p){if(p.ratePercent==null)return p.rateLabel;const r=p.ratePercent;const t=r===Math.round(r)?r.toFixed(0):r.toFixed(2).replace('.',',');return t+'% de volta';}
+const badge=p=>`<span class="badge"><span class="ms" style="font-size:14px">percent</span><span>${esc(badgeLabel(p))}</span></span>`;
+function estimate(p,amount){if(p.ratePercent==null||amount<=0)return null;let v=amount*p.ratePercent/100;if(p.capPerUse!=null&&v>p.capPerUse)v=p.capPerUse;return v;}
+let snackT;function snack(msg){const s=document.getElementById('snack');s.textContent=msg;s.style.display='block';clearTimeout(snackT);snackT=setTimeout(()=>s.style.display='none',3200);}
+/* AppState (SharedPreferences -> localStorage, mesmas chaves) */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const state={
-  tab:"home",query:"",cat:null,exploreQuery:"",exploreFilter:"todos",
-  favorites:new Set(store.get("favs",["clube-bistek","nota-fiscal-gaucha"])),
-  balance:store.get("balance",0),nearbyOpen:false,radius:5,
-  calcSelected:new Set(["zaffari-fidelidade","clube-ifood"]),useCustom:false,calcProgram:null,
-  prices:store.get("prices",null)||[
-    {id:"s1",product:"Leite integral 1L",market:"Bistek Supermercados",price:4.99,date:"exemplo da vitrine"},
-    {id:"s2",product:"Leite integral 1L",market:"Zaffari Ipanema",price:5.19,date:"exemplo da vitrine"},
-    {id:"s3",product:"Café torrado 500g",market:"Carrefour",price:18.90,date:"exemplo da vitrine"},
-    {id:"s4",product:"Café torrado 500g",market:"Assaí Atacadista",price:19.90,date:"exemplo da vitrine"}
-  ],
-  user:store.get("user",null),registerMode:false
+ prices:store.get('price_entries_v1',[]), favorites:new Set(store.get('favorite_programs_v1',[])),
+ favCats:new Set(store.get('favorite_categories_v1',[])), favMarkets:new Set(store.get('favorite_markets_v1',[])),
+ radius:store.get('search_radius_km_v1',5), notifications:store.get('notifications_enabled_v1',true),
+ demoName:store.get('demo_user_name_v1',null), demoEmail:store.get('demo_user_email_v1',null),
 };
-function persist(){store.set("favs",[...state.favorites]);store.set("balance",state.balance);store.set("prices",state.prices);store.set("user",state.user)}
-
-/* ===== Navegação (5 abas, como no app) ===== */
-const TABS=[["home","Início","🏠"],["explore","Explorar","🏪"],["calc","Calculadora","🧮"],["compare","Comparador","⇄"],["profile","Perfil","👤"]];
-document.getElementById("bottomnav").innerHTML=TABS.map(([id,label,ic])=>`<button data-tab="${id}" onclick="go('${id}')"><span class="ic">${ic}</span>${label}</button>`).join("");
-function go(tab){
-  state.tab=tab;
-  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id==="scr-"+tab));
-  document.querySelectorAll("#bottomnav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
-  document.getElementById("appTitle").textContent="Cashback POA · "+TABS.find(t=>t[0]===tab)[1];
-  document.getElementById("scr-"+tab).scrollTop=0;
-  if(tab==="profile")renderProfile();
+if(!store.get('seeded_examples_v1',false)&&state.prices.length===0){
+ const now=new Date().toISOString();
+ state.prices=[{id:'exemplo-1',product:'Leite integral 1L (exemplo)',marketName:'Bistek Supermercados',price:5.49,createdAt:now},{id:'exemplo-2',product:'Leite integral 1L (exemplo)',marketName:'Zaffari Ipanema',price:5.99,createdAt:now},{id:'exemplo-3',product:'Leite integral 1L (exemplo)',marketName:'Assaí Atacadista',price:4.89,createdAt:now}];
+ store.set('seeded_examples_v1',true);store.set('price_entries_v1',state.prices);
 }
-let toastTimer;
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200)}
-
-/* ===== Cards ===== */
-function programCard(p){
-  const fav=state.favorites.has(p.id);
-  return `<div class="card prog">
-    <div class="pav" style="background:${avatarColor(p.name)}">${esc(p.name[0])}</div>
-    <button class="info" onclick="openProgram('${p.id}')">
-      <div class="name">${esc(p.name)}</div>
-      <div class="meta">${CATS[p.cat].label} · Porto Alegre</div>
-      <div class="head">${esc(p.headline)}</div>
-      <span class="badge">％ ${esc(badge(p))}</span>
-    </button>
-    <button class="heart ${fav?"fav":""}" title="${fav?"Remover dos favoritos":"Favoritar"}" onclick="toggleFav('${p.id}')">${fav?"❤️":"🤍"}</button>
-  </div>`;
+const savePrices=()=>store.set('price_entries_v1',state.prices);
+function toggleFav(id){state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);store.set('favorite_programs_v1',[...state.favorites]);render();}
+/* Navegação: 5 abas + telas empilhadas */
+let tab=0;const TITLES=['Início','Explorar','Calculadora','Comparador','Perfil'];
+const TAB_ICONS=[['home','Início'],['storefront','Explorar'],['calculate','Calculadora'],['compare_arrows','Comparador'],['person','Perfil']];
+let stack=[]; // {title, html:fn}
+function push(title,fn){stack.push({title,fn});render();window.scrollTo(0,0);}
+function pop(){stack.pop();render();}
+function goTab(i){tab=i;stack=[];render();window.scrollTo(0,0);}
+function render(){
+ const bar=document.getElementById('appbar'),view=document.getElementById('view'),nav=document.getElementById('bottomnav');
+ if(stack.length){const top=stack[stack.length-1];bar.innerHTML=`<button onclick="pop()" aria-label="Voltar"><span class="ms">arrow_back</span></button><span>${esc(top.title)}</span>`;view.innerHTML=top.fn();}
+ else{bar.innerHTML=`<span>Cashback POA · ${TITLES[tab]}</span>`;view.innerHTML=[homeScreen,exploreScreen,()=>calculatorScreen(),comparatorScreen,profileScreen][tab]();}
+ nav.innerHTML=TAB_ICONS.map(([ic,lb],i)=>`<button class="${tab===i?'sel':''}" onclick="goTab(${i})"><span class="pill"><span class="ms ${tab===i?'fill':''}">${ic}</span></span>${lb}</button>`).join('');
+ if(window._afterRender){const f=window._afterRender;window._afterRender=null;f();}
 }
-function toggleFav(id){
-  const p=PROGRAMS.find(x=>x.id===id);
-  if(state.favorites.has(id)){state.favorites.delete(id);toast(p.name+" removido dos favoritos.")}
-  else{state.favorites.add(id);toast("❤️ "+p.name+" favoritado. Veja em “Meus favoritos”.")}
-  persist();renderHome();renderExplore();updateCounts();
+const demoBanner=()=>`<div class="banner"><span class="ms">info</span><div>${DEMO_BANNER}</div></div>`;
+function programCard(p,locationLabel){
+ const fav=state.favorites.has(p.id);
+ return `<div class="card prog" role="button" tabindex="0" onclick="openProgram('${p.id}'${locationLabel?`,'${esc(locationLabel)}'`:''})" style="cursor:pointer">
+ ${avatar(p.name)}<div class="grow"><div class="name">${esc(p.name)}</div>
+ <div class="small muted">${esc(CATS[p.category].short)} · ${esc(locationLabel||'Porto Alegre')}</div>
+ <div class="small" style="margin:4px 0 8px">${esc(p.headline)}</div>${badge(p)}</div>
+ <button class="heart ${fav?'on':''}" title="${fav?'Remover dos favoritos':'Favoritar'}" onclick="event.stopPropagation();toggleFav('${p.id}')"><span class="ms ${fav?'fill':''}">favorite${fav?'':'_border'}</span></button></div>`;
 }
-function offerCard(o,i){
-  const off=Math.round((1-o.price/o.old)*100),cbv=o.price*o.cb/100;
-  return `<button class="offer" onclick="openOffer(${i})">
-    <div class="ph">${o.emoji}<img src="${o.img}" alt="${esc(o.product)}" loading="lazy" onerror="this.remove()"><span class="off">-${off}%</span></div>
-    <div class="bd"><div class="name">${esc(o.product)} ${esc(o.brand)}</div>
-    <div class="store"><span class="dot" style="background:${o.color}">${esc(o.store[0])}</span>${esc(o.store)}</div>
-    <div class="old">${brl(o.old)}</div><div class="price">${brl(o.price)}</div>
-    <div class="cb">+${o.cb}% cashback (${brl(cbv)} de volta)</div></div></button>`;
+function openProgram(id,locationLabel){const p=DATA.programs.find(x=>x.id===id);push(p.name,()=>programDetail(p,locationLabel));}
+/* ---------- Início ---------- */
+let homeQuery='',homeCat=null;
+function homeFiltered(){
+ const q=homeQuery.trim().toLowerCase();
+ const list=DATA.programs.filter(p=>(!homeCat||p.category===homeCat)&&(!q||(p.name+' '+p.headline+' '+p.description).toLowerCase().includes(q)));
+ list.sort((a,b)=>(((state.favorites.has(b.id)?2:0)+(b.featured?1:0))-((state.favorites.has(a.id)?2:0)+(a.featured?1:0))));
+ return list;
 }
-
-/* ===== Início ===== */
-document.getElementById("cats").innerHTML=
-  Object.entries(CATS).map(([id,c])=>`<button class="cat" data-cat="${id}" onclick="toggleCat('${id}')"><span class="circ">${c.icon}</span>${c.label}</button>`).join("")+
-  `<button class="cat calc" onclick="go('calc')"><span class="circ">🧮</span>Calcular</button>`;
-function toggleCat(id){state.cat=state.cat===id?null:id;renderHome()}
-function filteredPrograms(){
-  const q=state.query.trim().toLowerCase();
-  return PROGRAMS.filter(p=>(!state.cat||p.cat===state.cat)&&(!q||(p.name+" "+p.headline+" "+p.desc).toLowerCase().includes(q)))
-    .sort((a,b)=>((state.favorites.has(b.id)?2:0)+(b.featured?1:0))-((state.favorites.has(a.id)?2:0)+(a.featured?1:0)));
+function homeListHtml(){
+ const programs=homeFiltered(),favorites=DATA.programs.filter(p=>state.favorites.has(p.id));
+ let h='';
+ if(!homeQuery&&!homeCat){
+  h+=`<h2 class="sec"><span class="ms fill" style="color:#c62828;font-size:20px">local_offer</span>Ofertas com cashback</h2>
+  <div class="pad small">Vitrine de exemplo — promoções reais entram pelo cadastro da comunidade e das lojas. Toque para calcular.</div>
+  <div class="offers">${DATA.offers.map(o=>offerCard(o)).join('')}</div>`;
+  if(favorites.length)h+=`<h2 class="sec"><span class="ms fill" style="color:#c62828;font-size:20px">favorite</span>Meus favoritos</h2>`+favorites.map(p=>programCard(p)).join('');
+ }
+ h+=`<h2 class="sec">${homeCat?esc(CATS[homeCat].label):'Estabelecimentos e programas'}</h2>`;
+ h+=programs.length?programs.map(p=>programCard(p)).join(''):`<div class="pad" style="padding:24px;text-align:center">Nenhum estabelecimento encontrado para essa busca. Tente outra palavra ou categoria.</div>`;
+ return h;
 }
-function renderHome(){
-  document.querySelectorAll("#cats .cat[data-cat]").forEach(b=>b.classList.toggle("on",b.dataset.cat===state.cat));
-  document.getElementById("balance").textContent=brl(state.balance);
-  document.getElementById("balanceSub").textContent=state.balance>0?"Saldo simulado nesta demo — no app, o retorno cai conforme cada programa":"Simule uma compra numa oferta para ver o saldo crescer";
-  const q=state.query.trim().toLowerCase();
-  const offers=OFFERS.map((o,i)=>[o,i]).filter(([o])=>!q||(o.product+" "+o.brand+" "+o.store+" "+o.cat).toLowerCase().includes(q));
-  document.getElementById("homeOffers").innerHTML=offers.length?`
-    <h2 class="sec">🏷️ Ofertas com cashback</h2>
-    <p class="sub">Vitrine de exemplo — promoções reais entram pelo cadastro da comunidade e das lojas. Toque para calcular.</p>
-    <div class="offers">${offers.map(([o,i])=>offerCard(o,i)).join("")}</div>`:"";
-  const favs=PROGRAMS.filter(p=>state.favorites.has(p.id));
-  document.getElementById("homeFavs").innerHTML=(favs.length&&!q&&!state.cat)?
-    `<h2 class="sec">❤️ Meus favoritos</h2>`+favs.map(programCard).join(""):"";
-  const progs=filteredPrograms();
-  document.getElementById("progTitle").textContent=state.cat?CATS[state.cat].label:"Estabelecimentos e programas";
-  document.getElementById("homePrograms").innerHTML=progs.length?progs.map(programCard).join(""):
-    `<div class="empty">Nenhum estabelecimento encontrado para essa busca.<br>Tente outra palavra ou categoria.</div>`;
+function offerCard(o){
+ const disc=Math.round((1-o.price/o.oldPrice)*100),cb=o.price*o.cashbackPercent/100;
+ return `<button class="offer" onclick="goTab(2)"><div class="img"><img src="${esc(o.imageUrl)}" alt="" loading="lazy" onerror="this.outerHTML='<div style=&quot;height:92px;display:flex;align-items:center;justify-content:center;font-size:40px;background:${o.storeColor}22&quot;>${o.emoji}</div>'"><span class="disc">-${disc}%</span></div>
+ <div class="bd"><div style="font-weight:700;font-size:14px">${esc(o.product)} ${esc(o.brand)}</div>
+ <div style="display:flex;align-items:center;gap:5px;margin:4px 0"><span class="avatar" style="width:22px;height:22px;border-radius:50%;background:${o.storeColor};font-size:12px">${esc(o.store[0])}</span><span class="small">${esc(o.store)}</span></div>
+ <div class="small" style="text-decoration:line-through">${brlShort(o.oldPrice)}</div>
+ <div style="font-weight:800;font-size:16px;color:#2e7d32">${brlShort(o.price)}</div>
+ <div class="small" style="font-weight:700;color:#1b5e20">+${Math.round(o.cashbackPercent)}% cashback (${brlShort(cb)} de volta)</div></div></button>`;
 }
-/* Perto de mim (posição simulada: Ipanema, zona sul) */
-function distKm(m){const R=6371,dLa=(m.lat+30.122)*Math.PI/180,dLo=(m.lng+51.235)*Math.PI/180;
-  const a=Math.sin(dLa/2)**2+Math.cos(-30.122*Math.PI/180)*Math.cos(m.lat*Math.PI/180)*Math.sin(dLo/2)**2;
-  return 2*R*Math.asin(Math.sqrt(a))}
-function toggleNearby(){state.nearbyOpen=!state.nearbyOpen;renderNearby()}
-function renderNearby(){
-  const el=document.getElementById("nearby");
-  if(!state.nearbyOpen){el.innerHTML="";return}
-  const list=MARKETS.map(m=>({...m,d:distKm(m)})).filter(m=>m.d<=state.radius).sort((a,b)=>a.d-b.d);
-  el.innerHTML=`<h2 class="sec">📍 Mercados perto de você</h2>
-    <p class="sub">Posição simulada em Ipanema (zona sul), raio de ${state.radius} km — ajuste nas Preferências (aba Perfil). No app, usa o GPS do celular.</p>`+
-    (list.length?list.map(m=>`<button class="market" onclick="${m.program?`openProgram('${m.program}')`:`toast('${esc(m.name)}: ${esc(m.note)}')`}">
-      <span class="pav" style="background:${avatarColor(m.name)};width:44px;height:44px;font-size:18px;border-radius:13px">${esc(m.name[0])}</span>
-      <span class="info"><b>${esc(m.name)}</b><small>${esc(m.hood)}${m.address?" · "+esc(m.address):""}<br>${esc(m.note)}</small></span>
-      <span class="dist">${m.d<1?Math.round(m.d*1000)+" m":m.d.toFixed(1).replace(".",",")+" km"}</span></button>`).join("")
-    :`<div class="empty">Nenhum mercado cadastrado num raio de ${state.radius} km.<br>Aumente o raio nas Preferências.</div>`);
+function homeScreen(){
+ return `${demoBanner()}
+ <div class="hero">
+  <div style="display:flex;align-items:center;gap:10px">
+   <div class="avatar" style="width:40px;height:40px;border-radius:50%;background:#0e9f6e"><span class="ms">person</span></div>
+   <div><div style="color:rgba(255,255,255,.7);font-size:12px">Olá!</div><div style="font-weight:700">Economize em Porto Alegre</div></div>
+   <div style="flex:1"></div>
+   <button title="Minhas preferências" onclick="openPreferences()" style="border:0;background:none;color:#fff;cursor:pointer"><span class="ms">tune</span></button>
+  </div>
+  <div style="margin-top:18px;color:rgba(255,255,255,.7);font-size:12px">Cashback acumulado</div>
+  <div style="font-size:30px;font-weight:800">R$ 0,00</div>
+  <div style="margin-top:16px"><input class="searchbar" placeholder="Buscar loja, produto ou categoria" value="${esc(homeQuery)}" oninput="homeQuery=this.value;document.getElementById('home-list').innerHTML=homeListHtml()"></div>
+ </div>
+ <div class="cats">
+  ${Object.entries(CATS).map(([k,c])=>`<button class="${homeCat===k?'sel':''}" onclick="homeCat=homeCat==='${k}'?null:'${k}';render()"><span class="circ"><span class="ms">${c.icon}</span></span>${c.short}</button>`).join('')}
+  <button onclick="goTab(2)"><span class="circ" style="background:#fff1e0;color:#b45309"><span class="ms">calculate</span></span>Calcular</button>
+ </div>
+ <div class="promo"><div style="flex:1"><div style="font-size:17px;font-weight:800">Empilhe e ganhe mais</div><div style="color:rgba(255,255,255,.7);font-size:12px;margin-top:4px">Clube do mercado + CPF na nota + app/cartão na mesma compra.</div></div><span class="ms" style="font-size:44px">savings</span></div>
+ <div class="rowbtns">
+  <button class="btn out" onclick="openMarkets()"><span class="ms" style="font-size:18px">my_location</span> Perto de mim</button>
+  <button class="btn out" onclick="openAiSearch()"><span class="ms" style="font-size:18px">auto_awesome</span> Pesquisar com IA</button>
+ </div>
+ <div id="home-list">${homeListHtml()}</div>
+ <div class="card listtile" role="button" style="cursor:pointer" onclick="openMarkets()"><span class="ms">storefront</span><div class="grow"><div>Perto de mim — qualquer região</div><div class="small muted">Mercados, cinemas, roupas, farmácias e restaurantes ao redor do seu GPS, com selo de cashback</div></div><span class="ms">chevron_right</span></div>
+ <div class="pad small" style="margin-top:8px">Catálogo levantado em 13/12/2026 a partir das fontes oficiais de cada programa. Valores variáveis/promocionais podem mudar — confirme na fonte oficial antes de comprar.</div>`;
 }
-
-/* ===== Explorar ===== */
-const FILTERS=[["todos","Todos"],...Object.entries(CATS).map(([id,c])=>[id,c.label]),["favoritos","❤️ Favoritos"]];
-function renderExplore(){
-  document.getElementById("exploreChips").innerHTML=FILTERS.map(([id,label])=>
-    `<button class="chip ${state.exploreFilter===id?"on":""}" onclick="state.exploreFilter='${id}';renderExplore()">${label}</button>`).join("");
-  const q=state.exploreQuery.trim().toLowerCase(),f=state.exploreFilter;
-  const list=PROGRAMS.filter(p=>(f==="todos"||(f==="favoritos"?state.favorites.has(p.id):p.cat===f))&&
-    (!q||(p.name+" "+p.headline+" "+p.desc).toLowerCase().includes(q)));
-  document.getElementById("exploreList").innerHTML=list.length?list.map(programCard).join(""):
-    `<div class="empty">${f==="favoritos"?"Você ainda não favoritou nenhum programa.<br>Toque no coração de um card para favoritar.":"Nenhum programa encontrado para essa busca."}</div>`;
+/* ---------- Explorar ---------- */
+let exQuery='',exCat=null,exFav=false;
+function exploreListHtml(){
+ const q=exQuery.trim().toLowerCase();
+ const list=DATA.programs.filter(p=>(!exCat||p.category===exCat)&&(!exFav||state.favorites.has(p.id))&&(!q||(p.name+' '+p.headline+' '+p.description).toLowerCase().includes(q)));
+ return list.length?list.map(p=>programCard(p)).join(''):`<div style="padding:24px;text-align:center">Nenhum programa encontrado para esse filtro. Tente outra busca ou categoria.</div>`;
 }
-
-/* ===== Calculadora ===== */
-function renderCalc(){
-  const amt=parseFloat(document.getElementById("calcAmount").value)||0;
-  const times=parseFloat(document.getElementById("calcTimes").value)||0;
-  const calculable=PROGRAMS.filter(p=>p.rate!=null);
-  document.getElementById("calcPrograms").innerHTML=calculable.map(p=>{
-    const sel=state.calcSelected.has(p.id),v=estimate(p,amt);
-    return `<label class="check"><input type="checkbox" ${sel?"checked":""} onchange="toggleCalc('${p.id}',this.checked)">
-      <span class="info"><b>${esc(p.name)}</b><small>${esc(p.rateLabel)}${p.monthly?" · "+brl(p.monthly)+"/mês":""}</small></span>
-      <span class="val">${sel?brl(v||0):"—"}</span></label>`}).join("");
-  let per=calculable.filter(p=>state.calcSelected.has(p.id)).reduce((s,p)=>s+(estimate(p,amt)||0),0);
-  if(state.useCustom){const pct=parseFloat(document.getElementById("customPercent").value)||0;per+=amt*pct/100}
-  const monthly=calculable.filter(p=>state.calcSelected.has(p.id)).reduce((s,p)=>s+(p.monthly||0),0);
-  const net=per*times-monthly;
-  document.getElementById("calcResult").innerHTML=`
-    <div class="r bold"><span>Retorno por compra</span><span>${brl(per)}</span></div><hr>
-    <div class="r"><span>Retorno bruto no mês</span><span>${brl(per*times)}</span></div>
-    <div class="r"><span>Mensalidades dos programas</span><span>- ${brl(monthly)}</span></div>
-    <div class="r bold"><span>Retorno líquido estimado/mês</span><span>${brl(net)}</span></div>
-    <div class="r"><span>Estimativa em 12 meses</span><span>${brl(net*12)}</span></div>
-    <div class="fine">Estimativa com os percentuais públicos da pesquisa de 13/12/2026, respeitando tetos (ex.: cupom iFood até R$ 10). Não inclui desconto imediato do clube do mercado nem sorteios/IPVA da Nota Fiscal Gaúcha.</div>`;
+function exploreScreen(){
+ return `<div style="padding:16px 16px 8px"><input class="searchbar" style="background-color:#eef3f0" placeholder="Pesquisar programa (ex.: Bistek, iFood, Panvel)" value="${esc(exQuery)}" oninput="exQuery=this.value;document.getElementById('ex-list').innerHTML=exploreListHtml()"></div>
+ <div class="chips">
+  <button class="chip ${!exCat&&!exFav?'sel':''}" onclick="exCat=null;exFav=false;render()">Todos</button>
+  ${Object.entries(CATS).map(([k,c])=>`<button class="chip ${exCat===k?'sel':''}" onclick="exCat=exCat==='${k}'?null:'${k}';exFav=false;render()"><span class="ms">${c.icon}</span>${c.short}</button>`).join('')}
+  <button class="chip ${exFav?'sel':''}" onclick="exFav=!exFav;render()"><span class="ms">favorite</span>Favoritos</button>
+ </div>
+ <div id="ex-list" style="padding-top:8px">${exploreListHtml()}</div>`;
 }
-function toggleCalc(id,on){on?state.calcSelected.add(id):state.calcSelected.delete(id);renderCalc()}
-function calcForProgram(p,amount){
-  state.calcProgram=p;
-  if(amount!=null)document.getElementById("calcAmount").value=amount.toFixed(2);
-  if(p.rate!=null)state.calcSelected.add(p.id);
-  document.getElementById("calcBanner").innerHTML=`<div class="card" style="margin:0 0 14px;background:#fff7e8;border-color:#f3ddba">
-    <b>🏪 Calculando para: ${esc(p.name)}</b><div style="font-size:12.5px;color:#6b5636;margin-top:4px;line-height:1.5">${
-    p.rate!=null?`Programa já selecionado abaixo (${esc(p.rateLabel)}). Marque outros para empilhar o retorno.`
-    :`Este programa não tem % fixo (${esc(p.rateLabel.toLowerCase())}). Ative o percentual variável de outro app/cartão para estimar o total.`}</div></div>`;
-  closeSheet();go("calc");renderCalc();
+/* ---------- Detalhe do programa ---------- */
+function programDetail(p,locationLabel){
+ const fav=state.favorites.has(p.id);
+ window._afterRender=()=>{const a=document.getElementById('detail-amount');if(a)detailCalc(p.id);};
+ return `<div class="detail-hero" style="background:linear-gradient(135deg,${avatarColor(p.name)},#0e9f6e)">${avatar(p.name,64,28)}
+  <div><div style="font-size:22px;font-weight:700">${esc(p.name)}</div><div style="color:rgba(255,255,255,.7)">${esc(CATS[p.category].label)} · ${esc(locationLabel||'Porto Alegre')}</div></div></div>
+ <div class="pad" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${badge(p)}
+  ${p.monthlyCost>0?`<span class="chip"><span class="ms">payments</span>${brl(p.monthlyCost)}/mês</span>`:''}
+  ${p.isVariable?`<span class="chip"><span class="ms">trending_up</span>Valor variável</span>`:''}
+  <span class="chip"><span class="ms">${p.stackable?'layers':'block'}</span>${p.stackable?'Acumula com outros':'Não acumula'}</span>
+  <button class="heart ${fav?'on':''}" title="${fav?'Remover dos favoritos':'Favoritar'}" onclick="toggleFav('${p.id}')"><span class="ms ${fav?'fill':''}">favorite${fav?'':'_border'}</span></button></div>
+ <div class="pad" style="margin-top:16px">${esc(p.description)}</div>
+ <div class="pad small" style="margin-top:10px">Condições: ${esc(p.conditions)}</div>
+ <div class="card result" style="margin-top:20px">
+  <div style="font-weight:700;font-size:16px">Quanto eu ganho de volta?</div>
+  <div class="field" style="margin:12px 0 0"><label>Valor da compra (R$)</label><input id="detail-amount" inputmode="decimal" value="300" oninput="detailCalc('${p.id}')"></div>
+  <div id="detail-estimate" style="margin-top:12px"></div>
+  <button class="btn fill" style="margin-top:14px" onclick="openCalculatorFor('${p.id}')"><span class="ms" style="font-size:18px">calculate</span> Calcular com outros programas</button>
+ </div>
+ <div class="pad" style="margin-top:16px"><button class="btn out" style="width:100%" onclick="window.open('${esc(p.sourceUrl)}','_blank')"><span class="ms" style="font-size:18px">open_in_new</span> Fonte oficial do programa</button></div>`;
 }
-
-/* ===== Comparador ===== */
-document.getElementById("cmpMarket").innerHTML=MARKETS.map(m=>`<option>${esc(m.name)}</option>`).join("");
+function detailCalc(id){
+ const p=DATA.programs.find(x=>x.id===id),amount=parseBrl(document.getElementById('detail-amount').value)??0,est=estimate(p,amount);
+ document.getElementById('detail-estimate').innerHTML=est!=null
+  ?`<div style="font-weight:700;font-size:16px">Você ganha de volta ${brl(est)} nesta compra (${esc(p.rateLabel)}).</div>`
+  :`<div>Este programa não tem percentual fixo (${esc(p.rateLabel.toLowerCase())}) — o retorno vem em desconto/cupom/sorteio, por isso não entra numa conta de %. Na calculadora você pode somar um percentual variável de outro app/cartão.</div>`;
+}
+function openCalculatorFor(id){
+ const amount=parseBrl(document.getElementById('detail-amount')?.value||'')||0;
+ push('Calculadora',()=>calculatorScreen(id,amount>0?amount:null));
+}
+/* ---------- Calculadora ---------- */
+let calc=null;
+function calculatorScreen(initialId,initialAmount){
+ const initial=initialId?DATA.programs.find(p=>p.id===initialId):null;
+ if(!calc||calc.key!==(initialId||'')+'|'+(initialAmount||'')){
+  calc={key:(initialId||'')+'|'+(initialAmount||''),amount:initialAmount?initialAmount.toFixed(2).replace('.',','):'300',
+   custom:'2',times:'4',selected:new Set(),useCustom:false};
+  if(initial&&initial.ratePercent!=null)calc.selected.add(initial.id);
+  else if(!initial)calc.selected.add('zaffari-fidelidade');
+  if(initial&&initial.ratePercent==null)calc.useCustom=true;
+ }
+ const calculable=DATA.programs.filter(p=>p.ratePercent!=null);
+ window._afterRender=calcUpdate;
+ return `<h1 class="page">Calculadora de cashback</h1>
+ <div class="pad">Informe o valor da compra e marque os programas que você usa juntos. Programas de desconto/cupom/sorteio (Clube Bistek, Nota Fiscal Gaúcha, Panvel Prime) não têm percentual fixo e ficam de fora da conta — eles somam por fora.</div>
+ ${initial?`<div class="card" style="background:#d9e8dc;margin-top:12px"><div class="listtile"><span class="ms">storefront</span><div class="grow"><div>Calculando para: ${esc(initial.name)}</div><div class="small">${initial.ratePercent!=null?`Programa já selecionado abaixo (${esc(initial.rateLabel)}). Marque outros para empilhar o retorno.`:`Este programa não tem % fixo (${esc(initial.rateLabel.toLowerCase())}). Informe abaixo o percentual variável de outro app/cartão para estimar o total.`}</div></div></div></div>`:''}
+ <div class="field"><label>Valor da compra (R$)</label><input id="calc-amount" inputmode="decimal" value="${esc(calc.amount)}" oninput="calc.amount=this.value;calcUpdate()"></div>
+ <h2 class="sec">Programas com percentual calculável</h2>
+ ${calculable.map(p=>`<div class="card checkrow" style="margin-bottom:8px"><input type="checkbox" ${calc.selected.has(p.id)?'checked':''} onchange="this.checked?calc.selected.add('${p.id}'):calc.selected.delete('${p.id}');calcUpdate()">
+  <div class="grow" style="flex:1"><div>${esc(p.name)}</div><div class="small muted">${esc(p.rateLabel)}${p.monthlyCost>0?' · '+brl(p.monthlyCost)+'/mês':''}</div></div>
+  <div id="calc-ret-${p.id}" style="font-weight:600">—</div></div>`).join('')}
+ <div class="card"><div class="checkrow"><div style="flex:1"><div>Cashback variável (Méliuz, Inter etc.)</div><div class="small muted">Informe o percentual da oferta que você viu no app</div></div>
+  <label class="switch"><input type="checkbox" ${calc.useCustom?'checked':''} onchange="calc.useCustom=this.checked;render()"><i></i></label></div>
+  ${calc.useCustom?`<div class="field" style="margin:12px 0 0"><label>Percentual da oferta (%)</label><input inputmode="decimal" value="${esc(calc.custom)}" oninput="calc.custom=this.value;calcUpdate()"></div>`:''}</div>
+ <div class="field"><label>Compras assim por mês</label><input inputmode="numeric" value="${esc(calc.times)}" oninput="calc.times=this.value;calcUpdate()"></div>
+ <div class="card result" style="margin-top:20px" id="calc-result"></div>`;
+}
+function calcUpdate(){
+ if(!calc)return;
+ const amount=parseBrl(calc.amount)??0,custom=parseBrl(calc.custom)??0,times=parseInt(calc.times)||0;
+ let per=calc.useCustom?amount*custom/100:0,costs=0;
+ for(const p of DATA.programs.filter(p=>p.ratePercent!=null)){
+  const el=document.getElementById('calc-ret-'+p.id);
+  if(calc.selected.has(p.id)){const r=estimate(p,amount)??0;per+=r;costs+=p.monthlyCost;if(el)el.textContent=brl(r);}
+  else if(el)el.textContent='—';
+ }
+ const net=per*times-costs;
+ const row=(l,v,b)=>`<div class="rrow ${b?'bold':''}"><span>${l}</span><span>${v}</span></div>`;
+ const el=document.getElementById('calc-result');if(!el)return;
+ el.innerHTML=row('Retorno por compra',brl(per),1)+'<hr>'+row('Retorno bruto no mês',brl(per*times))+row('Mensalidades dos programas','- '+brl(costs))+row('Retorno líquido estimado/mês',brl(net),1)+row('Estimativa em 12 meses',brl(net*12))
+ +`<div class="small" style="margin-top:8px">Estimativa com os percentuais públicos da pesquisa de 13/12/2026, respeitando tetos (ex.: cupom iFood até R$ 10). Não inclui desconto imediato do clube do mercado nem sorteios/IPVA da Nota Fiscal Gaúcha.</div>`;
+}
+/* ---------- Comparador ---------- */
+let compMarket=DATA.markets[0].name;
+function comparatorScreen(){
+ const groups={};
+ for(const e of state.prices){const k=e.product.trim().toLowerCase();(groups[k]=groups[k]||[]).push(e);}
+ for(const g of Object.values(groups))g.sort((a,b)=>a.price-b.price);
+ const keys=Object.keys(groups).sort();
+ return `<h1 class="page">Comparador de preços</h1>
+ <div class="pad">Registre o preço do mesmo produto em mercados diferentes e o app sugere onde comprar. Os preços ficam salvos neste aparelho (e no Supabase, se você configurar e fizer login).</div>
+ <div class="field"><label>Produto (ex.: Leite integral 1L)</label><input id="comp-product"></div>
+ <div class="field"><label>Mercado</label><select id="comp-market" onchange="compMarket=this.value">${DATA.markets.map(m=>`<option ${m.name===compMarket?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>
+ <div style="display:flex;gap:12px;align-items:flex-end;padding:0 16px"><div class="field" style="flex:1;margin:12px 0 0"><label>Preço (R$)</label><input id="comp-price" inputmode="decimal"></div>
+ <button class="btn fill" style="width:auto" onclick="addPrice()"><span class="ms" style="font-size:18px">add</span> Adicionar</button></div>
+ <div style="height:20px"></div>
+ ${keys.length===0?`<div class="card">Nenhum preço registrado ainda. Adicione o mesmo produto em dois ou mais mercados para ver a sugestão do mais barato.</div>`:''}
+ ${keys.map(k=>productGroup(groups[k])).join('')}`;
+}
+function productGroup(entries){
+ const cheap=entries[0],exp=entries[entries.length-1],sav=exp.price-cheap.price,pct=exp.price>0?sav/exp.price*100:0;
+ const fmtDate=iso=>new Date(iso).toLocaleDateString('pt-BR');
+ return `<div class="card" style="margin-bottom:12px"><div style="font-weight:600;font-size:16px">${esc(cheap.product)}</div><div style="height:8px"></div>
+ ${entries.length>1&&sav>0?`<div class="suggest"><span class="ms">emoji_events</span><div>Sugestão: compre no ${esc(cheap.marketName)} por ${brl(cheap.price)} e economize ${brl(sav)} (${pct.toFixed(1).replace('.',',')}%) em relação ao ${esc(exp.marketName)}.</div></div>`
+ :`<div class="small">Registre este produto em outro mercado para comparar.</div>`}
+ ${entries.map((e,i)=>`<div class="listtile" style="margin-top:10px"><div class="rank ${i===0?'first':''}">${i+1}º</div>
+  <div class="grow"><div>${esc(e.marketName)}</div><div class="small muted">Registrado em ${fmtDate(e.createdAt)}</div></div>
+  <div style="font-weight:700;font-size:16px">${brl(e.price)}</div>
+  <button class="heart" title="Apagar preço" onclick="removePrice('${e.id}')"><span class="ms">delete</span></button></div>`).join('')}</div>`;
+}
 function addPrice(){
-  const product=document.getElementById("cmpProduct").value.trim();
-  const market=document.getElementById("cmpMarket").value;
-  const price=parseFloat(String(document.getElementById("cmpPrice").value).replace(",","."));
-  if(!product||!(price>0)){toast("Informe o produto e um preço válido (ex.: 5,49).");return}
-  state.prices.push({id:"p"+Date.now(),product,market,price,date:new Date().toLocaleDateString("pt-BR")});
-  document.getElementById("cmpPrice").value="";
-  persist();renderCompare();updateCounts();
-  toast(`Preço de “${product}” registrado no ${market}.`);
+ const product=document.getElementById('comp-product').value.trim(),price=parseBrl(document.getElementById('comp-price').value);
+ if(!product||price==null||price<=0){snack('Informe o produto e um preço válido (ex.: 5,49).');return;}
+ state.prices.push({id:String(Date.now()*1000),product,marketName:compMarket,price,createdAt:new Date().toISOString()});savePrices();render();
+ snack(`Preço de "${product}" registrado.`);
 }
-function removePrice(id){state.prices=state.prices.filter(p=>p.id!==id);persist();renderCompare();updateCounts()}
-function renderCompare(){
-  const groups={};
-  for(const p of state.prices){const k=p.product.trim().toLowerCase();(groups[k]=groups[k]||[]).push(p)}
-  const keys=Object.keys(groups).sort();
-  document.getElementById("compareList").innerHTML=keys.length?keys.map(k=>{
-    const entries=[...groups[k]].sort((a,b)=>a.price-b.price);
-    const cheap=entries[0],exp=entries[entries.length-1],save=exp.price-cheap.price;
-    return `<div class="card group-card"><b style="font-size:15.5px">${esc(cheap.product)}</b>
-      ${entries.length>1&&save>0
-        ?`<div class="suggest">🏆 Sugestão: compre no ${esc(cheap.market)} por ${brl(cheap.price)} e economize ${brl(save)} (${(save/exp.price*100).toFixed(1).replace(".",",")}%) em relação ao ${esc(exp.market)}.</div>`
-        :`<p style="font-size:13px;color:var(--mut)">Registre este produto em outro mercado para comparar.</p>`}
-      ${entries.map((e,i)=>`<div class="rank ${i===0?"first":""}"><span class="pos">${i+1}º</span>
-        <span class="info"><b>${esc(e.market)}</b><small>Registrado em ${esc(e.date)}</small></span>
-        <span class="p">${brl(e.price)}</span>
-        <button class="del" title="Apagar preço" onclick="removePrice('${e.id}')">🗑️</button></div>`).join("")}
-    </div>`}).join("")
-  :`<div class="card"><p style="margin:0;font-size:14px;line-height:1.55">Nenhum preço registrado ainda. Adicione o mesmo produto em dois ou mais mercados para ver a sugestão do mais barato.</p></div>`;
-}
-
-/* ===== Perfil ===== */
-function updateCounts(){
-  document.getElementById("favCount").textContent=state.favorites.size;
-  document.getElementById("priceCount").textContent=state.prices.length;
-}
-function renderProfile(){
-  updateCounts();
-  const u=state.user,el=document.getElementById("profileBody");
-  if(u){
-    el.innerHTML=`<div class="profile-head"><div class="avatar">${esc(u.name[0].toUpperCase())}</div>
-      <h3>${esc(u.name)}</h3><p>${esc(u.email)}<br>Conta demo neste navegador (simulação). Com o Supabase, cada pessoa tem conta real própria.</p></div>
-      <div style="padding:8px 16px 0"><button class="btn ghost" onclick="signOut()">↩ Sair da conta</button></div>`;
-    return;
-  }
-  const reg=state.registerMode;
-  el.innerHTML=`<div class="profile-head"><div class="avatar">👤</div><h3>Visitante</h3>
-    <p>Crie sua conta ou entre para salvar favoritos, preferências e preços.</p></div>
-    <div class="seg"><button class="${reg?"":"on"}" onclick="state.registerMode=false;renderProfile()">Entrar</button>
-    <button class="${reg?"on":""}" onclick="state.registerMode=true;renderProfile()">Criar conta</button></div>
-    <div style="padding:14px 16px 0">
-      ${reg?`<div class="field"><label>Seu nome</label><input id="pfName" type="text" autocomplete="name" placeholder="Seu nome"></div>`:""}
-      <div class="field"><label>E-mail</label><input id="pfEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com"></div>
-      <div class="field"><label>Senha</label><input id="pfPass" type="password" autocomplete="${reg?"new-password":"current-password"}" placeholder="••••••••"></div>
-      <button class="btn" onclick="submitProfile()">${reg?"👤 Criar minha conta":"➜ Entrar"}</button>
-      <button class="btn ghost" style="margin-top:10px;opacity:.55" disabled title="Em breve">G&nbsp; Entrar com Google (em breve)</button>
-      <p style="font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:12px">Modo demonstração: o cadastro acima é simulado e fica só neste navegador (a senha não é salva).</p>
-    </div>`;
+function removePrice(id){state.prices=state.prices.filter(e=>e.id!==id);savePrices();render();}
+/* ---------- Perfil ---------- */
+let profileRegister=false,profileError=null,profileInfo=null;
+function profileScreen(){
+ const logged=!!state.demoEmail;
+ const name=state.demoName||'Visitante';
+ return `${demoBanner()}
+ <div style="text-align:center;padding:24px 16px 8px">
+  <div class="avatar" style="width:80px;height:80px;border-radius:50%;background:#d9e8dc;color:#3f4943;margin:0 auto"><span class="ms" style="font-size:40px">person</span></div>
+  <div style="font-size:22px;font-weight:700;margin-top:12px">${esc(name)}</div>
+  ${state.demoEmail?`<div>${esc(state.demoEmail)}</div>`:''}
+  <div style="margin-top:4px">${logged?'Conta demo neste aparelho (simulação). Com o Supabase, cada pessoa tem conta real própria.':'Crie sua conta ou entre para salvar favoritos, preferências e preços.'}</div>
+ </div>
+ ${!logged?`
+ <div class="seg"><button class="${!profileRegister?'sel':''}" onclick="profileRegister=false;profileError=profileInfo=null;render()">Entrar</button><button class="${profileRegister?'sel':''}" onclick="profileRegister=true;profileError=profileInfo=null;render()">Criar conta</button></div>
+ ${profileRegister?`<div class="field"><label>Seu nome</label><input id="pf-name" autocomplete="name"></div>`:''}
+ <div class="field"><label>E-mail</label><input id="pf-email" type="email" autocomplete="email"></div>
+ <div class="field"><label>Senha</label><input id="pf-pass" type="password" onkeydown="if(event.key==='Enter')submitProfile()"></div>
+ ${profileError?`<div class="pad err" style="margin-top:12px">${esc(profileError)}</div>`:''}
+ ${profileInfo?`<div class="pad" style="margin-top:12px">${esc(profileInfo)}</div>`:''}
+ <div class="pad" style="margin-top:16px"><button class="btn fill" onclick="submitProfile()"><span class="ms" style="font-size:18px">${profileRegister?'person_add':'login'}</span> ${profileRegister?'Criar minha conta':'Entrar'}</button></div>
+ <div class="pad" style="margin-top:10px"><button class="btn out" style="width:100%" disabled><span class="ms" style="font-size:20px">g_mobiledata</span> Entrar com Google (em breve)</button></div>
+ <div class="pad small" style="margin-top:10px">Modo demonstração: o cadastro acima é simulado e fica só neste aparelho (a senha não é salva). Para contas reais de vários usuários, configure o Supabase — passo a passo no README.</div>`
+ :`<div class="pad" style="margin-top:12px"><button class="btn out" style="width:100%" onclick="signOutDemo()"><span class="ms" style="font-size:18px">logout</span> Sair da conta</button></div>`}
+ <div class="card" style="margin-top:16px;padding:0;overflow:hidden">
+  <div class="listtile" style="padding:14px;cursor:pointer" onclick="openPreferences()"><span class="ms">tune</span><div class="grow"><div>Minhas preferências</div><div class="small muted">Categorias e mercados favoritos, raio de busca, notificações</div></div><span class="ms">chevron_right</span></div><hr style="margin:0">
+  <div class="listtile" style="padding:14px"><span class="ms">favorite_border</span><div class="grow">Programas favoritos</div><div>${state.favorites.size}</div></div><hr style="margin:0">
+  <div class="listtile" style="padding:14px"><span class="ms">price_change</span><div class="grow">Preços registrados</div><div>${state.prices.length}</div></div><hr style="margin:0">
+  <div class="listtile" style="padding:14px"><span class="ms">cloud</span><div class="grow"><div>Supabase</div><div class="small muted">Não configurado (modo demonstração)</div></div></div>
+ </div>
+ <div class="pad small" style="margin-top:20px">Cashback POA v1.1.0 — catálogo de programas levantado em 13/12/2026 a partir de fontes oficiais. Confira sempre as regras atuais de cada programa antes de comprar.</div>`;
 }
 function submitProfile(){
-  const email=document.getElementById("pfEmail").value.trim();
-  const pass=document.getElementById("pfPass").value;
-  const nameEl=document.getElementById("pfName");
-  const name=nameEl?nameEl.value.trim():(email.split("@")[0]||"Visitante");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Informe um e-mail válido.");return}
-  if(pass.length<4){toast("A senha precisa de pelo menos 4 caracteres (simulação).");return}
-  if(nameEl&&!name){toast("Informe seu nome.");return}
-  state.user={name:name||"Visitante",email};persist();renderProfile();
-  toast(`Bem-vindo(a), ${state.user.name}! Conta demo criada neste navegador.`);
+ const nameEl=document.getElementById('pf-name'),email=document.getElementById('pf-email').value.trim(),pass=document.getElementById('pf-pass').value;
+ let err=null;
+ if(profileRegister&&!nameEl.value.trim())err='Informe seu nome.';
+ else if(!email.includes('@')||!email.includes('.'))err='Informe um e-mail válido.';
+ else if(pass.length<6)err='A senha precisa ter pelo menos 6 caracteres.';
+ if(err){profileError=err;profileInfo=null;render();return;}
+ state.demoName=(nameEl&&nameEl.value.trim())?nameEl.value.trim():'Visitante';state.demoEmail=email;
+ store.set('demo_user_name_v1',state.demoName);store.set('demo_user_email_v1',state.demoEmail);
+ profileError=null;profileInfo='Conta demo criada neste aparelho (simulação de interface, não é conta real).';render();
 }
-function signOut(){state.user=null;persist();renderProfile();toast("Você saiu da conta demo.")}
-
-/* ===== Folhas (detalhe) ===== */
-function openSheet(html){
-  const s=document.getElementById("sheet");
-  s.innerHTML=`<div class="grab"></div><button class="close" onclick="closeSheet()">✕</button>`+html;
-  document.getElementById("sheetWrap").classList.add("open");s.scrollTop=0;
+function signOutDemo(){state.demoName=state.demoEmail=null;store.del('demo_user_name_v1');store.del('demo_user_email_v1');profileInfo=null;render();}
+/* ---------- Preferências ---------- */
+function openPreferences(){push('Minhas preferências',preferencesScreen);}
+function preferencesScreen(){
+ return `<h2 class="sec">Categorias favoritas</h2><div class="pad">O que você mais usa: mercados, restaurantes, farmácias…</div>
+ <div class="pad" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+ ${Object.entries(CATS).map(([k,c])=>`<button class="chip ${state.favCats.has(k)?'sel':''}" onclick="toggleFavCat('${k}')"><span class="ms">${c.icon}</span>${c.short}</button>`).join('')}</div>
+ <h2 class="sec" style="margin-top:24px">Mercados favoritos</h2>
+ ${DATA.markets.map(m=>{const f=state.favMarkets.has(m.id);return `<div class="card listtile" style="margin-top:5px;margin-bottom:5px">${avatar(m.name,44,18)}<div class="grow"><div>${esc(m.name)}</div><div class="small muted">${esc(m.neighborhood)}</div></div>
+ <button class="heart ${f?'on':''}" title="${f?'Remover dos favoritos':'Favoritar mercado'}" onclick="toggleFavMarket('${m.id}')"><span class="ms ${f?'fill':''}">favorite${f?'':'_border'}</span></button></div>`;}).join('')}
+ <h2 class="sec" style="margin-top:24px">Raio de busca do "perto de mim"</h2>
+ <div class="pad" style="display:flex;align-items:center;gap:10px"><span class="ms">my_location</span>
+ <input type="range" min="1" max="20" step="1" value="${state.radius}" oninput="state.radius=+this.value;store.set('search_radius_km_v1',state.radius);document.getElementById('radius-label').textContent=state.radius.toFixed(0)+' km'">
+ <span id="radius-label" style="font-weight:700">${state.radius.toFixed(0)} km</span></div>
+ <div class="card" style="margin-top:12px"><div class="checkrow"><span class="ms">notifications</span><div style="flex:1"><div>Notificações de ofertas</div><div class="small muted">Preferência salva no aparelho/conta. O envio de notificações push entra numa próxima etapa.</div></div>
+ <label class="switch"><input type="checkbox" ${state.notifications?'checked':''} onchange="state.notifications=this.checked;store.set('notifications_enabled_v1',state.notifications)"><i></i></label></div></div>
+ <div class="pad small" style="margin-top:16px">Suas preferências ficam neste aparelho e, com login no Supabase, também na sua conta — cada usuário vê só as próprias preferências.</div>`;
 }
-function closeSheet(){document.getElementById("sheetWrap").classList.remove("open")}
-function openProgram(id){
-  const p=PROGRAMS.find(x=>x.id===id),fav=state.favorites.has(id);
-  openSheet(`<div style="display:flex;gap:13px;align-items:center;padding-right:36px">
-      <span class="pav" style="background:${avatarColor(p.name)}">${esc(p.name[0])}</span>
-      <div><h3>${esc(p.name)}</h3><div class="meta">${CATS[p.cat].label} · Porto Alegre</div></div></div>
-    <span class="badge" style="margin-top:14px">％ ${esc(badge(p))}</span>
-    <p><b>${esc(p.headline)}</b></p><p>${esc(p.desc)}</p>
-    <p style="font-size:13px;color:var(--mut)"><b>Condições:</b> ${esc(p.conditions)}</p>
-    <p style="font-size:13px"><a href="${p.source}" target="_blank" rel="noopener">Fonte oficial do programa ↗</a></p>
-    <button class="btn" onclick="calcForProgram(PROGRAMS.find(x=>x.id==='${p.id}'))">🧮 Calcular com este programa</button>
-    <button class="btn ghost" onclick="toggleFav('${p.id}');openProgram('${p.id}')">${fav?"💔 Remover dos favoritos":"❤️ Favoritar programa"}</button>`);
+function toggleFavCat(k){state.favCats.has(k)?state.favCats.delete(k):state.favCats.add(k);store.set('favorite_categories_v1',[...state.favCats]);render();}
+function toggleFavMarket(id){state.favMarkets.has(id)?state.favMarkets.delete(id):state.favMarkets.add(id);store.set('favorite_markets_v1',[...state.favMarkets]);render();}
+/* ---------- Pesquisar com IA (demo: desligada, como no original sem Supabase) ---------- */
+function openAiSearch(){push('Pesquisar com IA',aiSearchScreen);}
+function aiSearchScreen(){
+ return `${demoBanner()}
+ <div class="pad" style="margin-top:16px;display:flex;gap:8px;align-items:center"><span class="ms" style="color:#0e9f6e">auto_awesome</span><div style="font-weight:700;font-size:16px">Pergunte sobre preços e onde economizar</div></div>
+ <div class="pad" style="margin-top:8px">A IA (Gemini) responde com estimativas e sugestões para você comparar — ela não acessa o preço em tempo real das lojas. Confirme sempre o preço na loja ou no comparador, onde os preços são cadastrados por usuários.</div>
+ <div class="field"><label>O que você procura?</label><input placeholder="Ex.: leite integral 1L, fralda, ração…"></div>
+ <div class="field"><label>Região</label><input value="Ipanema, zona sul de Porto Alegre"></div>
+ <div class="pad" style="margin-top:16px"><button class="btn fill" disabled><span class="ms" style="font-size:18px">auto_awesome</span> Pesquisar com IA</button></div>
+ <div class="pad small" style="margin-top:12px">No modo demonstração a pesquisa com IA fica desligada: ela roda no servidor (Supabase Edge Function) para a chave do Gemini nunca ficar dentro do APK. Configure o Supabase e cadastre a chave como secret — passo a passo no README.</div>`;
 }
-function openOffer(i){
-  const o=OFFERS[i],cbv=o.price*o.cb/100,off=Math.round((1-o.price/o.old)*100);
-  openSheet(`<div class="ph" style="height:150px;border-radius:16px;position:relative;background:linear-gradient(135deg,#dcefe4,#bfe3d2);display:grid;place-items:center;font-size:56px;overflow:hidden">${o.emoji}
-      <img src="${o.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()">
-      <span class="off" style="position:absolute;top:10px;left:10px;background:#b91c1c;color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px;z-index:2">-${off}%</span></div>
-    <h3 style="margin-top:14px">${esc(o.product)} ${esc(o.brand)}</h3>
-    <div class="meta">${esc(o.cat)} · ${esc(o.store)} · Porto Alegre</div>
-    <div style="margin-top:10px">
-      <div class="kv"><span>Preço cheio</span><span style="text-decoration:line-through;color:var(--mut)">${brl(o.old)}</span></div>
-      <div class="kv"><span>Preço da oferta</span><b>${brl(o.price)}</b></div>
-      <div class="kv"><span>Cashback (${o.cb}%)</span><b>+ ${brl(cbv)} de volta</b></div>
-      <div class="kv"><span>Preço efetivo</span><b>${brl(o.price-cbv)}</b></div>
-    </div>
-    <p style="font-size:12px;color:var(--mut)">Oferta da vitrine de exemplo do app — preço e % ilustrativos, não são promessa da loja.</p>
-    <button class="btn" onclick="simulatePurchase(${i})">🛒 Simular compra e ganhar ${brl(cbv)}</button>
-    <button class="btn ghost" onclick="document.getElementById('cmpProduct').value='${esc(o.product)}';closeSheet();go('compare');toast('Registre o preço deste produto em outro mercado para comparar.')">⇄ Comparar preço em outro mercado</button>`);
+/* ---------- Perto de mim (GPS + OpenStreetMap/Overpass, como no original) ---------- */
+let mk={category:null,loading:false,searched:false,message:null,error:null,places:[],lat:null,lng:null};
+function openMarkets(){mk={category:null,loading:false,searched:false,message:null,error:null,places:[],lat:null,lng:null};push('Perto de mim',marketsScreen);searchNearby();}
+function marketsScreen(){
+ return `<div class="pad" style="padding-top:8px">Mercados, cinemas, roupas, farmácias, restaurantes e lojas ao redor de você, em qualquer cidade do Brasil. O selo mostra o cashback conhecido da rede; onde não há programa confirmado, vale conferir Méliuz e o cashback do cartão.</div>
+ <div class="chips" style="margin-top:12px">
+  <button class="chip ${!mk.category?'sel':''}" onclick="selectPlaceCat(null)">Tudo</button>
+  ${Object.entries(PLACE_CATS).map(([k,c])=>`<button class="chip ${mk.category===k?'sel':''}" onclick="selectPlaceCat('${k}')"><span class="ms">${c.icon}</span>${c.label}</button>`).join('')}
+ </div>
+ <div class="pad" style="margin-top:12px"><button class="btn fill" ${mk.loading?'disabled':''} onclick="searchNearby()">${mk.loading?'<span class="spin"></span> Buscando perto de você…':'<span class="ms" style="font-size:18px">my_location</span> Atualizar localização'}</button></div>
+ ${mk.error?`<div class="card" style="background:#f9dedc;margin-top:12px"><div class="listtile"><span class="ms">cloud_off</span><div class="grow">${esc(mk.error)}</div><button class="btn" style="background:none;color:#065f46" onclick="searchNearby()">Tentar de novo</button></div></div>`:''}
+ ${mk.message?`<div class="pad small" style="margin-top:10px">${esc(mk.message)}</div>`:''}
+ <div style="height:8px"></div>
+ ${mk.places.map((pl,i)=>`<div class="card listtile" style="margin-top:5px;margin-bottom:5px;cursor:pointer" onclick="openPlace(${i})">${avatar(pl.name,44,18)}
+  <div class="grow"><div>${esc(pl.name)}</div><div class="small muted">${esc(PLACE_CATS[pl.category].label)} · a ${pl.distanceLabel} de você${pl.address?'<br>'+esc(pl.address):''}</div>
+  <div style="margin-top:6px">${pl.program?badge(pl.program):`<span class="badge grey"><span class="ms" style="font-size:14px">percent</span><span>Cashback via Méliuz/cartão — confira</span></span>`}</div></div>
+  <span class="ms">chevron_right</span></div>`).join('')}
+ ${mk.searched&&mk.places.length===0&&!mk.loading?`
+ <h2 class="sec">Lojas cadastradas (zona sul de Porto Alegre)</h2>
+ <div class="pad">Lista fixa do app, disponível mesmo sem internet ou GPS.</div>
+ ${DATA.markets.map(m=>`<div class="card listtile" style="margin-top:5px;margin-bottom:5px;${m.programId?'cursor:pointer':''}" ${m.programId?`onclick="openProgram('${m.programId}','${esc(m.neighborhood)}')"`:''}>${avatar(m.name,44,18)}
+  <div class="grow"><div>${esc(m.name)}</div><div class="small muted">${[m.neighborhood,m.address,m.note].filter(Boolean).map(esc).join('<br>')}</div></div>
+  ${m.programId?'<span class="ms">chevron_right</span>':''}</div>`).join('')}`:''}
+ <div class="pad small" style="margin-top:16px">Lugares: OpenStreetMap (dados colaborativos, podem faltar lojas ou estar desatualizados). Cashback confirmado só nos programas do catálogo, com fonte oficial — confirme as condições antes de comprar.</div>`;
 }
-function simulatePurchase(i){
-  const o=OFFERS[i],cbv=o.price*o.cb/100;
-  state.balance+=cbv;persist();renderHome();closeSheet();
-  toast(`✅ Compra simulada no ${o.store}: +${brl(cbv)} de cashback. Saldo: ${brl(state.balance)}.`);
+function selectPlaceCat(c){if(mk.category===c)return;mk.category=c;render();if(mk.lat!=null)searchNearby();}
+function openPlace(i){const pl=mk.places[i];if(pl.program)openProgram(pl.program.id,`${pl.name} · a ${pl.distanceLabel} de você`);else{calc=null;push('Calculadora',()=>calculatorScreen());}}
+function haversineKm(lat1,lng1,lat2,lng2){const R=6371,rad=d=>d*Math.PI/180;const dLat=rad(lat2-lat1),dLng=rad(lng2-lng1);const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)**2;return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+const distLabel=km=>km<1?Math.round(km*1000)+' m':km.toFixed(1).replace('.',',')+' km';
+const BRAND_PROGRAMS={bistek:'clube-bistek',zaffari:'zaffari-fidelidade',bourbon:'zaffari-fidelidade',carrefour:'meu-carrefour',nacional:'meu-carrefour',assai:'assai-app',panvel:'panvel-prime','sao joao':'sao-joao-mais','droga raia':'stix-raia-drogasil',raia:'stix-raia-drogasil',drogasil:'stix-raia-drogasil',ifood:'clube-ifood'};
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function matchProgram(brand,name){const hay=' '+normalize((brand||'')+' '+name)+' ';for(const[k,id]of Object.entries(BRAND_PROGRAMS))if(hay.includes(' '+k+' ')||hay.includes(' '+k+'-'))return DATA.programs.find(p=>p.id===id);return null;}
+const OVERPASS_FILTERS={mercados:[['shop','supermarket|convenience|wholesale']],cinemas:[['amenity','cinema']],roupas:[['shop','clothes|shoes|department_store|mall']],farmacias:[['amenity','pharmacy'],['shop','chemist']],restaurantes:[['amenity','restaurant|fast_food|cafe']],lojas:[['shop','department_store|mall|electronics|furniture|hardware']]};
+function placeCategoryOf(tags){const shop=tags.shop,amenity=tags.amenity;
+ if(amenity==='cinema')return'cinemas';if(amenity==='pharmacy'||shop==='chemist')return'farmacias';
+ if(['restaurant','fast_food','cafe'].includes(amenity))return'restaurantes';
+ if(['supermarket','convenience','wholesale'].includes(shop))return'mercados';
+ if(['clothes','shoes'].includes(shop))return'roupas';
+ if(['department_store','mall','electronics','furniture','hardware'].includes(shop))return'lojas';return'lojas';}
+async function fetchNearby(lat,lng,radiusKm,category){
+ const cats=category?[category]:Object.keys(OVERPASS_FILTERS),radiusM=Math.round(radiusKm*1000);
+ let q='[out:json][timeout:25];\n(\n';
+ for(const c of cats)for(const[k,v]of OVERPASS_FILTERS[c])q+=`  nwr["${k}"~"^(${v})$"](around:${radiusM},${lat},${lng});\n`;
+ q+=');\nout center tags 200;';
+ const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+ let lastErr='O servidor do mapa não respondeu agora. Tente de novo em instantes.';
+ for(const ep of endpoints){
+  try{
+   const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),30000);
+   const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({data:q}),signal:ctrl.signal});
+   clearTimeout(t);
+   if(r.status===429){lastErr='Muitas buscas seguidas no mapa gratuito. Espere alguns segundos e tente de novo.';continue;}
+   if(!r.ok){lastErr='O servidor do mapa não respondeu agora. Tente de novo em instantes.';continue;}
+   const data=await r.json(),seen=new Set(),places=[];
+   for(const el of data.elements||[]){
+    const tags=el.tags||{},name=tags.name||tags.brand||tags.operator;if(!name)continue;
+    const plat=el.lat??el.center?.lat,plng=el.lon??el.center?.lon;if(plat==null||plng==null)continue;
+    const key=normalize(name)+'|'+plat.toFixed(4)+'|'+plng.toFixed(4);if(seen.has(key))continue;seen.add(key);
+    const brand=tags.brand||tags.operator;
+    const street=tags['addr:street'],number=tags['addr:housenumber'],suburb=tags['addr:suburb']||tags['addr:neighbourhood'],city=tags['addr:city'];
+    const address=[street?(number?street+', '+number:street):null,suburb,city].filter(Boolean).join(' · ')||null;
+    const d=haversineKm(lat,lng,plat,plng);
+    places.push({name,category:placeCategoryOf(tags),distanceKm:d,distanceLabel:distLabel(d),address,program:matchProgram(brand,name)});
+   }
+   places.sort((a,b)=>a.distanceKm-b.distanceKm);return places;
+  }catch(e){lastErr=e.name==='AbortError'?'A busca demorou demais. Verifique a internet e tente de novo.':'Sem conexão com o mapa agora. Verifique a internet e tente de novo.';}
+ }
+ throw new Error(lastErr);
 }
-/* Pesquisa com IA — simulação local, sem chave (no app usa Gemini via backend) */
-function openAI(){
-  openSheet(`<h3>✨ Pesquisar com IA</h3>
-    <p class="meta">Pergunte em linguagem natural. Nesta demo a busca é simulada no navegador; no app, a IA (Gemini) roda via backend seguro.</p>
-    <div class="field" style="margin-top:14px"><label>O que você procura?</label>
-    <input id="aiQuery" type="text" placeholder="Ex.: leite barato perto de mim, xis com desconto…"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      ${["leite barato","xis e lancheria","farmácia","cashback em dinheiro"].map(s=>`<button class="chip" onclick="document.getElementById('aiQuery').value='${s}';runAI()">${s}</button>`).join("")}
-    </div>
-    <button class="btn" onclick="runAI()">Perguntar</button>
-    <div class="ai-answer" id="aiAnswer"></div>`);
-  setTimeout(()=>document.getElementById("aiQuery").focus(),80);
+function searchNearby(){
+ if(mk.loading)return;mk.loading=true;mk.error=null;mk.message=null;render();
+ const fail=msg=>{mk.loading=false;mk.searched=true;mk.places=[];mk.message=msg;render();};
+ if(!navigator.geolocation){fail('Não foi possível obter sua localização agora. Tente de novo em instantes ou use a lista cadastrada abaixo.');return;}
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  mk.lat=pos.coords.latitude;mk.lng=pos.coords.longitude;
+  try{
+   const places=await fetchNearby(mk.lat,mk.lng,state.radius,mk.category);
+   mk.loading=false;mk.searched=true;mk.places=places;
+   mk.message=places.length===0?`Nenhum estabelecimento encontrado num raio de ${state.radius.toFixed(0)} km. Aumente o raio nas preferências ou tente outra categoria. Os dados são do OpenStreetMap (colaborativo) — alguma loja pode faltar.`
+    :`${places.length} lugares num raio de ${state.radius.toFixed(0)} km, do mais perto ao mais longe. Toque num lugar para ver o cashback e calcular o retorno.`;
+  }catch(e){mk.loading=false;mk.searched=true;mk.places=[];mk.error=e.message;}
+  render();
+ },err=>{
+  if(err.code===1)fail('Permissão de localização negada. Sem GPS não dá para buscar ao redor; abaixo fica a lista cadastrada da zona sul de Porto Alegre.');
+  else fail('Não foi possível obter sua localização agora. Tente de novo em instantes ou use a lista cadastrada abaixo.');
+ },{timeout:15000});
 }
-function runAI(){
-  const q=document.getElementById("aiQuery").value.trim().toLowerCase();
-  const box=document.getElementById("aiAnswer");box.classList.add("show");
-  if(!q){box.textContent="Digite o que você procura — por exemplo, um produto, uma loja ou uma categoria.";return}
-  const words=q.split(/\s+/).filter(w=>w.length>2);
-  const offers=OFFERS.map((o,i)=>[o,i]).filter(([o])=>words.some(w=>(o.product+" "+o.brand+" "+o.store+" "+o.cat).toLowerCase().includes(w)));
-  const progs=PROGRAMS.filter(p=>words.some(w=>(p.name+" "+p.headline+" "+p.desc).toLowerCase().includes(w)));
-  let html=`<b>🤖 Resposta (simulação):</b><br>`;
-  if(offers.length){
-    const [best]=[...offers].sort((a,b)=>(a[0].price-a[0].price*a[0].cb/100)-(b[0].price-b[0].price*b[0].cb/100));
-    html+=`A melhor opção da vitrine é <b>${esc(best[0].product)} ${esc(best[0].brand)}</b> no <b>${esc(best[0].store)}</b>: ${brl(best[0].price)} com ${best[0].cb}% de cashback (preço efetivo ${brl(best[0].price*(1-best[0].cb/100))}).<br>`;
-    html+=offers.slice(0,3).map(([o,i])=>`• <a href="#" onclick="openOffer(${i});return false">${esc(o.product)} — ${esc(o.store)} · ${brl(o.price)} (+${o.cb}%)</a>`).join("<br>");
-  }
-  if(progs.length)html+=(offers.length?"<br><br>":"")+`Programas relacionados: `+progs.slice(0,3).map(p=>`<a href="#" onclick="openProgram('${p.id}');return false">${esc(p.name)}</a> (${esc(badge(p))})`).join(" · ");
-  if(!offers.length&&!progs.length)html+=`Não achei nada na vitrine/catálogo para “${esc(q)}”. Tente “leite”, “xis”, “farmácia” ou o nome de um programa (Bistek, Méliuz, Panvel…).`;
-  html+=`<br><span style="color:var(--mut);font-size:12px">Empilhe clube do mercado + CPF na nota + app/cartão para ganhar mais na mesma compra.</span>`;
-  box.innerHTML=html;
-}
-
-/* ===== Início ===== */
-renderHome();renderExplore();renderCalc();renderCompare();renderProfile();go("home");
+render();
 </script>
 </body>
 </html>
