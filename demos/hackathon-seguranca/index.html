@@ -1,11 +1,779 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hackathon Segurança Pública — CCO Inteligente — Demo | Renato Machado</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}
-header{padding:28px 20px;background:linear-gradient(135deg,#dc2626,#111827)}h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}main{max-width:1050px;margin:auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#151c33;border:1px solid #2a3557;border-radius:16px;padding:18px}
-.big{font-size:32px;font-weight:800}button,input,select{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #33406b;background:#0f1730;color:#fff}
-button{background:#dc2626;border:0;cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #2a3557;text-align:left}
-.badge{display:inline-block;padding:4px 10px;border-radius:99px;background:#22305a}a{color:#9ec1ff}.note{opacity:.75;font-size:14px;margin-top:18px}
-.bar{height:12px;background:#22305a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#dc2626}
-</style></head><body><header><div style="max-width:1050px;margin:auto"><a href="../">← Todas as demos</a><h1>🚨 Hackathon Segurança Pública — CCO Inteligente</h1><p>Visão computacional (YOLOv8/OpenCV) e mapas térmicos para centro de controle operacional.</p></div></header>
-<main><div class="grid"><div class="card"><div>Câmeras</div><div class="big">48</div><p>42 ativas</p></div><div class="card"><div>Alertas hoje</div><div class="big">6</div><p>aglomeração / área restrita</p></div><div class="card"><div>Bairros mapeados</div><div class="big">32</div><p>dados geoespaciais</p></div></div><div class="card" style="margin-top:14px"><h2>Mapa de calor (ilustrativo)</h2><p>Centro <div class=bar><i style="width:88%"></i></div></p><p>Zona Norte <div class=bar><i style="width:57%"></i></div></p><p>Zona Sul <div class=bar><i style="width:34%"></i></div></p></div><p class="note">Projeto de hackathon: o repositório ainda não tem o código publicado; esta página apresenta o conceito e a interface pretendida, com dados ilustrativos.<br>Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCO Inteligente — Hackathon Segurança Pública — Demo | Renato Machado</title>
+<meta name="description" content="Interface navegável do CCO Inteligente: câmeras com detecção YOLOv8/OpenCV simulada, alertas, mapa de calor de fluxo e ocorrências por bairro.">
+<style>
+:root{--bg:#070d16;--panel:#0e1726;--panel2:#111e33;--line:#1e2f4a;--ink:#e6eef8;--mut:#8fa5bf;--red:#ef4444;--amber:#f59e0b;--green:#22c55e;--cyan:#22d3ee;--blue:#3b82f6;--radius:14px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#12263f 0,transparent 60%),var(--bg);color:var(--ink);min-height:100dvh}
+a{color:#7dd3fc}
+button{font:inherit;cursor:pointer;color:inherit}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:12px 20px;background:rgba(7,13,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.shield{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#dc2626,#7f1d1d);display:grid;place-items:center;font-size:22px;flex:none}
+.topbar h1{font-size:18px;margin:0;letter-spacing:-.01em}
+.topbar .sub{font-size:12px;color:var(--mut)}
+.back{font-size:13px;text-decoration:none;color:var(--mut)}
+.back:hover{color:var(--ink)}
+.tech{display:flex;gap:6px;flex-wrap:wrap}
+.tech span{font-size:11px;font-weight:700;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:#b9cbe0;background:var(--panel)}
+.live{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.live .clock{font-size:14px;color:#cfe0f2}
+.dot-live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#fca5a5;letter-spacing:.06em}
+.dot-live i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+.dot-live.paused{color:var(--amber)}.dot-live.paused i{background:var(--amber);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 9px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.btn{padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:13px}
+.btn:hover{border-color:#33507c}
+.btn.danger{background:#dc2626;border-color:#dc2626;color:#fff}
+.btn.primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.btn.small{padding:6px 11px;font-size:12px}
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:212px 1fr;max-width:1560px;margin:0 auto;min-height:calc(100dvh - 67px)}
+.sidebar{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.sidebar button{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:11px 13px;border-radius:11px;font-weight:600;font-size:14px;color:#b9cbe0}
+.sidebar button:hover{background:var(--panel)}
+.sidebar button.on{background:#16283f;color:#fff}
+.sidebar button .count{margin-left:auto;background:#dc2626;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.sidebar .side-note{margin-top:auto;font-size:11.5px;color:var(--mut);line-height:1.6;padding:10px 8px;border-top:1px solid var(--line)}
+main{padding:20px;min-width:0}
+.view{display:none}.view.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+.view h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.view .lead{color:var(--mut);font-size:13.5px;margin:0 0 16px;line-height:1.55}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi .label{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.kpi .big{font-size:32px;font-weight:800;margin:5px 0 2px}
+.kpi .hint{font-size:12.5px;color:var(--mut)}
+.kpi .hint b{color:var(--green)} .kpi .hint b.warn{color:var(--amber)} .kpi .hint b.bad{color:var(--red)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel h3{margin:0 0 4px;font-size:15.5px}
+.panel .psub{font-size:12.5px;color:var(--mut);margin:0 0 13px;line-height:1.5}
+.grid-main{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+/* ---------- cameras ---------- */
+.cam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:13px}
+.cam{background:#050a12;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;width:100%;transition:border-color .15s}
+.cam:hover{border-color:#3a5a88}
+.cam.flash{border-color:var(--red);box-shadow:0 0 0 2px rgba(239,68,68,.6)}
+.cam .feed{position:relative;aspect-ratio:16/9;background:#0a1420}
+.cam canvas{position:absolute;inset:0;width:100%;height:100%}
+.cam .rec{position:absolute;top:8px;left:9px;font-size:10.5px;font-weight:800;color:#fecaca;letter-spacing:.08em;text-shadow:0 1px 4px #000;z-index:2}
+.cam .rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:5px;animation:pulse 1.4s infinite}
+.cam .ts{position:absolute;top:8px;right:9px;font-size:10.5px;color:#dbeafe;text-shadow:0 1px 4px #000;z-index:2}
+.cam .offline{position:absolute;inset:0;display:grid;place-items:center;color:#93a7bf;font-weight:700;font-size:14px;background:repeating-linear-gradient(45deg,#0a1420,#0a1420 12px,#0c1828 12px,#0c1828 24px);z-index:2;text-align:center;padding:10px}
+.cam .meta{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--panel)}
+.cam .meta .info{flex:1;min-width:0}
+.cam .meta b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cam .meta small{color:var(--mut);font-size:11.5px}
+.st{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.st.on{background:rgba(34,197,94,.16);color:#4ade80}
+.st.off{background:rgba(239,68,68,.16);color:#f87171}
+.st.warn{background:rgba(245,158,11,.18);color:#fbbf24}
+/* ---------- alerts ---------- */
+.alert-feed{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+.alert{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:11px;padding:12px 13px;background:var(--panel2)}
+.alert.alta{border-left-color:var(--red)} .alert.baixa{border-left-color:var(--blue)}
+.alert.resolved{opacity:.5}
+.alert .top{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--mut);flex-wrap:wrap}
+.alert b.title{display:block;font-size:14px;margin:5px 0 3px}
+.alert p{margin:0;font-size:12.5px;color:#b9cbe0;line-height:1.5}
+.sev{font-weight:800;padding:2px 8px;border-radius:99px;font-size:10.5px;letter-spacing:.04em}
+.sev.alta{background:rgba(239,68,68,.18);color:#f87171}
+.sev.media{background:rgba(245,158,11,.18);color:#fbbf24}
+.sev.baixa{background:rgba(59,130,246,.18);color:#60a5fa}
+.alert .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.empty{padding:26px;text-align:center;color:var(--mut);font-size:13.5px;line-height:1.6}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 13px;font:inherit;font-size:13.5px;outline:none}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--blue)}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:13px;color:#b9cbe0}
+.chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(59,130,246,.07)}
+.table-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:12px}
+/* ---------- map / charts ---------- */
+.map-grid{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bairro-row{display:grid;grid-template-columns:118px 1fr 44px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.bar{height:13px;background:#16283f;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#dc2626)}
+.bar.blue i{background:linear-gradient(90deg,#0ea5e9,#2563eb)}
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut .hole{width:92px;height:92px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mut);padding:6px}
+.donut .hole b{display:block;font-size:21px;color:var(--ink)}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.kv span{color:var(--mut)}
+.pipeline{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pipeline span{font-size:12px;background:#16283f;border:1px solid var(--line);padding:7px 11px;border-radius:9px}
+.pipeline b{color:var(--cyan)}
+footer{max-width:1560px;margin:0 auto;padding:18px 20px 30px;color:var(--mut);font-size:12.5px;line-height:1.65;border-top:1px solid var(--line)}
+/* ---------- modal / toast ---------- */
+.modal-wrap{position:fixed;inset:0;z-index:60;display:none}
+.modal-wrap.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(2,6,12,.72)}
+.modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,calc(100vw - 28px));max-height:calc(100dvh - 36px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;animation:fade .18s ease}
+.modal h3{margin:0 36px 3px 0;font-size:19px}
+.modal .close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:16px}
+.modal-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:14px}
+.bigfeed{position:relative;aspect-ratio:16/9;background:#050a12;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.bigfeed canvas{position:absolute;inset:0;width:100%;height:100%}
+.det-list{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.det{display:flex;justify-content:space-between;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.det b{color:#4ade80}
+input[type=range]{width:100%;accent-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);background:#7f1d1d;color:#fff;padding:13px 18px;border-radius:13px;font-size:14px;font-weight:600;z-index:80;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.info{background:#1e3a5f}
+@media (max-width:1080px){.grid-main,.map-grid,.modal-grid{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  .sidebar button{flex:none}.sidebar .side-note{display:none}
+  main{padding:15px}
+  .tech{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="back" href="../">← Demos</a>
+  <div class="shield">🛡️</div>
+  <div>
+    <h1>CCO Inteligente</h1>
+    <div class="sub">Hackathon Segurança Pública · Centro de Controle Operacional · Porto Alegre/RS</div>
+  </div>
+  <div class="tech"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Folium</span><span>GeoPandas</span><span>Streamlit</span></div>
+  <div class="live">
+    <span class="dot-live" id="liveBadge"><i></i>AO VIVO · SIMULADO</span>
+    <span class="clock mono" id="clock">--:--:--</span>
+    <button class="btn" id="pauseBtn" onclick="togglePause()">⏸ Pausar simulação</button>
+    <button class="btn danger" onclick="generateAlert(true)">🚨 Gerar alerta de teste</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <!-- ===== VISÃO GERAL ===== -->
+    <section class="view active" id="view-overview">
+      <h2>Visão geral da operação</h2>
+      <p class="lead">Detecção de comportamento em tempo real nas câmeras (YOLOv8 + regras OpenCV de invasão de área e aglomeração), com alertas para decisão rápida. <b>Demo com dados simulados</b> — nenhuma câmera real.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-main">
+        <div class="panel">
+          <h3>📹 Câmeras em destaque</h3>
+          <p class="psub">Caixas de detecção desenhadas pela simulação do YOLOv8 (pessoa/veículo + confiança). Toque numa câmera para ampliar e ver as detecções.</p>
+          <div class="cam-grid" id="overviewCams"></div>
+          <button class="btn" style="margin-top:14px" onclick="go('cameras')">Ver todas as câmeras →</button>
+        </div>
+        <div class="panel">
+          <h3>🚨 Alertas recentes</h3>
+          <p class="psub">Novos alertas entram sozinhos enquanto a simulação roda. Reconheça ou resolva para limpar a fila.</p>
+          <div class="alert-feed" id="overviewAlerts"></div>
+          <button class="btn" style="margin-top:14px" onclick="go('alerts')">Central de alertas →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CÂMERAS ===== -->
+    <section class="view" id="view-cameras">
+      <h2>Câmeras</h2>
+      <p class="lead">Mapeamento de câmeras ativas/inativas da rede. A grade mostra as câmeras com feed; a tabela lista a rede completa.</p>
+      <div class="toolbar">
+        <input id="camSearch" type="search" placeholder="Buscar por código, rua ou bairro…" style="flex:1;min-width:210px" oninput="renderCameras()">
+        <button class="chip on" data-camfilter="todas" onclick="setCamFilter('todas',this)">Todas</button>
+        <button class="chip" data-camfilter="online" onclick="setCamFilter('online',this)">🟢 Ativas</button>
+        <button class="chip" data-camfilter="offline" onclick="setCamFilter('offline',this)">🔴 Inativas</button>
+      </div>
+      <div class="cam-grid" id="cameraGrid"></div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Status da rede</h3>
+        <p class="psub" id="camTableSub"></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Código</th><th>Local</th><th>Bairro</th><th>Status</th><th>Detecções/h</th><th>Último alerta</th></tr></thead>
+          <tbody id="camTable"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ===== ALERTAS ===== -->
+    <section class="view" id="view-alerts">
+      <h2>Central de alertas e detecções</h2>
+      <p class="lead">Regras do OpenCV sobre as detecções do YOLOv8: invasão de área restrita, aglomeração acima do limiar e comportamento/pose atípica.</p>
+      <div class="toolbar" id="alertFilters"></div>
+      <div class="alert-feed" id="alertList" style="max-height:none"></div>
+    </section>
+
+    <!-- ===== MAPA ===== -->
+    <section class="view" id="view-map">
+      <h2>Mapa de calor e ocorrências por bairro</h2>
+      <p class="lead">No sistema, o Folium desenha os mapas térmicos de fluxo e o GeoPandas cruza os dados de crimes com os bairros. Aqui o mapa é esquemático e os valores são simulados — toque num bairro.</p>
+      <div class="toolbar">
+        <button class="chip on" data-layer="fluxo" onclick="setLayer('fluxo',this)">🔥 Calor de fluxo de pessoas</button>
+        <button class="chip" data-layer="crimes" onclick="setLayer('crimes',this)">📍 Ocorrências por bairro</button>
+        <button class="chip" data-layer="cameras" onclick="setLayer('cameras',this)">📹 Câmeras da rede</button>
+      </div>
+      <div class="map-grid">
+        <div class="panel">
+          <div id="mapBox"></div>
+          <div class="legend" id="mapLegend"></div>
+        </div>
+        <div class="panel" id="bairroPanel"></div>
+      </div>
+    </section>
+
+    <!-- ===== ESTATÍSTICAS ===== -->
+    <section class="view" id="view-stats">
+      <h2>Estatísticas da operação</h2>
+      <p class="lead">Resumo do dia simulado para apoiar decisões baseadas em dados: fluxo por hora, concentração de ocorrências e tipos de alerta.</p>
+      <div class="kpis" id="statsKpis"></div>
+      <div class="grid-main">
+        <div style="display:grid;gap:16px">
+          <div class="panel">
+            <h3>Fluxo de pessoas por hora</h3>
+            <p class="psub">Contagem de pessoas detectadas (YOLOv8) somando as câmeras ativas.</p>
+            <div id="flowChart"></div>
+          </div>
+          <div class="panel">
+            <h3>Ocorrências por bairro (hoje)</h3>
+            <p class="psub">Cruzamento geoespacial (GeoPandas) — bairros com maior concentração primeiro.</p>
+            <div id="bairroBars"></div>
+          </div>
+        </div>
+        <div style="display:grid;gap:16px">
+          <div class="panel">
+            <h3>Alertas por tipo</h3>
+            <p class="psub">Distribuição dos alertas gerados pelas regras de detecção.</p>
+            <div class="donut-wrap" id="donutBox"></div>
+          </div>
+          <div class="panel">
+            <h3>Como o sistema funciona</h3>
+            <p class="psub">Pipeline do projeto de hackathon (o código-fonte ainda não está publicado no repositório; esta é a interface do sistema descrito no README, rodando com simulação no navegador).</p>
+            <div class="pipeline">
+              <span>📹 Câmeras → <b>OpenCV</b> captura frames</span>
+              <span>🧠 <b>YOLOv8</b> detecta pessoas/poses</span>
+              <span>⚠️ Regras: <b>invasão de área</b> e <b>aglomeração</b></span>
+              <span>🗺️ <b>Folium</b> mapa térmico de fluxo</span>
+              <span>📊 <b>GeoPandas</b> crimes × bairros</span>
+              <span>🖥️ <b>Streamlit</b> dashboard do CCO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Demo web da interface do <b>CCO Inteligente</b> (Hackathon Segurança Pública), com câmeras, detecções e ocorrências <b>simuladas</b> no navegador — nenhum dado real de segurança pública. Projeto de hackathon: o repositório documenta o conceito (YOLOv8, OpenCV, Folium, GeoPandas e Streamlit) e o código-fonte ainda não está publicado.<br>
+  Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada, de Porto Alegre (RS).
+</footer>
+
+<div class="modal-wrap" id="modalWrap">
+  <div class="scrim" onclick="closeModal()"></div>
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pad=n=>String(n).padStart(2,"0");
+const timeStr=d=>pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+
+/* ===== Rede de câmeras (simulada) ===== */
+const SPOTS=[
+["Av. Borges de Medeiros × Riachuelo","Centro Histórico"],["Mercado Público — Largo Parobé","Centro Histórico"],
+["Av. Osvaldo Aranha × Sarmento Leite","Bom Fim"],["R. da República × Lima e Silva","Cidade Baixa"],
+["Av. Ipiranga × Azenha","Azenha"],["Av. Bento Gonçalves × Partenon","Partenon"],
+["Av. Praia de Belas × Borges","Menino Deus"],["Av. Wenceslau Escobar × Otto Niemeyer","Tristeza"],
+["Av. Cavalhada × Juca Batista","Ipanema"],["Av. Edgar Pires de Castro","Restinga"],
+["Av. Assis Brasil × Sarandi","Sarandi"],["Av. Baltazar de Oliveira Garcia","Rubem Berta"],
+["Av. Benjamin Constant × Cristóvão Colombo","São João"],["Av. Protásio Alves × Petrópolis","Petrópolis"],
+["R. 24 de Outubro × Moinhos","Moinhos de Vento"],["Av. Carlos Gomes × Auxiliadora","Auxiliadora"],
+["Av. Farrapos × São Pedro","Floresta"],["Av. Mauá × Usina do Gasômetro","Centro Histórico"],
+["Av. Beira-Rio × Orla do Guaíba","Praia de Belas"],["Av. Teresópolis × Glória","Glória"],
+["Av. Otto Niemeyer × Tristeza","Tristeza"],["Av. Juca Batista × Ipanema","Ipanema"],
+["R. dos Andradas × Caldas Júnior","Centro Histórico"],["Av. Independência × Barros Cassal","Independência"]
+];
+const CAMERAS=[];
+for(let i=0;i<48;i++){
+  const [place,hood]=SPOTS[i%SPOTS.length];
+  const offline=[5,13,21,30,39,45].includes(i);
+  CAMERAS.push({id:"CAM-"+pad(i+1),place:i<SPOTS.length?place:place+" (trecho "+(Math.floor(i/SPOTS.length)+1)+")",
+    hood,online:!offline,seed:i*7+3,zone:i%3===0,detH:offline?0:Math.round(rnd(40,420)),
+    lastAlert:offline?"sem sinal":pick(["há 4 min","há 12 min","há 26 min","há 41 min","há 1 h","—"])});
+}
+const featured=CAMERAS.slice(0,12);
+const BAIRROS=[
+{name:"Centro Histórico",x:300,y:215,occ:38,fluxo:96,cams:7},{name:"Cidade Baixa",x:315,y:300,occ:24,fluxo:74,cams:4},
+{name:"Bom Fim",x:395,y:235,occ:15,fluxo:68,cams:3},{name:"Azenha",x:400,y:320,occ:19,fluxo:61,cams:3},
+{name:"Partenon",x:500,y:330,occ:17,fluxo:52,cams:3},{name:"Menino Deus",x:330,y:390,occ:11,fluxo:55,cams:3},
+{name:"Moinhos de Vento",x:385,y:165,occ:7,fluxo:58,cams:3},{name:"Auxiliadora",x:455,y:180,occ:8,fluxo:49,cams:2},
+{name:"Petrópolis",x:545,y:215,occ:9,fluxo:44,cams:2},{name:"São João",x:420,y:105,occ:13,fluxo:57,cams:3},
+{name:"Sarandi",x:430,y:40,occ:21,fluxo:63,cams:3},{name:"Rubem Berta",x:560,y:70,occ:23,fluxo:59,cams:3},
+{name:"Tristeza",x:350,y:500,occ:8,fluxo:42,cams:2},{name:"Ipanema",x:385,y:585,occ:6,fluxo:47,cams:3},
+{name:"Restinga",x:540,y:600,occ:18,fluxo:51,cams:2},{name:"Glória",x:445,y:430,occ:10,fluxo:39,cams:2}
+];
+const TYPES={
+  invasao:{label:"Invasão de área restrita",icon:"⛔",sev:"alta"},
+  aglomeracao:{label:"Aglomeração detectada",icon:"👥",sev:"media"},
+  comportamento:{label:"Comportamento/pose atípica",icon:"🧍",sev:"media"},
+  offline:{label:"Câmera sem sinal",icon:"📴",sev:"baixa"}
+};
+let alertSeq=1042;
+function makeAlert(type,cam,when,status){
+  const t=TYPES[type];
+  const detail={
+    invasao:`Pessoa cruzou o polígono de área restrita monitorado pelo OpenCV. Confiança YOLOv8 ${rnd(.82,.97).toFixed(2).replace(".",",")}.`,
+    aglomeracao:`${Math.round(rnd(14,38))} pessoas agrupadas acima do limiar configurado para o local.`,
+    comportamento:`Pose atípica mantida por ${Math.round(rnd(8,25))} s (possível pessoa caída ou briga). Verificação visual recomendada.`,
+    offline:`Feed interrompido. Último frame recebido antes da queda de sinal.`
+  }[type];
+  return {id:"AL-"+(alertSeq++),type,cam:cam.id,place:cam.place,hood:cam.hood,sev:t.sev,
+    time:when||new Date(),status:status||"novo",detail};
+}
+const now=Date.now();
+const state={
+  view:"overview",paused:false,camFilter:"todas",alertFilter:"todos",layer:"fluxo",
+  bairro:BAIRROS[0],detectionsToday:12847,alertsToday:23,
+  alerts:[
+    makeAlert("aglomeracao",CAMERAS[1],new Date(now-4*60000)),
+    makeAlert("invasao",CAMERAS[0],new Date(now-11*60000)),
+    makeAlert("comportamento",CAMERAS[3],new Date(now-19*60000),"reconhecido"),
+    makeAlert("offline",CAMERAS[5],new Date(now-27*60000)),
+    makeAlert("aglomeracao",CAMERAS[17],new Date(now-38*60000),"reconhecido"),
+    makeAlert("invasao",CAMERAS[9],new Date(now-52*60000),"resolvido"),
+    makeAlert("comportamento",CAMERAS[6],new Date(now-74*60000),"resolvido"),
+    makeAlert("aglomeracao",CAMERAS[10],new Date(now-96*60000),"resolvido")
+  ]
+};
+
+/* ===== Navegação ===== */
+const NAV=[["overview","🖥️","Visão geral"],["cameras","📹","Câmeras"],["alerts","🚨","Alertas"],["map","🗺️","Mapa de calor"],["stats","📊","Estatísticas"]];
+function renderNav(){
+  const open=state.alerts.filter(a=>a.status==="novo").length;
+  document.getElementById("sidebar").innerHTML=NAV.map(([id,ic,label])=>
+    `<button class="${state.view===id?"on":""}" onclick="go('${id}')">${ic} ${label}${id==="alerts"&&open?`<span class="count">${open}</span>`:""}</button>`).join("")+
+    `<div class="side-note">⚠️ Ambiente de demonstração.<br>Câmeras, detecções e ocorrências são simuladas no navegador.</div>`;
+}
+function go(view){
+  state.view=view;
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
+  renderNav();window.scrollTo({top:0,behavior:"smooth"});
+  if(view==="stats")renderStats();
+  if(view==="map")renderMap();
+}
+
+/* ===== KPIs ===== */
+function renderKpis(){
+  const online=CAMERAS.filter(c=>c.online).length,open=state.alerts.filter(a=>a.status==="novo").length;
+  document.getElementById("kpis").innerHTML=`
+    <div class="kpi"><div class="label">Câmeras ativas</div><div class="big">${online}<span style="font-size:17px;color:var(--mut)">/${CAMERAS.length}</span></div>
+      <div class="hint"><b class="warn">${CAMERAS.length-online} inativas</b> aguardando manutenção</div></div>
+    <div class="kpi"><div class="label">Alertas hoje</div><div class="big">${state.alertsToday}</div>
+      <div class="hint"><b class="${open?"bad":""}">${open} novo(s)</b> aguardando reconhecimento</div></div>
+    <div class="kpi"><div class="label">Detecções YOLOv8 hoje</div><div class="big" id="kpiDet">${state.detectionsToday.toLocaleString("pt-BR")}</div>
+      <div class="hint">pessoas e veículos · <b id="kpiRate">≈ ${Math.round(rnd(28,44))}/min</b></div></div>
+    <div class="kpi"><div class="label">Bairros monitorados</div><div class="big">${BAIRROS.length}</div>
+      <div class="hint">maior concentração: <b class="warn">Centro Histórico</b></div></div>`;
+}
+
+/* ===== Câmeras: cena animada com caixas de detecção ===== */
+const scenes=new Map(); // canvas -> scene
+function makeScene(canvas,cam,big){
+  const agents=[];
+  const n=big?14:9;
+  for(let i=0;i<n;i++)agents.push(newAgent(cam.seed+i,big));
+  const scene={canvas,cam,agents,big,zone:cam.zone,threshold:12,flashUntil:0};
+  scenes.set(canvas,scene);return scene;
+}
+function newAgent(seed,big){
+  const vehicle=Math.random()<0.32;
+  return {vehicle,lane:vehicle?pick([0.62,0.74,0.86]):rnd(0.30,0.58),x:Math.random(),
+    speed:(vehicle?rnd(.05,.11):rnd(.012,.03))*(Math.random()<.5?1:-1),
+    conf:rnd(.78,.98),hue:Math.round(rnd(0,360)),seed};
+}
+function drawScene(scene,t){
+  const {canvas,cam}=scene,ctx=canvas.getContext("2d");
+  const w=canvas.width=canvas.clientWidth*1.4||560,h=canvas.height=w*9/16;
+  // céu/rua noturna
+  const g=ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#0b1a2e");g.addColorStop(.42,"#12283f");g.addColorStop(.43,"#1b2b3d");g.addColorStop(1,"#0a141f");
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  // prédios
+  ctx.fillStyle="#0d1d30";
+  for(let i=0;i<9;i++){const bw=w/8,bh=h*(0.16+((cam.seed+i*13)%10)/38);
+    ctx.fillRect(i*bw+3,h*0.43-bh,bw-7,bh);
+    ctx.fillStyle="rgba(250,204,21,.55)";
+    for(let k=0;k<5;k++){if((cam.seed+i*7+k*11)%3===0)ctx.fillRect(i*bw+9+(k%3)*13,h*0.43-bh+8+Math.floor(k/3)*15,5,7)}
+    ctx.fillStyle="#0d1d30";}
+  // calçada + pista
+  ctx.fillStyle="#22364d";ctx.fillRect(0,h*0.43,w,h*0.19);
+  ctx.fillStyle="#101c2a";ctx.fillRect(0,h*0.62,w,h*0.38);
+  ctx.strokeStyle="rgba(250,204,21,.75)";ctx.lineWidth=Math.max(2,h*0.008);ctx.setLineDash([w*0.045,w*0.035]);
+  ctx.lineDashOffset=-t*0.03*(cam.seed%3+1);
+  ctx.beginPath();ctx.moveTo(0,h*0.80);ctx.lineTo(w,h*0.80);ctx.stroke();ctx.setLineDash([]);
+  // zona restrita
+  if(scene.zone){
+    ctx.strokeStyle="rgba(239,68,68,.95)";ctx.lineWidth=2;ctx.setLineDash([7,5]);
+    ctx.strokeRect(w*0.68,h*0.45,w*0.27,h*0.17);ctx.setLineDash([]);
+    ctx.fillStyle="rgba(239,68,68,.13)";ctx.fillRect(w*0.68,h*0.45,w*0.27,h*0.17);
+    ctx.fillStyle="#fca5a5";ctx.font=`700 ${Math.max(10,h*0.035)}px system-ui`;
+    ctx.fillText("ÁREA RESTRITA",w*0.685,h*0.44);
+  }
+  // agentes + bounding boxes
+  const flashing=Date.now()<scene.flashUntil;
+  let people=0;
+  for(const a of scene.agents){
+    if(!state.paused)a.x+=a.speed/60;
+    if(a.x>1.08)a.x=-0.08;if(a.x<-0.08)a.x=1.08;
+    const x=a.x*w,y=a.lane*h,s=h*(a.vehicle?0.13:0.105)*(0.75+a.lane*0.45);
+    if(a.vehicle){
+      ctx.fillStyle=`hsl(${a.hue} 45% 42%)`;
+      ctx.beginPath();ctx.roundRect(x-s*0.85,y-s*0.42,s*1.7,s*0.62,5);ctx.fill();
+      ctx.fillStyle="rgba(190,225,255,.8)";ctx.fillRect(x-s*0.42,y-s*0.36,s*0.8,s*0.26);
+      ctx.fillStyle="#0b0f14";
+      for(const dx of[-0.55,0.55]){ctx.beginPath();ctx.arc(x+dx*s,y+s*0.22,s*0.17,0,7);ctx.fill()}
+    }else{
+      people++;
+      const bob=Math.sin(t*0.012+a.seed)*s*0.05;
+      ctx.strokeStyle=`hsl(${a.hue} 70% 68%)`;ctx.lineWidth=Math.max(2.4,s*0.14);ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(x,y-s*0.45+bob);ctx.lineTo(x,y+s*0.12);ctx.stroke(); // tronco
+      ctx.beginPath();ctx.moveTo(x,y+s*0.12);ctx.lineTo(x-s*0.24,y+s*0.55);ctx.moveTo(x,y+s*0.12);ctx.lineTo(x+s*0.24,y+s*0.55);ctx.stroke(); // pernas
+      ctx.beginPath();ctx.moveTo(x,y-s*0.32+bob);ctx.lineTo(x-s*0.3,y+s*0.02);ctx.moveTo(x,y-s*0.32+bob);ctx.lineTo(x+s*0.3,y+s*0.02);ctx.stroke(); // braços
+      ctx.fillStyle="#f2c9a0";ctx.beginPath();ctx.arc(x,y-s*0.62+bob,s*0.19,0,7);ctx.fill(); // cabeça
+    }
+    // caixa YOLO
+    const bw=a.vehicle?s*1.95:s*0.85,bh=a.vehicle?s*1.0:s*1.5,bx=x-bw/2,by=y-bh*0.62;
+    const inZone=scene.zone&&!a.vehicle&&x>w*0.68&&x<w*0.95&&y>h*0.45&&y<h*0.62;
+    ctx.strokeStyle=inZone||flashing&&!a.vehicle?"#ef4444":a.vehicle?"#38bdf8":"#4ade80";
+    ctx.lineWidth=flashing?3:2;ctx.strokeRect(bx,by,bw,bh);
+    const label=`${a.vehicle?"veículo":"pessoa"} ${(a.conf+Math.sin(t*0.002+a.seed)*0.02).toFixed(2).replace(".",",")}`;
+    ctx.font=`700 ${Math.max(10,h*0.036)}px system-ui`;
+    const tw=ctx.measureText(label).width+8;
+    ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(bx,by-Math.max(15,h*0.05),tw,Math.max(15,h*0.05));
+    ctx.fillStyle="#04120a";ctx.fillText(label,bx+4,by-4);
+  }
+  scene.people=people;
+  // vinheta de câmera
+  ctx.strokeStyle="rgba(255,255,255,.14)";ctx.lineWidth=1;
+  ctx.strokeRect(10,10,w-20,h-20);
+}
+function animationLoop(t){
+  for(const [canvas,scene] of scenes){
+    if(!canvas.isConnected){scenes.delete(canvas);continue}
+    if(canvas.offsetParent===null&&canvas.id!=="bigCanvas")continue;
+    drawScene(scene,t);
+  }
+  requestAnimationFrame(animationLoop);
+}
+function camCard(cam){
+  return `<button class="cam" id="card-${cam.id}" onclick="openCamera('${cam.id}')">
+    <div class="feed">${cam.online
+      ?`<span class="rec"><i></i>REC</span><span class="ts mono" data-ts></span><canvas data-cam="${cam.id}"></canvas>`
+      :`<div class="offline">📴 SEM SINAL<br><small>${cam.id} · manutenção acionada</small></div>`}</div>
+    <div class="meta"><div class="info"><b>${cam.id} · ${esc(cam.place)}</b><small>${esc(cam.hood)} · ${cam.online?cam.detH+" detecções/h":"offline"}</small></div>
+    <span class="st ${cam.online?"on":"off"}">${cam.online?"● ATIVA":"● INATIVA"}</span></div></button>`;
+}
+function mountScenes(root){
+  root.querySelectorAll("canvas[data-cam]").forEach(cv=>{
+    const cam=CAMERAS.find(c=>c.id===cv.dataset.cam);
+    if(cam&&cam.online)makeScene(cv,cam,false);
+  });
+}
+function renderOverviewCams(){
+  const el=document.getElementById("overviewCams");
+  el.innerHTML=featured.slice(0,6).map(camCard).join("");mountScenes(el);
+}
+function setCamFilter(f,btn){
+  state.camFilter=f;
+  document.querySelectorAll("[data-camfilter]").forEach(b=>b.classList.toggle("on",b===btn));
+  renderCameras();
+}
+function renderCameras(){
+  const q=(document.getElementById("camSearch").value||"").toLowerCase();
+  const match=c=>(state.camFilter==="todas"||(state.camFilter==="online")===c.online)&&
+    (!q||(c.id+" "+c.place+" "+c.hood).toLowerCase().includes(q));
+  const grid=CAMERAS.filter(c=>featured.includes(c)&&match(c));
+  const el=document.getElementById("cameraGrid");
+  el.innerHTML=grid.length?grid.map(camCard).join(""):`<div class="empty">Nenhuma câmera com feed para esse filtro.</div>`;
+  mountScenes(el);
+  const rows=CAMERAS.filter(match);
+  document.getElementById("camTableSub").textContent=`Exibindo ${rows.length} de ${CAMERAS.length} câmeras da rede (simulada). Toque numa linha para abrir a câmera.`;
+  document.getElementById("camTable").innerHTML=rows.map(c=>`<tr class="clickable" onclick="openCamera('${c.id}')">
+    <td class="mono">${c.id}</td><td>${esc(c.place)}</td><td>${esc(c.hood)}</td>
+    <td><span class="st ${c.online?"on":"off"}">${c.online?"● ATIVA":"● INATIVA"}</span></td>
+    <td>${c.online?c.detH:"—"}</td><td>${esc(c.lastAlert)}</td></tr>`).join("");
+}
+
+/* ===== Alertas ===== */
+function alertCard(a){
+  const t=TYPES[a.type];
+  return `<article class="alert ${a.sev} ${a.status==="resolvido"?"resolved":""}">
+    <div class="top"><span class="sev ${a.sev}">${a.sev.toUpperCase()}</span>
+      <span class="mono">${a.id}</span><span>${timeStr(a.time)}</span>
+      <span>· ${a.cam} · ${esc(a.hood)}</span>
+      <span style="margin-left:auto;font-weight:700">${a.status==="novo"?"🆕 novo":a.status==="reconhecido"?"👁 reconhecido":"✅ resolvido"}</span></div>
+    <b class="title">${t.icon} ${t.label}</b>
+    <p>${esc(a.place)} — ${esc(a.detail)}</p>
+    <div class="acts">
+      <button class="btn small" onclick="openCamera('${a.cam}')">📹 Ver câmera</button>
+      ${a.status==="novo"?`<button class="btn small" onclick="setAlertStatus('${a.id}','reconhecido')">👁 Reconhecer</button>`:""}
+      ${a.status!=="resolvido"?`<button class="btn small primary" onclick="setAlertStatus('${a.id}','resolvido')">✅ Resolver</button>`:""}
+    </div></article>`;
+}
+function renderAlerts(){
+  document.getElementById("overviewAlerts").innerHTML=state.alerts.slice(0,6).map(alertCard).join("");
+  const filters=[["todos","Todos"],["novo","🆕 Novos"],["invasao","⛔ Invasão"],["aglomeracao","👥 Aglomeração"],["comportamento","🧍 Comportamento"],["resolvido","✅ Resolvidos"]];
+  document.getElementById("alertFilters").innerHTML=filters.map(([id,label])=>
+    `<button class="chip ${state.alertFilter===id?"on":""}" onclick="state.alertFilter='${id}';renderAlerts()">${label}</button>`).join("")+
+    `<span style="color:var(--mut);font-size:13px">${state.alerts.filter(a=>a.status==="novo").length} novo(s) · ${state.alerts.length} no turno</span>`;
+  const f=state.alertFilter;
+  const list=state.alerts.filter(a=>f==="todos"||a.status===f||a.type===f);
+  document.getElementById("alertList").innerHTML=list.length?list.map(alertCard).join(""):
+    `<div class="empty">Nenhum alerta neste filtro. 🎉<br>Use “Gerar alerta de teste” no topo para simular uma detecção.</div>`;
+  renderNav();renderKpis();
+}
+function setAlertStatus(id,status){
+  const a=state.alerts.find(x=>x.id===id);if(!a)return;
+  a.status=status;renderAlerts();
+  toast(status==="resolvido"?`✅ ${id} resolvido.`:`👁 ${id} reconhecido pelo operador.`,true);
+}
+function generateAlert(manual){
+  const online=CAMERAS.filter(c=>c.online);
+  const cam=pick(online);
+  const type=pick(["invasao","aglomeracao","aglomeracao","comportamento"]);
+  const a=makeAlert(type,cam);
+  state.alerts.unshift(a);state.alertsToday++;
+  cam.lastAlert="agora";
+  renderAlerts();
+  const card=document.getElementById("card-"+cam.id);
+  if(card){card.classList.add("flash");setTimeout(()=>card.classList.remove("flash"),2600)}
+  for(const scene of scenes.values())if(scene.cam.id===cam.id)scene.flashUntil=Date.now()+2600;
+  toast(`🚨 ${TYPES[type].label} — ${cam.id} (${cam.hood})`,manual&&type!=="invasao");
+  return a;
+}
+
+/* ===== Câmera ampliada ===== */
+let modalScene=null,detTimer=null;
+function openCamera(id){
+  const cam=CAMERAS.find(c=>c.id===id);if(!cam)return;
+  const m=document.getElementById("modal");
+  m.innerHTML=`<button class="close" onclick="closeModal()">✕</button>
+    <h3>${cam.id} · ${esc(cam.place)}</h3>
+    <div style="color:var(--mut);font-size:13px">${esc(cam.hood)} · Porto Alegre/RS ·
+      <span class="st ${cam.online?"on":"off"}">${cam.online?"● ATIVA":"● INATIVA"}</span>
+      <span style="margin-left:6px">feed simulado — detecções YOLOv8 desenhadas no navegador</span></div>
+    ${cam.online?`<div class="modal-grid">
+      <div>
+        <div class="bigfeed"><canvas id="bigCanvas"></canvas></div>
+        <div class="pipeline">
+          <span>📹 OpenCV captura</span><span>🧠 YOLOv8 detecta</span>
+          <span>⚠️ Regras de invasão/aglomeração</span><span>🚨 Alerta ao CCO</span>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn" id="zoneBtn" onclick="toggleZone()">${cam.zone?"⛔ Zona restrita: ligada":"⛔ Zona restrita: desligada"}</button>
+          <button class="btn danger" onclick="testDetection('${cam.id}')">🚨 Gerar detecção de teste</button>
+        </div>
+        <label style="display:block;font-size:13px;color:var(--mut);margin-top:16px">Limiar de aglomeração: <b id="thrLabel" style="color:var(--ink)">12 pessoas</b>
+          <input type="range" min="4" max="40" value="12" oninput="document.getElementById('thrLabel').textContent=this.value+' pessoas';if(modalScene)modalScene.threshold=+this.value"></label>
+      </div>
+      <div>
+        <h3 style="font-size:15px;margin:0 0 10px">Detecções agora</h3>
+        <div class="det-list" id="detList"></div>
+        <div style="margin-top:14px">
+          <div class="kv"><span>Modelo</span><b>YOLOv8 (simulado)</b></div>
+          <div class="kv"><span>Detecções na última hora</span><b>${cam.detH}</b></div>
+          <div class="kv"><span>Último alerta</span><b>${esc(cam.lastAlert)}</b></div>
+          <div class="kv"><span>Alertas desta câmera no turno</span><b>${state.alerts.filter(a=>a.cam===cam.id).length}</b></div>
+        </div>
+      </div>
+    </div>`
+    :`<div class="empty" style="padding:44px 20px">📴 Esta câmera está <b>inativa</b> (sem sinal).<br>A manutenção foi acionada e o ponto segue coberto pelas câmeras vizinhas no mapa.</div>
+       <div style="text-align:center"><button class="btn primary" onclick="closeModal();go('map')">🗺️ Ver cobertura no mapa</button></div>`}`;
+  document.getElementById("modalWrap").classList.add("open");
+  if(cam.online){
+    modalScene=makeScene(document.getElementById("bigCanvas"),cam,true);
+    const updateDets=()=>{
+      const el=document.getElementById("detList");if(!el||!modalScene)return;
+      const people=modalScene.agents.filter(a=>!a.vehicle),vehicles=modalScene.agents.filter(a=>a.vehicle);
+      const crowd=people.length>=modalScene.threshold;
+      el.innerHTML=`
+        <div class="det"><span>🧍 Pessoas no quadro</span><b>${people.length}</b></div>
+        <div class="det"><span>🚗 Veículos no quadro</span><b>${vehicles.length}</b></div>
+        <div class="det"><span>👥 Aglomeração (limiar ${modalScene.threshold})</span><b style="color:${crowd?"#f87171":"#4ade80"}">${crowd?"⚠️ ACIMA DO LIMIAR":"dentro do normal"}</b></div>
+        <div class="det"><span>⛔ Zona restrita</span><b>${modalScene.zone?"monitorando":"desligada"}</b></div>
+        ${people.slice(0,4).map((p,i)=>`<div class="det"><span>pessoa #${i+1}</span><span class="mono">conf. ${p.conf.toFixed(2).replace(".",",")}</span></div>`).join("")}`;
+    };
+    updateDets();clearInterval(detTimer);detTimer=setInterval(updateDets,1400);
+  }
+}
+function toggleZone(){
+  if(!modalScene)return;
+  modalScene.zone=!modalScene.zone;modalScene.cam.zone=modalScene.zone;
+  document.getElementById("zoneBtn").textContent=modalScene.zone?"⛔ Zona restrita: ligada":"⛔ Zona restrita: desligada";
+  toast(modalScene.zone?"Zona restrita ativada: invasões geram alerta.":"Zona restrita desativada nesta câmera.",true);
+}
+function testDetection(camId){
+  const cam=CAMERAS.find(c=>c.id===camId);
+  const type=cam.zone?"invasao":"aglomeracao";
+  const a=makeAlert(type,cam);state.alerts.unshift(a);state.alertsToday++;
+  cam.lastAlert="agora";renderAlerts();
+  if(modalScene)modalScene.flashUntil=Date.now()+3000;
+  toast(`🚨 ${TYPES[type].label} — ${cam.id}. Alerta ${a.id} criado na central.`);
+}
+function closeModal(){
+  document.getElementById("modalWrap").classList.remove("open");
+  clearInterval(detTimer);modalScene=null;
+}
+
+/* ===== Mapa ===== */
+function setLayer(layer,btn){
+  state.layer=layer;
+  document.querySelectorAll("[data-layer]").forEach(b=>b.classList.toggle("on",b===btn));
+  renderMap();
+}
+function renderMap(){
+  const layer=state.layer,maxOcc=Math.max(...BAIRROS.map(b=>b.occ));
+  const heat=BAIRROS.map(b=>{
+    const v=layer==="fluxo"?b.fluxo/100:b.occ/maxOcc;
+    const r=34+v*58,color=layer==="fluxo"?"249,115,22":"220,38,38";
+    return `<circle cx="${b.x}" cy="${b.y}" r="${r}" fill="url(#heat-${layer})" opacity="${0.35+v*0.6}"/>`;
+  }).join("");
+  const camDots=layer==="cameras"?CAMERAS.map((c,i)=>{
+    const b=BAIRROS[i%BAIRROS.length],ang=i*2.4,rad=14+(i%5)*9;
+    return `<circle cx="${b.x+Math.cos(ang)*rad}" cy="${b.y+Math.sin(ang)*rad*0.8}" r="5"
+      fill="${c.online?"#22c55e":"#ef4444"}" stroke="#07101c" stroke-width="1.6" style="cursor:pointer" onclick="openCamera('${c.id}')">
+      <title>${c.id} · ${esc(c.place)} (${c.online?"ativa":"inativa"})</title></circle>`;
+  }).join(""):"";
+  document.getElementById("mapBox").innerHTML=`
+  <svg viewBox="0 0 760 680" style="width:100%;height:auto;display:block;background:linear-gradient(160deg,#0a1828,#0d2036);border-radius:12px" role="img" aria-label="Mapa esquemático de Porto Alegre">
+    <defs>
+      <radialGradient id="heat-fluxo"><stop offset="0%" stop-color="rgba(249,115,22,.95)"/><stop offset="55%" stop-color="rgba(245,158,11,.45)"/><stop offset="100%" stop-color="rgba(245,158,11,0)"/></radialGradient>
+      <radialGradient id="heat-crimes"><stop offset="0%" stop-color="rgba(220,38,38,.95)"/><stop offset="55%" stop-color="rgba(239,68,68,.45)"/><stop offset="100%" stop-color="rgba(239,68,68,0)"/></radialGradient>
+      <radialGradient id="heat-cameras"><stop offset="0%" stop-color="rgba(34,197,94,.5)"/><stop offset="100%" stop-color="rgba(34,197,94,0)"/></radialGradient>
+    </defs>
+    <path d="M120,0 C170,140 205,260 225,400 C240,510 265,600 300,680 L0,680 L0,0 Z" fill="#0e3a5c" opacity=".85"/>
+    <text x="88" y="360" fill="#7dd3fc" font-size="15" font-weight="700" transform="rotate(-78 88 360)">LAGO GUAÍBA</text>
+    <path d="M300,120 C420,190 520,300 560,450 C585,545 620,620 660,680" fill="none" stroke="#274b6e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M250,250 C400,245 560,230 740,205" fill="none" stroke="#274b6e" stroke-width="7" stroke-linecap="round"/>
+    <text x="610" y="470" fill="#5b7a9c" font-size="12">Av. Bento Gonçalves →</text>
+    <text x="560" y="195" fill="#5b7a9c" font-size="12">Av. Protásio Alves →</text>
+    ${heat}${camDots}
+    ${BAIRROS.map(b=>`<g style="cursor:pointer" onclick="selectBairro('${esc(b.name)}')">
+      <circle cx="${b.x}" cy="${b.y}" r="${state.bairro.name===b.name?10:6}" fill="${state.bairro.name===b.name?"#fff":"#dbeafe"}" stroke="#07101c" stroke-width="2"/>
+      <text x="${b.x+13}" y="${b.y+4}" fill="#e6eef8" font-size="13" font-weight="${state.bairro.name===b.name?"800":"600"}" style="text-shadow:0 1px 3px #000">${esc(b.name)}${layer==="crimes"?" · "+b.occ:""}</text>
+    </g>`).join("")}
+  </svg>`;
+  document.getElementById("mapLegend").innerHTML=
+    layer==="fluxo"?`<span><i style="background:#f97316"></i>Fluxo intenso de pessoas</span><span><i style="background:#f59e0b"></i>Fluxo moderado</span><span>Mapa esquemático (no sistema: Folium)</span>`
+    :layer==="crimes"?`<span><i style="background:#dc2626"></i>Mais ocorrências hoje</span><span><i style="background:#f87171"></i>Menos ocorrências</span><span>Número = ocorrências simuladas do dia</span>`
+    :`<span><i style="background:#22c55e"></i>Câmera ativa</span><span><i style="background:#ef4444"></i>Câmera inativa</span><span>Toque num ponto para abrir a câmera</span>`;
+  renderBairroPanel();
+}
+function selectBairro(name){state.bairro=BAIRROS.find(b=>b.name===name)||BAIRROS[0];renderMap()}
+function renderBairroPanel(){
+  const b=state.bairro,maxOcc=Math.max(...BAIRROS.map(x=>x.occ));
+  const risk=b.occ>=20?"🔴 alto":b.occ>=12?"🟠 moderado":"🟢 baixo";
+  const camsHere=CAMERAS.filter(c=>c.hood===b.name);
+  document.getElementById("bairroPanel").innerHTML=`
+    <h3>📍 ${esc(b.name)}</h3>
+    <p class="psub">Dados simulados do cruzamento GeoPandas (ocorrências × bairro).</p>
+    <div class="kv"><span>Ocorrências hoje</span><b>${b.occ}</b></div>
+    <div class="kv"><span>Nível de atenção</span><b>${risk}</b></div>
+    <div class="kv"><span>Índice de fluxo de pessoas</span><b>${b.fluxo}/100</b></div>
+    <div class="kv"><span>Câmeras no bairro</span><b>${camsHere.length||b.cams}</b></div>
+    <div style="margin:14px 0 6px;font-size:12.5px;color:var(--mut)">Ocorrências em relação ao bairro mais crítico</div>
+    <div class="bar"><i style="width:${Math.round(b.occ/maxOcc*100)}%"></i></div>
+    ${camsHere.length?`<h3 style="font-size:14px;margin:18px 0 8px">Câmeras aqui</h3>`+
+      camsHere.slice(0,4).map(c=>`<button class="btn small" style="margin:0 6px 8px 0" onclick="openCamera('${c.id}')">${c.online?"🟢":"🔴"} ${c.id}</button>`).join(""):""}
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="go('alerts')">Ver alertas do turno →</button>`;
+}
+
+/* ===== Estatísticas ===== */
+function renderStats(){
+  const online=CAMERAS.filter(c=>c.online).length;
+  const resolved=state.alerts.filter(a=>a.status==="resolvido").length;
+  document.getElementById("statsKpis").innerHTML=`
+    <div class="kpi"><div class="label">Disponibilidade da rede</div><div class="big">${Math.round(online/CAMERAS.length*100)}%</div><div class="hint">${online} de ${CAMERAS.length} câmeras ativas</div></div>
+    <div class="kpi"><div class="label">Alertas no turno</div><div class="big">${state.alerts.length}</div><div class="hint"><b>${resolved} resolvido(s)</b> pela equipe</div></div>
+    <div class="kpi"><div class="label">Ocorrências mapeadas</div><div class="big">${BAIRROS.reduce((s,b)=>s+b.occ,0)}</div><div class="hint">em ${BAIRROS.length} bairros (simulado)</div></div>
+    <div class="kpi"><div class="label">Tempo médio de resposta</div><div class="big">6<span style="font-size:16px;color:var(--mut)"> min</span></div><div class="hint">do alerta ao reconhecimento</div></div>`;
+  // fluxo por hora (curva típica: picos 8h, 12h, 18h)
+  const flow=[8,5,4,3,4,9,22,48,72,64,58,70,82,74,62,60,68,85,96,78,55,38,24,14];
+  const W=720,H=190,max=100,pts=flow.map((v,i)=>[i/(flow.length-1)*W,H-14-(v/max)*(H-36)]);
+  const line=pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");
+  document.getElementById("flowChart").innerHTML=`
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+      <polygon points="0,${H-14} ${line} ${W},${H-14}" fill="rgba(249,115,22,.18)"/>
+      <polyline points="${line}" fill="none" stroke="#f97316" stroke-width="3" stroke-linejoin="round"/>
+      ${pts.map((p,i)=>i%3===0?`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fdba74"/><text x="${p[0]}" y="${H-1}" fill="#8fa5bf" font-size="11" text-anchor="middle">${pad(i)}h</text>`:"").join("")}
+      <text x="${pts[18][0]}" y="${pts[18][1]-12}" fill="#fed7aa" font-size="12" font-weight="700" text-anchor="middle">pico 18h</text>
+    </svg>`;
+  const sorted=[...BAIRROS].sort((a,b)=>b.occ-a.occ),maxOcc=sorted[0].occ;
+  document.getElementById("bairroBars").innerHTML=sorted.slice(0,10).map(b=>
+    `<div class="bairro-row"><span>${esc(b.name)}</span><div class="bar"><i style="width:${Math.round(b.occ/maxOcc*100)}%"></i></div><b>${b.occ}</b></div>`).join("");
+  // donut por tipo (turno + base do dia)
+  const base={invasao:5,aglomeracao:11,comportamento:4,offline:3};
+  for(const a of state.alerts)base[a.type]++;
+  const total=Object.values(base).reduce((s,v)=>s+v,0);
+  const colors={invasao:"#ef4444",aglomeracao:"#f59e0b",comportamento:"#3b82f6",offline:"#64748b"};
+  let acc=0;const stops=Object.entries(base).map(([k,v])=>{const s=acc/total*360;acc+=v;return `${colors[k]} ${s}deg ${acc/total*360}deg`}).join(",");
+  document.getElementById("donutBox").innerHTML=`
+    <div class="donut" style="background:conic-gradient(${stops})"><div class="hole"><div><b>${total}</b>alertas hoje</div></div></div>
+    <div>${Object.entries(base).map(([k,v])=>`<div style="display:flex;gap:9px;align-items:center;padding:5px 0;font-size:13.5px">
+      <i style="width:13px;height:13px;border-radius:4px;background:${colors[k]};display:inline-block"></i>
+      <span style="flex:1">${TYPES[k].icon} ${TYPES[k].label}</span><b>${v}</b><span style="color:var(--mut)">(${Math.round(v/total*100)}%)</span></div>`).join("")}</div>`;
+}
+
+/* ===== Relógio, simulação ao vivo, toast ===== */
+let toastTimer;
+function toast(msg,info){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.className="toast show"+(info?" info":"");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3600);
+}
+function togglePause(){
+  state.paused=!state.paused;
+  document.getElementById("pauseBtn").textContent=state.paused?"▶ Retomar simulação":"⏸ Pausar simulação";
+  const badge=document.getElementById("liveBadge");
+  badge.classList.toggle("paused",state.paused);
+  badge.innerHTML="<i></i>"+(state.paused?"SIMULAÇÃO PAUSADA":"AO VIVO · SIMULADO");
+  toast(state.paused?"Simulação pausada: feeds e novos alertas parados.":"Simulação retomada.",true);
+}
+setInterval(()=>{
+  const d=new Date();
+  document.getElementById("clock").textContent=timeStr(d);
+  document.querySelectorAll("[data-ts]").forEach(el=>el.textContent=timeStr(d));
+},1000);
+setInterval(()=>{ // detecções acumulando
+  if(state.paused)return;
+  state.detectionsToday+=Math.round(rnd(18,52));
+  const el=document.getElementById("kpiDet");
+  if(el)el.textContent=state.detectionsToday.toLocaleString("pt-BR");
+  const rate=document.getElementById("kpiRate");
+  if(rate)rate.textContent="≈ "+Math.round(rnd(28,48))+"/min";
+},4000);
+setInterval(()=>{if(!state.paused&&Math.random()<0.75)generateAlert(false)},16000);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+/* ===== Início ===== */
+renderNav();renderKpis();renderOverviewCams();renderCameras();renderAlerts();renderMap();
+requestAnimationFrame(animationLoop);
+</script>
+</body>
+</html>

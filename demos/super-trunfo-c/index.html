@@ -1,12 +1,255 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Super Trunfo em C — Demo | Renato Machado</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}
-header{padding:28px 20px;background:linear-gradient(135deg,#475569,#111827)}h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}main{max-width:1050px;margin:auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#151c33;border:1px solid #2a3557;border-radius:16px;padding:18px}
-.big{font-size:32px;font-weight:800}button,input,select{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #33406b;background:#0f1730;color:#fff}
-button{background:#475569;border:0;cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #2a3557;text-align:left}
-.badge{display:inline-block;padding:4px 10px;border-radius:99px;background:#22305a}a{color:#9ec1ff}.note{opacity:.75;font-size:14px;margin-top:18px}
-.bar{height:12px;background:#22305a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#475569}
-</style></head><body><header><div style="max-width:1050px;margin:auto"><a href="../">← Todas as demos</a><h1>🃏 Super Trunfo em C</h1><p>Cadastro e comparação de cartas de cidades, originalmente um programa de console em C.</p></div></header>
-<main><div class="card"><h2>Cadastrar carta</h2><p><input id=c placeholder="Cidade" value="Porto Alegre"> <input id=p type=number placeholder="População" value=1332570> <input id=a type=number placeholder="Área km²" value=496></p>
-<button onclick="document.getElementById('r').textContent=document.getElementById('c').value+': densidade = '+(document.getElementById('p').value/document.getElementById('a').value).toFixed(1)+' hab/km²'">Calcular densidade</button><p id=r class=big></p></div><p class="note">Versão web demonstrativa da lógica do programa em C (cadastro_carta.c).<br>Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Trunfo em C — cadastro_carta.c na web</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b0f14;color:#d6deeb;padding:26px 16px 50px}
+.wrap{max-width:980px;margin:auto}
+h1{font-size:clamp(26px,5vw,40px);margin:0 0 6px;color:#fff}
+h1 code{color:#7ee787}
+.sub{color:#8b98a9;line-height:1.6;max-width:760px}
+.term{background:#010409;border:1px solid #30363d;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);margin-top:22px}
+.bar{display:flex;align-items:center;gap:8px;background:#161b22;padding:11px 16px;border-bottom:1px solid #30363d;font-size:13px;color:#8b98a9}
+.dot{width:12px;height:12px;border-radius:50%}
+.screen{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.65;padding:22px;white-space:pre-wrap;word-break:break-word;min-height:340px;color:#c9d1d9}
+.screen .prompt{color:#7ee787}
+.screen .input-echo{color:#79c0ff}
+.screen .head{color:#ffa657;font-weight:700}
+.screen .win{color:#7ee787;font-weight:700}
+.cursor{display:inline-block;width:9px;height:17px;background:#7ee787;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.controls{padding:18px 22px;border-top:1px solid #30363d;background:#0d1117;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.controls input{flex:1;min-width:220px;background:#010409;border:1px solid #30363d;color:#fff;border-radius:9px;padding:13px 15px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px}
+.controls input:focus{outline:2px solid #238636}
+button{border:0;border-radius:9px;padding:13px 22px;font-weight:700;cursor:pointer;font:inherit}
+.run{background:#238636;color:#fff}.run:hover{background:#2ea043}
+.alt{background:#21262d;color:#c9d1d9;border:1px solid #30363d}.alt:hover{border-color:#7ee787;color:#7ee787}
+.hint{color:#8b98a9;font-size:13px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.panel{background:#11161d;border:1px solid #26303c;border-radius:14px;padding:20px}
+.panel h2{margin:0 0 10px;font-size:17px;color:#fff}
+.panel p,.panel li{color:#8b98a9;line-height:1.6;font-size:14px}
+.panel code{color:#79c0ff}
+.note{text-align:center;color:#5b6b7c;font-size:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>Super Trunfo em C — <code>cadastro_carta.c</code></h1>
+ <p class="sub">O programa de console do Renato, recriado na web com o mesmo fluxo: boas-vindas, cadastro carta a carta (até 8), cálculo de densidade, PIB per capita e Super Poder, listagem e modo de comparação por índice. Responda aos prompts como no terminal — ou use os exemplos para jogar direto.</p>
+
+ <div class="term">
+  <div class="bar"><span class="dot" style="background:#f85149"></span><span class="dot" style="background:#d29922"></span><span class="dot" style="background:#3fb950"></span>
+   <span style="margin-left:8px">renato@super-trunfo: ~/super_trunfo.c — ./cadastro_carta</span></div>
+  <div class="screen" id="screen" aria-live="polite"></div>
+  <div class="controls" id="controls"></div>
+ </div>
+
+ <div class="grid">
+  <div class="panel"><h2>📋 Struct Carta</h2>
+   <p><code>nome_cidade[50]</code>, <code>nome_pais[50]</code>, <code>populacao</code>, <code>area</code>, <code>pib</code>, <code>pontos_turisticos</code> — e os campos calculados <code>densidade_populacional</code>, <code>pib_per_capita</code> e <code>super_poder</code>.</p></div>
+  <div class="panel"><h2>🧮 Cálculos (iguais ao C)</h2>
+   <p><code>densidade = populacao / area</code><br><code>pib_per_capita = pib / populacao</code><br><code>super_poder = populacao + (long long)area + pib + pontos_turisticos</code></p></div>
+  <div class="panel"><h2>🏆 Regras da comparação</h2>
+   <p>Maior valor vence em população, área, PIB, pontos turísticos, PIB per capita e Super Poder. Na <b>densidade populacional, o menor valor vence</b> — como no <code>compararCartas()</code> original.</p></div>
+ </div>
+ <p class="note">Demo interativa reconstruída para portfólio — roda 100% no navegador, sem login.</p>
+</div>
+
+<script>
+const MAX_CARTAS=8;
+const FIELDS=[
+ {key:"nome_cidade",prompt:"Nome da cidade: ",type:"text"},
+ {key:"nome_pais",prompt:"Nome do pais: ",type:"text"},
+ {key:"populacao",prompt:"Populacao (Ex: 1000000): ",type:"int"},
+ {key:"area",prompt:"Area (km2): ",type:"float"},
+ {key:"pib",prompt:"PIB (milhoes de US$): ",type:"int"},
+ {key:"pontos_turisticos",prompt:"Pontos turisticos: ",type:"int"}
+];
+const EXAMPLES=[
+ {nome_cidade:"Porto Alegre",nome_pais:"Brasil",populacao:1332570,area:496.8,pib:20500,pontos_turisticos:28},
+ {nome_cidade:"Lisboa",nome_pais:"Portugal",populacao:545796,area:100.05,pib:32000,pontos_turisticos:38},
+ {nome_cidade:"Toledo",nome_pais:"Brasil",populacao:150470,area:1196.76,pib:2800,pontos_turisticos:12}
+];
+let cartas=[], atual=null, campoIdx=0, fase="cadastro", indice1=null;
+const screenEl=document.getElementById("screen"), controls=document.getElementById("controls");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function print(txt,cls){screenEl.innerHTML+=(cls?'<span class="'+cls+'">'+esc(txt)+'</span>':esc(txt));scrollTerm()}
+function printHTML(html){screenEl.innerHTML+=html;scrollTerm()}
+function scrollTerm(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function setControls(html){controls.innerHTML=html;const i=document.getElementById("answer");if(i)i.focus()}
+function askInput(placeholder,hint){
+ setControls('<input id="answer" placeholder="'+placeholder+'" autocomplete="off" onkeydown="if(event.key===\'Enter\')submitAnswer()">'+
+  '<button class="run" onclick="submitAnswer()">Enviar ⏎</button>'+
+  '<button class="alt" onclick="fillExample()">Preencher com exemplo</button>'+
+  '<button class="alt" onclick="restart()">↻ Reiniciar programa</button>'+
+  (hint?'<span class="hint">'+hint+'</span>':""));
+}
+function askYesNo(){
+ setControls('<button class="run" onclick="answerContinue(true)">s — cadastrar outra</button>'+
+  '<button class="alt" onclick="answerContinue(false)">n — encerrar cadastro</button>'+
+  '<button class="alt" onclick="restart()">↻ Reiniciar programa</button>');
+}
+function start(){
+ cartas=[];atual={};campoIdx=0;fase="cadastro";indice1=null;
+ screenEl.innerHTML="";
+ print("Bem-vindo ao Super Trunfo - Paises!\n");
+ print("Vamos cadastrar suas cartas. Voce pode cadastrar ate "+MAX_CARTAS+" cartas.\n\n");
+ nextField();
+}
+function restart(){start()}
+function nextField(){
+ if(campoIdx===0)print("\n--- Cadastro da Carta "+(cartas.length+1)+" ---\n","head");
+ const f=FIELDS[campoIdx];
+ print(f.prompt,"prompt");
+ printHTML('<span class="cursor" id="cursor"></span>');
+ askInput(f.type==="text"?"digite e pressione Enter":"número e Enter",
+  "Carta "+(cartas.length+1)+" de até "+MAX_CARTAS+" · campo "+(campoIdx+1)+"/"+FIELDS.length);
+}
+function echoAnswer(v){
+ const cur=document.getElementById("cursor");if(cur)cur.remove();
+ print(v+"\n","input-echo");
+}
+function submitAnswer(){
+ const raw=document.getElementById("answer").value.trim();
+ const f=FIELDS[campoIdx];
+ if(fase==="cadastro"){
+  if(f.type==="text"){
+   if(!raw){return}
+   atual[f.key]=raw.slice(0,49);
+  }else{
+   const n=f.type==="int"?parseInt(raw.replace(/[.\s]/g,""),10):parseFloat(raw.replace(",","."));
+   if(isNaN(n)||n<0||(f.key!=="pib"&&f.key!=="pontos_turisticos"&&n===0)){
+    echoAnswer(raw||"(vazio)");
+    print("Valor invalido. Tente novamente.\n");
+    print(f.prompt,"prompt");printHTML('<span class="cursor" id="cursor"></span>');askInput("número e Enter");return;
+   }
+   atual[f.key]=n;
+  }
+  echoAnswer(raw);
+  campoIdx++;
+  if(campoIdx<FIELDS.length){nextField();return}
+  finishCard();
+ }else if(fase==="indice1"||fase==="indice2"){
+  const n=parseInt(raw,10);
+  echoAnswer(raw||"(vazio)");
+  if(fase==="indice1"){
+   indice1=n;fase="indice2";
+   print("Indice da segunda carta: ","prompt");printHTML('<span class="cursor" id="cursor"></span>');
+   askInput("1 a "+cartas.length);
+  }else{
+   runComparison(indice1,n);
+  }
+ }
+}
+function finishCard(){
+ atual.densidade_populacional=atual.populacao/atual.area;
+ atual.pib_per_capita=atual.pib/atual.populacao;
+ atual.super_poder=atual.populacao+Math.trunc(atual.area)+atual.pib+atual.pontos_turisticos;
+ cartas.push(atual);atual={};campoIdx=0;
+ if(cartas.length>=MAX_CARTAS){
+  print("\nLimite de cartas atingido.\n");
+  showCards();return;
+ }
+ print("\nDeseja cadastrar outra carta? (s/n): ","prompt");
+ askYesNo();
+}
+function answerContinue(yes){
+ print((yes?"s":"n")+"\n","input-echo");
+ if(yes){print("\n");nextField()}
+ else{print("\n");showCards()}
+}
+function fillExample(){
+ if(fase!=="cadastro")return;
+ const ex=EXAMPLES[cartas.length%EXAMPLES.length];
+ const cur=document.getElementById("cursor");if(cur)cur.remove();
+ for(let i=campoIdx;i<FIELDS.length;i++){
+  print((i===campoIdx?"":FIELDS[i].prompt),"prompt");
+  print(String(ex[FIELDS[i].key])+"\n","input-echo");
+  atual[FIELDS[i].key]=ex[FIELDS[i].key];
+ }
+ campoIdx=FIELDS.length;
+ finishCard();
+}
+function exibirCarta(c,indice){
+ print("\n--- Carta "+indice+" ---\n","head");
+ print("Cidade: "+c.nome_cidade+"\n");
+ print("Pais: "+c.nome_pais+"\n");
+ print("Populacao: "+c.populacao+"\n");
+ print("Area: "+c.area.toFixed(2)+" km2\n");
+ print("PIB: "+c.pib+" milhoes de US$\n");
+ print("Pontos Turisticos: "+c.pontos_turisticos+"\n");
+ print("Densidade Populacional: "+c.densidade_populacional.toFixed(2)+" hab/km2\n");
+ print("PIB per capita: "+c.pib_per_capita.toFixed(2)+" US$\n");
+ print("Super Poder: "+c.super_poder+"\n");
+ print("-----------------\n");
+}
+function showCards(){
+ print("--- Cartas Cadastradas ---\n","head");
+ cartas.forEach((c,i)=>exibirCarta(c,i+1));
+ if(cartas.length>=2){
+  fase="indice1";
+  print("\n--- Modo de Comparacao ---\n","head");
+  print("Escolha duas cartas para comparar (1 a "+cartas.length+").\n\n");
+  print("Indice da primeira carta: ","prompt");printHTML('<span class="cursor" id="cursor"></span>');
+  askInput("1 a "+cartas.length,"Ex.: 1 e depois 2 — ou use os botões rápidos abaixo do terminal.");
+  controls.innerHTML+='<span class="hint">Comparar rápido: '+
+   cartas.map((c,i)=>'<button class="alt" style="padding:7px 12px;margin:2px" onclick="quickCompare('+(i+1)+')">'+(i+1)+". "+esc(c.nome_cidade)+'</button>').join("")+
+   ' <em>(clique em duas cartas)</em></span>';
+ }else{
+  print("\nVoce precisa de pelo menos 2 cartas para iniciar o modo de comparacao.\n");
+  endControls();
+ }
+}
+let quickPick=null;
+function quickCompare(n){
+ if(fase!=="indice1"&&fase!=="indice2")return;
+ if(quickPick===null){quickPick=n;const i=document.getElementById("answer");if(i){i.value=n;submitAnswer()}}
+ else{const first=quickPick;quickPick=null;const i=document.getElementById("answer");if(i){i.value=n;submitAnswer()}else runComparison(first,n)}
+}
+function compararLinha(nome,v1,v2,c1,c2,menorVence){
+ let txt;
+ if(v1===v2)txt=nome+": Empate!";
+ else if(menorVence?(v1<v2):(v1>v2))txt=nome+": Vencedor -> "+c1.nome_cidade;
+ else txt=nome+": Vencedor -> "+c2.nome_cidade;
+ print(txt+"\n","win");
+}
+function runComparison(i1,i2){
+ fase="fim";quickPick=null;
+ if(!(i1>=1&&i1<=cartas.length&&i2>=1&&i2<=cartas.length)){
+  print("\nIndices invalidos. Por favor, reinicie o programa e tente novamente.\n");
+  endControls();return;
+ }
+ const c1=cartas[i1-1],c2=cartas[i2-1];
+ print("\n--- Resultado da Comparacao ---\n","head");
+ print("Comparando "+c1.nome_cidade+" (Carta 1) vs "+c2.nome_cidade+" (Carta 2)\n\n");
+ compararLinha("Populacao",c1.populacao,c2.populacao,c1,c2,false);
+ compararLinha("Area",c1.area,c2.area,c1,c2,false);
+ compararLinha("PIB",c1.pib,c2.pib,c1,c2,false);
+ compararLinha("Pontos Turisticos",c1.pontos_turisticos,c2.pontos_turisticos,c1,c2,false);
+ compararLinha("Densidade Populacional",c1.densidade_populacional,c2.densidade_populacional,c1,c2,true);
+ compararLinha("PIB per capita",c1.pib_per_capita,c2.pib_per_capita,c1,c2,false);
+ compararLinha("Super Poder",c1.super_poder,c2.super_poder,c1,c2,false);
+ print("-------------------------------\n");
+ print("\nProcesso finalizado com codigo 0.\n");
+ endControls();
+}
+function endControls(){
+ setControls('<button class="run" onclick="compareAgain()">Comparar outras cartas</button>'+
+  '<button class="alt" onclick="restart()">↻ Reiniciar programa</button>');
+}
+function compareAgain(){
+ if(cartas.length<2){restart();return}
+ fase="indice1";indice1=null;quickPick=null;
+ print("\n--- Modo de Comparacao ---\n","head");
+ print("Escolha duas cartas para comparar (1 a "+cartas.length+").\n\n");
+ print("Indice da primeira carta: ","prompt");printHTML('<span class="cursor" id="cursor"></span>');
+ askInput("1 a "+cartas.length);
+}
+start();
+</script>
+</body>
+</html>

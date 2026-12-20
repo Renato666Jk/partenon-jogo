@@ -1,12 +1,378 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Livraria Ver e Ler — Demo | Renato Machado</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}
-header{padding:28px 20px;background:linear-gradient(135deg,#b45309,#111827)}h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}main{max-width:1050px;margin:auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#151c33;border:1px solid #2a3557;border-radius:16px;padding:18px}
-.big{font-size:32px;font-weight:800}button,input,select{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #33406b;background:#0f1730;color:#fff}
-button{background:#b45309;border:0;cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #2a3557;text-align:left}
-.badge{display:inline-block;padding:4px 10px;border-radius:99px;background:#22305a}a{color:#9ec1ff}.note{opacity:.75;font-size:14px;margin-top:18px}
-.bar{height:12px;background:#22305a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#b45309}
-</style></head><body><header><div style="max-width:1050px;margin:auto"><a href="../">← Todas as demos</a><h1>📚 Livraria Ver e Ler</h1><p>Site e marketplace literário do autor Sandro Gonçalves: cada autor cria sua subloja e vende seus livros.</p></div></header>
-<main><div class="grid"><div class="card"><div>Autores</div><div class="big">Comunidade</div><p>sublojas próprias</p></div><div class="card"><div>Curadoria</div><div class="big">Exclusiva</div><p>selo de qualidade</p></div><div class="card"><div>Mentoria</div><div class="big">Literária</div><p>Quero Publicar Meu Livro</p></div></div><div class="card" style="margin-top:14px"><h2>Marketplace de autores</h2><p>Cada autor se cadastra, cria sua loja dentro do site — como um Mercado Livre de livros — e vende suas obras com login próprio.</p>
-<p><a href="https://livrariavereler.com.br/" target="_blank"><button>🌐 Abrir o site oficial real</button></a></p></div><p class="note">Esta é a vitrine de demonstração; o site oficial completo está em livrariavereler.com.br.<br>Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livraria Ver e Ler — Demo</title>
+<style>
+:root{--cream:#F4F1EA;--cream2:#EAE6D9;--navy:#0A1128;--gold:#D4AF37;--gold2:#C5A059;--ink:#1C1C1C;--mut:#4A4A4A}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2,h3,.serif{font-family:Georgia,"Playfair Display","Times New Roman",serif}
+button{cursor:pointer;font:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.94);border-bottom:1px solid rgba(212,175,55,.35)}
+.hwrap{max-width:1180px;margin:auto;padding:0 20px;min-height:72px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap}
+.logo em{color:var(--gold2);font-style:normal}
+nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--navy);font-size:15px;padding:6px 2px}
+nav button:hover,nav button.on{color:var(--gold2);text-decoration:underline;text-underline-offset:5px}
+.cartbtn{position:relative;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 16px}
+.cartbtn b{position:absolute;top:-7px;right:-7px;background:var(--gold);color:var(--navy);border-radius:50%;width:21px;height:21px;display:grid;place-items:center;font-size:12px}
+main{max-width:1180px;margin:auto;padding:0 20px 70px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:60px 0 44px}
+.over{letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(44px,7vw,76px);line-height:1.02;color:var(--navy);margin:12px 0}
+.hero p{font-size:18px;color:var(--mut);line-height:1.6;max-width:560px}
+.btn{display:inline-block;background:var(--navy);color:#FDFBF7;border:1px solid var(--navy);padding:13px 24px;border-radius:2px;font-weight:600;margin:4px 4px 4px 0}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn:hover{filter:brightness(1.12)}
+.stats{display:flex;gap:38px;margin-top:36px}.stats b{font-family:Georgia,serif;font-size:34px;color:var(--navy);display:block}.stats span{color:var(--mut);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cover{aspect-ratio:2/3;border-radius:4px 10px 10px 4px;padding:18px 14px;color:#FDFBF7;display:flex;flex-direction:column;box-shadow:0 18px 34px rgba(10,17,40,.28);border-left:6px solid rgba(255,255,255,.25);transition:transform .25s}
+.cover:hover{transform:translateY(-6px)}
+.cover small{letter-spacing:.2em;text-transform:uppercase;font-size:10px;opacity:.85}
+.cover h3{margin:auto 0 8px;font-size:19px;line-height:1.2}
+.cover span{font-size:12px;opacity:.9}
+section.block{padding:44px 0;border-top:1px solid rgba(212,175,55,.3)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feat{background:#fff;border:1px solid rgba(212,175,55,.35);padding:26px}
+.feat .ic{font-size:28px}.feat h3{color:var(--navy);margin:12px 0 8px}.feat p{color:var(--mut);line-height:1.55;margin:0}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.avatar{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24356e,var(--navy));color:var(--gold);display:grid;place-items:center;font-family:Georgia,serif;font-size:92px;border:4px solid var(--gold);max-width:340px;margin:auto;width:100%}
+.cta{background:var(--navy);color:#FDFBF7;text-align:center;padding:58px 24px}
+.cta h2{font-size:clamp(28px,4vw,42px);margin:10px 0}.cta p{color:#cfd4e6}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+input,select,textarea{padding:12px 14px;border:1px solid rgba(28,28,28,.25);background:#fff;font:inherit;border-radius:2px}
+.filters input{flex:1;min-width:220px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:#fff;border:1px solid rgba(212,175,55,.35);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .cover{box-shadow:0 10px 20px rgba(10,17,40,.2)}
+.card h3{margin:6px 0 0;color:var(--navy);font-size:19px}
+.card .au{color:var(--mut);font-size:14px;margin:0}.card .au button{background:none;border:0;color:var(--gold2);font-weight:700;padding:0}
+.price{font-family:Georgia,serif;font-size:23px;color:var(--navy);margin:auto 0 4px}
+.seal{align-self:flex-start;background:rgba(212,175,55,.18);color:#8a6d14;border:1px solid var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;font-weight:700}
+.authors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:18px 0 8px}
+.author{background:var(--navy);color:#FDFBF7;padding:24px}
+.author h3{color:var(--gold);margin:8px 0}.author p{color:#cfd4e6;line-height:1.5;font-size:14px}
+.author .ini{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:Georgia,serif;font-size:22px;color:var(--gold)}
+.view{display:none}.view.on{display:block}
+.detail{display:grid;grid-template-columns:300px 1fr;gap:40px;padding-top:40px}
+.sample{background:#fff;border-left:4px solid var(--gold);padding:20px;line-height:1.75;color:var(--mut);display:none}
+.stars button{background:none;border:0;font-size:26px;color:#bbb;padding:0 2px}.stars button.on{color:var(--gold)}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:14px;border-bottom:1px solid var(--cream2);text-align:left}
+.qty button{width:30px;height:30px;border:1px solid #ccc;background:#fff}
+.summary{background:#fff;border:1px solid rgba(212,175,55,.4);padding:24px;margin-top:22px}
+.summary .row{display:flex;justify-content:space-between;padding:7px 0;gap:16px}
+form.pub{display:grid;gap:14px;max-width:640px}form.pub label{font-weight:600;color:var(--navy);display:grid;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0}
+.step{background:#fff;padding:22px;border-top:4px solid var(--gold)}.step b{font-family:Georgia,serif;font-size:34px;color:var(--gold2)}
+.tl{border-left:3px solid var(--gold);margin-left:8px;padding-left:26px;display:grid;gap:26px}
+.tl div{position:relative}.tl div::before{content:"";position:absolute;left:-35px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--gold)}
+.tl small{letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.tl h3{margin:4px 0;color:var(--navy)}.tl p{color:var(--mut);line-height:1.6;margin:0}
+footer{background:var(--navy);color:#cfd4e6;padding:44px 20px;text-align:center}
+footer .serif{color:var(--gold);font-size:24px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:14px 24px;border:1px solid var(--gold);transition:transform .3s;z-index:99;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.demo-note{text-align:center;font-size:12px;color:var(--mut);padding:14px}
+.empty{text-align:center;padding:56px 20px;color:var(--mut)}
+@media(max-width:820px){.hero,.split,.detail{grid-template-columns:1fr}.shelf{max-width:430px}nav{order:3;width:100%;padding-bottom:12px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+<a class="logo" href="#" onclick="go('home');return false">Ver <em>e</em> Ler</a>
+<nav id="nav">
+<button data-v="historia" onclick="go('historia')">A Minha História</button>
+<button data-v="livros" onclick="go('livros')">Meus Livros</button>
+<button data-v="mercado" onclick="go('mercado')">Mercado de Autores</button>
+<button data-v="publicar" onclick="go('publicar')">Publicar Meu Livro</button>
+</nav>
+<button class="cartbtn" onclick="go('carrinho')">🛒 Carrinho<b id="cartCount" style="display:none">0</b></button>
+</div></header>
+
+<main>
+<div class="view on" id="v-home">
+ <div class="hero">
+  <div>
+   <p class="over">Bem-vindo à</p>
+   <h1>Livraria<br>Ver e Ler</h1>
+   <p>Uma jornada literária onde cada página é uma nova descoberta. Explore nosso acervo exclusivo e conecte-se com histórias que transformam.</p>
+   <p><button class="btn" onclick="go('livros')">Explorar Livros</button>
+   <button class="btn gold" onclick="go('mercado')">Visitar Loja</button></p>
+   <div class="stats"><div><b>8+</b><span>Livros</span></div><div><b>180</b><span>Países</span></div><div><b>20+</b><span>Anos</span></div></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+ </div>
+
+ <section class="block split">
+  <div class="avatar">S</div>
+  <div>
+   <p class="over">Conheça o Autor</p>
+   <h2 class="serif" style="font-size:40px;color:var(--navy);margin:8px 0">Sandro Gonçalves</h2>
+   <p style="color:var(--mut);line-height:1.7">Escritor, ensaísta e investigador brasileiro, autor de obras nas áreas de literatura, filosofia e psicologia.</p>
+   <p style="color:var(--mut);line-height:1.7">Com mais de 20 anos de experiência como palestrante, atuando com dedicação à cultura, à educação e à transformação social. Membro imortal da Academia Letras do Brasil-RS.</p>
+   <button class="btn ghost" onclick="go('historia')">Ler Minha História</button>
+  </div>
+ </section>
+
+ <section class="block">
+  <p class="over" style="text-align:center">Por Que a Ver e Ler</p>
+  <h2 class="serif" style="text-align:center;font-size:38px;color:var(--navy)">Uma Experiência Literária Única</h2>
+  <div class="grid4">
+   <div class="feat"><div class="ic">✦</div><h3>Curadoria Exclusiva</h3><p>Cada livro é selecionado com cuidado para garantir qualidade e transformação.</p></div>
+   <div class="feat"><div class="ic">👥</div><h3>Comunidade de Autores</h3><p>Um espaço onde autores independentes podem compartilhar suas obras.</p></div>
+   <div class="feat"><div class="ic">🏅</div><h3>Selo de Qualidade</h3><p>Livros aprovados recebem nosso selo de recomendação e confiança.</p></div>
+   <div class="feat"><div class="ic">🧭</div><h3>Mentoria Literária</h3><p>Apoiamos novos autores em sua jornada de publicação e sucesso.</p></div>
+  </div>
+ </section>
+
+ <section class="cta">
+  <p class="over">Realize Seu Sonho</p>
+  <h2>Tem Dúvidas Sobre Como Publicar Seu Livro?</h2>
+  <p>Fale com nossa equipe e realize o seu sonho de se tornar um autor publicado.</p>
+  <button class="btn gold" onclick="go('publicar')">Quero Publicar Meu Livro</button>
+ </section>
+</div>
+
+<div class="view" id="v-catalogo">
+ <p class="over" id="catOver" style="padding-top:38px">Mercado de Autores</p>
+ <h2 class="serif" id="catTitle" style="font-size:40px;color:var(--navy);margin:8px 0">Mercado de Autores</h2>
+ <p style="color:var(--mut)" id="catSub">Sublojas de autores independentes com curadoria e selo de qualidade Ver e Ler.</p>
+ <div id="authorsBox">
+  <h3 class="serif" style="color:var(--navy)">Autores em Destaque</h3>
+  <div class="authors" id="authors"></div>
+ </div>
+ <div class="filters">
+  <input id="q" placeholder="Buscar por título ou autor..." oninput="renderBooks()">
+  <select id="genre" onchange="renderBooks()"><option value="">Todos os Gêneros</option></select>
+  <select id="authorSel" onchange="renderBooks()"><option value="">Todos os Autores</option></select>
+ </div>
+ <div class="books" id="books"></div>
+ <div class="empty" id="noBooks" style="display:none">Nenhum livro encontrado com os filtros selecionados.<br><br><button class="btn ghost" onclick="clearFilters()">Limpar filtros</button></div>
+</div>
+
+<div class="view" id="v-autor"><div id="authorPage" style="padding-top:38px"></div></div>
+<div class="view" id="v-detalhe"><div id="detail"></div></div>
+
+<div class="view" id="v-historia">
+ <div class="split" style="padding-top:44px">
+  <div class="avatar">S</div>
+  <div><p class="over">A Minha História</p>
+  <h2 class="serif" style="font-size:44px;color:var(--navy);margin:8px 0">Sandro Gonçalves</h2>
+  <p class="serif" style="font-size:22px;color:var(--gold2)">“Durma com Sonhos, Acorde com Planos”</p>
+  <p style="color:var(--mut);line-height:1.75">Escritor, ensaísta e investigador brasileiro, autor de obras nas áreas de literatura, filosofia e psicologia. É autor do livro <em>“Viagem no Tempo”</em>, publicado na Revista Científica Multidisciplinar Núcleo do Conhecimento.</p>
+  <p style="color:var(--mut);line-height:1.75">Sandro atua com dedicação à cultura, à educação e à transformação social. É membro imortal da Academia Letras do Brasil-RS e do Partenon Literário, entre outras agremiações. Consultor editorial, agente cultural e coordenador adjunto do colegiado setorial do livro, literatura, leitura e bibliotecas do RS. Sócio fundador da Câmara L.L.</p>
+  </div>
+ </div>
+ <section class="block"><h2 class="serif" style="color:var(--navy);font-size:34px">Trajetória</h2>
+  <div class="tl" id="timeline"></div>
+  <blockquote class="serif" style="font-size:24px;color:var(--navy);border-left:4px solid var(--gold);margin:44px 0;padding-left:22px">“O futuro se constrói pelas escolhas que fazemos diariamente. Meu compromisso com a transformação através da cultura e da literatura é o que move minha trajetória.”</blockquote>
+  <button class="btn" onclick="go('livros')">Ver os livros do Sandro</button>
+ </section>
+</div>
+
+<div class="view" id="v-publicar">
+ <p class="over" style="padding-top:38px">Realize Seu Sonho</p>
+ <h2 class="serif" style="font-size:42px;color:var(--navy);margin:8px 0">Quero Publicar Meu Livro</h2>
+ <div class="steps">
+  <div class="step"><b>1</b><h3>Submeta seu Manuscrito</h3><p>Preencha o formulário com informações sobre sua obra.</p></div>
+  <div class="step"><b>2</b><h3>Análise e Mentoria</h3><p>Nossa equipe avalia e fornece feedback personalizado.</p></div>
+  <div class="step"><b>3</b><h3>Publicação</h3><p>Após aprovação, seu livro entra em nossa loja com selo de qualidade.</p></div>
+ </div>
+ <form class="pub" onsubmit="submitPub(event)">
+  <label>Seu nome *<input required id="pubName" placeholder="Como devemos te chamar?"></label>
+  <label>Título do Livro *<input required id="pubTitle" placeholder="O título da sua obra"></label>
+  <label>Gênero<select id="pubGenre"></select></label>
+  <label>Sinopse *<textarea required rows="4" placeholder="Descreva sua história em poucas palavras..."></textarea></label>
+  <label>Mensagem para o Autor (opcional)<textarea rows="3" placeholder="Conte um pouco sobre você e sua jornada como escritor..."></textarea></label>
+  <button class="btn gold" type="submit">Enviar Submissão</button>
+ </form>
+ <div id="pubOk"></div>
+</div>
+
+<div class="view" id="v-carrinho">
+ <p class="over" style="padding-top:38px">Sua Seleção</p>
+ <h2 class="serif" style="font-size:40px;color:var(--navy);margin:8px 0">Carrinho</h2>
+ <div id="cartBox"></div>
+</div>
+
+<div class="view" id="v-checkout">
+ <p class="over" style="padding-top:38px">Finalizar Compra</p>
+ <h2 class="serif" style="font-size:40px;color:var(--navy);margin:8px 0">Pagamento via Pix</h2>
+ <div id="checkoutBox"></div>
+</div>
+</main>
+
+<footer>
+ <p class="serif">Ver... Ler... Viver</p>
+ <p>Contato: contato@vereler.com</p>
+ <p>© 2024 Livraria Ver e Ler. Todos os direitos reservados.<br>Desenvolvido com amor para os amantes de livros</p>
+</footer>
+<p class="demo-note">Demo interativa reconstruída para portfólio — catálogo de exemplo, sem login e sem cobrança real.</p>
+<div class="toast" id="toast"></div>
+
+<script>
+const GENRES=["Ficção","Filosofia","Psicologia","Espiritualidade","Infantojuvenil","Poesia","Antologia","Autoajuda"];
+const AUTHORS=[
+ {id:"sandro",name:"Sandro Gonçalves",tag:"Escritor, ensaísta e investigador",bio:"Autor de obras de literatura, filosofia e psicologia. Membro imortal da Academia Letras do Brasil-RS e do Partenon Literário, com mais de 20 anos de palestras pela cultura e educação.",ini:"SG"},
+ {id:"marina",name:"Marina Duarte",tag:"Romancista gaúcha (autora de exemplo)",bio:"Escreve romances sobre memória, família e o interior do Rio Grande do Sul. Publicou pela curadoria Ver e Ler após mentoria literária.",ini:"MD"},
+ {id:"rafael",name:"Rafael Antunes",tag:"Poeta e cronista (autor de exemplo)",bio:"Poesia urbana e crônicas do cotidiano porto-alegrense. Mantém sua subloja no Mercado de Autores desde a primeira turma de mentoria.",ini:"RA"},
+ {id:"clara",name:"Clara Nogueira",tag:"Literatura infantil (autora de exemplo)",bio:"Histórias para pequenos leitores sobre amizade, natureza e imaginação, ilustradas em parceria com artistas locais.",ini:"CN"}
+];
+const BOOKS=[
+ {id:1,t:"Muito Além do que Seus Olhos Veem",a:"sandro",g:"Filosofia",p:59.9,c:"#0A1128",seal:1,d:"Uma obra que combina teologia, filosofia, psicologia e espiritualidade. Influenciou leitores em escolas, empresas e instituições no Brasil e no exterior."},
+ {id:2,t:"Você Sabia? Vencendo a Ansiedade!",a:"sandro",g:"Psicologia",p:49.9,c:"#5b2a86",seal:1,d:"Aborda fobias e oferece insights para superar a ansiedade, incentivando os leitores a enfrentarem seus medos com coragem."},
+ {id:3,t:"Além do Tempo",a:"sandro",g:"Ficção",p:54.9,c:"#14532d",seal:1,d:"A Jornada de Charlotte em Busca do Amor Perdido."},
+ {id:4,t:"Viagem no Tempo",a:"sandro",g:"Filosofia",p:44.9,c:"#7c2d12",seal:1,d:"Capítulo científico publicado na Revista Científica Multidisciplinar Núcleo do Conhecimento."},
+ {id:5,t:"Adivinha o Quanto Eu Gosto de Você",a:"sandro",g:"Infantojuvenil",p:39.9,c:"#9d174d",seal:1,d:"Voltado para o público infanto-juvenil, explora a arte de fazer amigos."},
+ {id:6,t:"Mentes em Harmonia",a:"sandro",g:"Antologia",p:64.9,c:"#155e75",seal:1,d:"Antologia ao lado de 23 especialistas em saúde emocional."},
+ {id:7,t:"Machado em Palavras",a:"sandro",g:"Antologia",p:49.9,c:"#713f12",seal:1,d:"Uma homenagem ao grande Machado de Assis."},
+ {id:8,t:"Razões e Sentimentos",a:"sandro",g:"Antologia",p:49.9,c:"#831843",seal:0,d:"Coletânea em homenagem à presidente de honra da ALB-RS, Adélia."},
+ {id:9,t:"O Rio que Lembra",a:"marina",g:"Ficção",p:52.9,c:"#1e3a5f",seal:1,d:"Três gerações de uma família ribeirinha reencontram suas histórias depois da enchente. (Livro de exemplo da demo.)"},
+ {id:10,t:"Cartas para o Inverno",a:"marina",g:"Ficção",p:47.9,c:"#334155",seal:0,d:"Cartas nunca enviadas atravessam décadas até mudar o destino de duas irmãs. (Livro de exemplo da demo.)"},
+ {id:11,t:"Cidade em Verso",a:"rafael",g:"Poesia",p:38.9,c:"#7f1d1d",seal:1,d:"Poemas sobre ônibus, esquinas, chuva e o Guaíba ao entardecer. (Livro de exemplo da demo.)"},
+ {id:12,t:"O Quintal das Descobertas",a:"clara",g:"Infantojuvenil",p:34.9,c:"#166534",seal:1,d:"Uma menina, um quintal e um mapa desenhado a giz: aventura para leitores de 6 a 9 anos. (Livro de exemplo da demo.)"}
+];
+const TIMELINE=[
+ ["20+ Anos","Palestrante e Educador","Mais de 20 anos de experiência como palestrante, atuando com dedicação à cultura, à educação e à transformação social."],
+ ["Academia","Membro Imortal da ALB-RS","Membro imortal da Academia Letras do Brasil-RS e do Partenon Literário, entre outras agremiações literárias."],
+ ["Formação","Professor e Pesquisador","Professor de Teologia e graduando em Filosofia. Consultor editorial e agente cultural."],
+ ["Política Cultural","Coordenador Adjunto","Coordenador adjunto do colegiado setorial do livro, literatura, leitura e bibliotecas do RS. Sócio fundador da Câmara L.L."],
+ ["Publicação","Núcleo do Conhecimento","Autor do capítulo científico \"Viagem no Tempo\" publicado na Revista Científica Multidisciplinar Núcleo do Conhecimento."]
+];
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("vereler-cart")||"[]")}catch(e){cart=[]}
+let mode="mercado", rating=0;
+const $=id=>document.getElementById(id);
+const money=v=>"R$ "+v.toFixed(2).replace(".",",");
+const author=id=>AUTHORS.find(a=>a.id===id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
+function go(v){
+ document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+ if(v==="livros"||v==="mercado"){mode=v;$("v-catalogo").classList.add("on");setupCatalog()}
+ else $("v-"+v).classList.add("on");
+ if(v==="carrinho")renderCart();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function cover(b){return '<div class="cover" style="background:linear-gradient(150deg,'+b.c+',#0A1128)"><small>Ver e Ler</small><h3>'+b.t+'</h3><span>'+author(b.a).name+'</span></div>'}
+function bookCard(b){return '<article class="card">'+cover(b)+(b.seal?'<span class="seal">🏅 Selo de Qualidade</span>':"")+
+ '<p class="over" style="font-size:10px;margin:0">'+b.g+'</p><h3>'+b.t+'</h3>'+
+ '<p class="au">por <button onclick="openAuthor(\''+b.a+'\')">'+author(b.a).name+'</button></p>'+
+ '<p class="price">'+money(b.p)+'</p>'+
+ '<button class="btn ghost" onclick="openBook('+b.id+')">Ver detalhes</button>'+
+ '<button class="btn" onclick="addCart('+b.id+')">Adicionar ao carrinho</button></article>'}
+function setupCatalog(){
+ const sandro=mode==="livros";
+ $("catOver").textContent=sandro?"Meus Livros":"Mercado de Autores";
+ $("catTitle").textContent=sandro?"Livros de Sandro Gonçalves":"Mercado de Autores";
+ $("catSub").textContent=sandro?"Obras do fundador da Livraria Ver e Ler: literatura, filosofia e psicologia.":"Sublojas de autores independentes com curadoria, mentoria e selo de qualidade Ver e Ler.";
+ $("authorsBox").style.display=sandro?"none":"block";
+ $("authorSel").value=sandro?"sandro":"";
+ renderBooks();
+}
+function renderBooks(){
+ const q=$("q").value.toLowerCase(),g=$("genre").value,a=$("authorSel").value;
+ const list=BOOKS.filter(b=>(!q||b.t.toLowerCase().includes(q)||author(b.a).name.toLowerCase().includes(q))&&(!g||b.g===g)&&(!a||b.a===a));
+ $("books").innerHTML=list.map(bookCard).join("");
+ $("noBooks").style.display=list.length?"none":"block";
+}
+function clearFilters(){$("q").value="";$("genre").value="";$("authorSel").value=mode==="livros"?"sandro":"";renderBooks()}
+function openAuthor(id){
+ const a=author(id),list=BOOKS.filter(b=>b.a===id);
+ $("authorPage").innerHTML='<button class="btn ghost" onclick="go(\'mercado\')">← Mercado de Autores</button>'+
+ '<div class="split" style="margin:30px 0"><div class="avatar" style="font-size:64px">'+a.ini+'</div>'+
+ '<div><p class="over">Subloja do autor</p><h2 class="serif" style="font-size:40px;color:var(--navy);margin:8px 0">'+a.name+'</h2>'+
+ '<p style="color:var(--gold2);font-weight:700">'+a.tag+'</p><p style="color:var(--mut);line-height:1.7">'+a.bio+'</p>'+
+ '<p><b>'+list.length+'</b> livro(s) nesta subloja · curadoria Ver e Ler</p></div></div>'+
+ '<div class="books">'+list.map(bookCard).join("")+'</div>';
+ go("autor");
+}
+function openBook(id){
+ const b=BOOKS.find(x=>x.id===id);rating=0;
+ $("detail").innerHTML='<div class="detail"><div>'+cover(b)+'</div><div>'+
+ '<button class="btn ghost" onclick="go(\''+mode+'\')">← Voltar ao catálogo</button>'+
+ '<p class="over" style="margin-top:22px">'+b.g+'</p>'+
+ '<h2 class="serif" style="font-size:40px;color:var(--navy);margin:8px 0">'+b.t+'</h2>'+
+ '<p>por <button style="background:none;border:0;color:var(--gold2);font-weight:700" onclick="openAuthor(\''+b.a+'\')">'+author(b.a).name+'</button>'+
+ (b.seal?' · <span class="seal">🏅 Selo de Qualidade</span>':"")+'</p>'+
+ '<p style="color:var(--mut);line-height:1.75">'+b.d+'</p>'+
+ '<p class="price" style="font-size:34px">'+money(b.p)+'</p>'+
+ '<p><button class="btn" onclick="addCart('+b.id+')">Adicionar ao carrinho</button>'+
+ '<button class="btn ghost" id="sampleBtn" onclick="toggleSample()">Ler Amostra</button></p>'+
+ '<div class="sample" id="sample"><b>Amostra do capítulo 1</b><br><br>“Há páginas que a gente lê, e há páginas que leem a gente. Esta história começa numa manhã comum, quando uma pergunta simples — daquelas que ninguém faz em voz alta — resolveu finalmente aparecer…”<br><br><em>(Trecho ilustrativo da demo.)</em></div>'+
+ '<h3 class="serif" style="color:var(--navy)">Avalie este livro</h3>'+
+ '<div class="stars" id="stars">'+[1,2,3,4,5].map(n=>'<button onclick="rate('+n+')" aria-label="'+n+' estrelas">★</button>').join("")+'</div>'+
+ '<p><textarea id="review" rows="3" style="width:100%" placeholder="Escreva sua avaliação..."></textarea></p>'+
+ '<button class="btn gold" onclick="sendReview()">Enviar Avaliação</button>'+
+ '<div id="reviews"></div></div></div>';
+ go("detalhe");
+}
+function toggleSample(){const s=$("sample"),open=s.style.display==="block";s.style.display=open?"none":"block";$("sampleBtn").textContent=open?"Ler Amostra":"Ocultar Amostra"}
+function rate(n){rating=n;document.querySelectorAll("#stars button").forEach((b,i)=>b.classList.toggle("on",i<n))}
+function sendReview(){
+ if(!rating){toast("Escolha de 1 a 5 estrelas para avaliar.");return}
+ const txt=$("review").value.trim();
+ $("reviews").innerHTML='<div class="sample" style="display:block;margin-top:18px">'+"★".repeat(rating)+"☆".repeat(5-rating)+'<br>'+(txt?esc(txt):"<em>Sem comentário.</em>")+'<br><small>— Leitor(a) da demo</small></div>';
+ toast("Avaliação enviada!");
+}
+function saveCart(){try{localStorage.setItem("vereler-cart",JSON.stringify(cart))}catch(e){}const n=cart.reduce((s,i)=>s+i.q,0);$("cartCount").textContent=n;$("cartCount").style.display=n?"grid":"none"}
+function addCart(id){const it=cart.find(i=>i.id===id);it?it.q++:cart.push({id:id,q:1});saveCart();toast("Livro adicionado ao carrinho!")}
+function chQty(id,d){const it=cart.find(i=>i.id===id);if(!it)return;it.q+=d;if(it.q<1)cart=cart.filter(i=>i.id!==id);saveCart();renderCart()}
+function cartTotals(){const sub=cart.reduce((s,i)=>s+BOOKS.find(b=>b.id===i.id).p*i.q,0);const frete=sub===0?0:(sub>=120?0:14.9);return{sub:sub,frete:frete,total:sub+frete}}
+function renderCart(){
+ if(!cart.length){$("cartBox").innerHTML='<div class="empty"><p style="font-size:44px">📚</p><h3 class="serif">Seu carrinho está vazio</h3><p>Explore nossa coleção e encontre seu próximo livro favorito.</p><button class="btn" onclick="go(\'mercado\')">Explorar Livros</button></div>';return}
+ const t=cartTotals();
+ $("cartBox").innerHTML='<table><tr><th>Livro</th><th>Qtd.</th><th>Preço</th><th></th></tr>'+
+ cart.map(i=>{const b=BOOKS.find(x=>x.id===i.id);return '<tr><td><b>'+b.t+'</b><br><small>'+author(b.a).name+'</small></td>'+
+ '<td class="qty"><button onclick="chQty('+b.id+',-1)">−</button> '+i.q+' <button onclick="chQty('+b.id+',1)">+</button></td>'+
+ '<td>'+money(b.p*i.q)+'</td><td><button class="btn ghost" onclick="chQty('+b.id+',-999)">Remover</button></td></tr>'}).join("")+'</table>'+
+ '<div class="summary"><h3 class="serif" style="color:var(--navy);margin-top:0">Resumo do Pedido</h3>'+
+ '<div class="row"><span>Subtotal ('+cart.reduce((s,i)=>s+i.q,0)+' itens)</span><b>'+money(t.sub)+'</b></div>'+
+ '<div class="row"><span>Frete '+(t.frete===0?"(grátis acima de R$ 120)":"")+'</span><b>'+(t.frete===0?"Grátis":money(t.frete))+'</b></div>'+
+ '<div class="row" style="border-top:1px solid var(--gold);font-size:19px"><span>Total</span><b>'+money(t.total)+'</b></div>'+
+ '<p><button class="btn gold" onclick="checkout()">Finalizar compra</button>'+
+ '<button class="btn ghost" onclick="go(\'mercado\')">Continuar comprando</button></p></div>';
+}
+function checkout(){
+ const t=cartTotals();
+ $("checkoutBox").innerHTML='<div class="summary">'+
+ '<div class="row"><span>Itens</span><b>'+cart.reduce((s,i)=>s+i.q,0)+'</b></div>'+
+ '<div class="row"><span>Subtotal</span><b>'+money(t.sub)+'</b></div>'+
+ '<div class="row"><span>Frete</span><b>'+(t.frete===0?"Grátis":money(t.frete))+'</b></div>'+
+ '<div class="row" style="font-size:20px"><span>Total no Pix</span><b>'+money(t.total)+'</b></div>'+
+ '<p style="color:var(--mut)">Pix copia e cola (código ilustrativo da demo — nenhum pagamento real é feito):</p>'+
+ '<p><input id="pix" readonly style="width:100%" value="00020126DEMO-VER-E-LER-PIX-COPIA-E-COLA-'+t.total.toFixed(2)+'5204000053039865802BR"></p>'+
+ '<p><button class="btn ghost" onclick="copyPix()">Copiar código Pix</button>'+
+ '<button class="btn gold" onclick="confirmOrder()">Já paguei — confirmar pedido</button></p></div>';
+ go("checkout");
+}
+function copyPix(){$("pix").select();if(navigator.clipboard)navigator.clipboard.writeText($("pix").value);toast("Chave PIX copiada!")}
+function confirmOrder(){
+ const num="VL-"+Math.floor(100000+Math.random()*900000);
+ cart=[];saveCart();
+ $("checkoutBox").innerHTML='<div class="empty"><p style="font-size:48px">✅</p><h3 class="serif" style="color:var(--navy)">Pedido confirmado!</h3>'+
+ '<p>Número do pedido (demo): <b>'+num+'</b><br>Obrigado por apoiar autores independentes. Boa leitura!</p>'+
+ '<button class="btn" onclick="go(\'mercado\')">Voltar ao Mercado de Autores</button></div>';
+ toast("Pedido confirmado!");
+}
+function submitPub(e){
+ e.preventDefault();
+ const name=$("pubName").value.trim(),title=$("pubTitle").value.trim();
+ $("pubOk").innerHTML='<div class="sample" style="display:block;margin-top:22px"><b>Submissão enviada com sucesso! Entraremos em contato em breve.</b><br>'+
+ esc(name)+', recebemos “'+esc(title)+'” para análise e mentoria. (Envio simulado nesta demo — nada saiu do seu navegador.)</div>';
+ e.target.reset();toast("Submissão enviada com sucesso!");
+}
+$("shelf").innerHTML=BOOKS.slice(0,6).map(b=>'<div onclick="openBook('+b.id+')" style="cursor:pointer">'+cover(b)+'</div>').join("");
+$("authors").innerHTML=AUTHORS.map(a=>'<div class="author"><div class="ini">'+a.ini+'</div><h3>'+a.name+'</h3><p><b>'+a.tag+'</b></p><p>'+a.bio+'</p><button class="btn gold" onclick="openAuthor(\''+a.id+'\')">Visitar subloja</button></div>').join("");
+$("genre").innerHTML='<option value="">Todos os Gêneros</option>'+GENRES.map(g=>'<option>'+g+'</option>').join("");
+$("pubGenre").innerHTML=GENRES.map(g=>'<option>'+g+'</option>').join("");
+$("authorSel").innerHTML='<option value="">Todos os Autores</option>'+AUTHORS.map(a=>'<option value="'+a.id+'">'+a.name+'</option>').join("");
+$("timeline").innerHTML=TIMELINE.map(t=>'<div><small>'+t[0]+'</small><h3>'+t[1]+'</h3><p>'+t[2]+'</p></div>').join("");
+saveCart();renderBooks();
+</script>
+</body>
+</html>

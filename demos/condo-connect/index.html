@@ -1,12 +1,389 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CondoConnect Hub / XCondoAI — Demo | Renato Machado</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}
-header{padding:28px 20px;background:linear-gradient(135deg,#7c3aed,#111827)}h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}main{max-width:1050px;margin:auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#151c33;border:1px solid #2a3557;border-radius:16px;padding:18px}
-.big{font-size:32px;font-weight:800}button,input,select{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #33406b;background:#0f1730;color:#fff}
-button{background:#7c3aed;border:0;cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #2a3557;text-align:left}
-.badge{display:inline-block;padding:4px 10px;border-radius:99px;background:#22305a}a{color:#9ec1ff}.note{opacity:.75;font-size:14px;margin-top:18px}
-.bar{height:12px;background:#22305a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#7c3aed}
-</style></head><body><header><div style="max-width:1050px;margin:auto"><a href="../">← Todas as demos</a><h1>🏢 CondoConnect Hub / XCondoAI</h1><p>Gestão condominial: síndicos, moradores, portaria e administradoras conectados — moradores resolvem pelo WhatsApp com agente de IA.</p></div></header>
-<main><div class="grid"><div class="card"><div>Unidades</div><div class="big">120</div><p>moradores cadastrados</p></div><div class="card"><div>Reservas hoje</div><div class="big">4</div><p>salão, quadra e churrasqueira</p></div><div class="card"><div>Visitantes</div><div class="big">17</div><p>registrados na portaria</p></div></div><div class="grid" style="margin-top:14px"><div class=card><h2>📋 Mural de avisos</h2><p>Manutenção do elevador B — quinta, 9h às 12h.</p><p>Assembleia ordinária — dia 28, 19h30.</p></div>
-<div class=card><h2>💬 Agente no WhatsApp</h2><p>“Quero reservar o salão sábado” → reserva confirmada ✅</p><p>“Segunda via do boleto” → link enviado ✅</p></div></div><p class="note">Demo de interface com dados fictícios. Nenhum dado real de condomínio é exibido.<br>Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conecta Condomínio — CondoConnect Hub / XCondoAI · Demo</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f172a;--mut:#64748b;--pri:#3b82f6;--pri2:#1d4ed8;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--line:#e5e9f0;--soft:#eff6ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--pri2)}button,input,select,textarea{font:inherit}
+.app{display:flex;min-height:100vh}
+/* Sidebar fiel ao repo: branca, 256px, logo gradiente azul */
+aside{width:256px;flex:0 0 256px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40}
+.logo{display:flex;gap:12px;align-items:center;padding:24px}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 0 40px rgba(59,130,246,.35)}
+.logo b{font-size:18px;display:block;line-height:1.1}.logo small{color:var(--mut);font-size:12px}
+nav{flex:1;padding:0 12px 12px;overflow-y:auto}
+nav button{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 12px;margin:2px 0;border:0;border-radius:10px;background:none;color:#475569;font-weight:500;cursor:pointer;text-align:left}
+nav button:hover{background:var(--soft);color:var(--ink)}
+nav button.on{background:var(--soft);color:var(--pri2);box-shadow:inset 0 0 0 1px #dbeafe}
+nav .bdg{margin-left:auto;background:var(--warn);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}
+.userbox{padding:16px;border-top:1px solid var(--line)}
+.userbox .u{display:flex;gap:12px;align-items:center;background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.12);border-radius:12px;padding:12px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;display:grid;place-items:center;flex:0 0 36px}
+.userbox b{font-size:14px;display:block}.userbox small{color:var(--mut)}
+.perfil{display:flex;gap:6px;margin-top:12px}
+.perfil button{flex:1;padding:8px 4px;border:1px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut)}
+.perfil button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header.top{height:64px;background:#fff;border-bottom:1px solid var(--line);padding:0 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:30}
+header.top h2{font-size:20px;margin:0;font-weight:600}
+.pill{background:#fef3c7;color:#b45309;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px}
+.top .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.content{padding:24px;max-width:1280px;width:100%;margin:0 auto}
+.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.kpi{border-left:4px solid var(--pri);transition:.25s}.kpi:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(15,23,42,.12)}
+.kpi .ic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-size:19px;margin-bottom:12px;background:var(--soft)}
+.kpi .n{font-size:30px;font-weight:700}.kpi .l{color:var(--mut);font-size:14px}
+h3{margin:0 0 14px;font-size:17px}.mut{color:var(--mut)}small.mut{font-size:13px}
+table{width:100%;border-collapse:collapse}th{text-align:left;padding:10px 12px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}tr:last-child td{border-bottom:0}
+.st{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.st.p{background:#fef3c7;color:#b45309}.st.a,.st.ok{background:#d1fae5;color:#047857}.st.r,.st.bad{background:#fee2e2;color:#b91c1c}.st.n{background:#e2e8f0;color:#475569}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--pri2)}.btn:disabled{background:#cbd5e1;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:6px 11px;font-size:13px}
+.btn.ok{background:var(--ok)}.btn.danger{background:#fff;color:var(--bad);border:1px solid #fecaca}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+input,select,textarea{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--pri)}
+form .f{margin-bottom:12px}form label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+form input,form select,form textarea{width:100%}
+.areas{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.area .ic{width:56px;height:56px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:27px;margin-bottom:14px}
+.area:hover .ic{background:var(--pri)}
+.bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#1d4ed8)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#0f172a;color:#fff;padding:13px 20px;border-radius:12px;z-index:99;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+/* Chat assistente / agente WhatsApp */
+.fab{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;border:0;background:#25d366;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:60}
+.chat{position:fixed;right:16px;bottom:92px;width:min(390px,94vw);height:min(600px,78vh);background:#ece5dd;border-radius:16px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:61}
+.chat.open{display:flex}
+.chat .hd{background:#075e54;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.chat .hd .avatar{background:#25d366}.chat .hd b{display:block}.chat .hd small{opacity:.85}
+.chat .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:84%;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.45;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.msg.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.msg.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px}
+.sug{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}
+.sug button{border:1px solid #b6d8c2;background:#fff;color:#075e54;border-radius:99px;padding:6px 11px;font-size:12.5px;cursor:pointer;font-weight:600}
+.chat .inp{display:flex;gap:8px;padding:10px;background:#f0f0f0}
+.chat .inp input{flex:1;border-radius:99px;border:0}
+.chat .inp button{width:44px;height:44px;border-radius:50%;border:0;background:#25d366;color:#fff;font-size:18px;cursor:pointer;flex:0 0 44px}
+.menuBtn{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+.demo-note{margin:6px 0 0;color:var(--mut);font-size:13px}
+footer{padding:0 24px 90px;max-width:1280px;margin:0 auto;width:100%;color:var(--mut);font-size:13px}
+@media(max-width:900px){
+ aside{position:fixed;left:-270px;transition:.3s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+ aside.open{left:0}.menuBtn{display:block}.content{padding:16px}header.top{padding:0 14px}
+ .tblwrap{overflow-x:auto}
+}
+</style></head><body>
+<div class="app">
+<aside id="side">
+  <div class="logo"><div class="ic">🏢</div><div><b>Conecta</b><small id="logoSub">Admin · CondoConnect Hub</small></div></div>
+  <nav id="nav"></nav>
+  <div class="userbox">
+    <div class="u"><div class="avatar" id="uAv">🛡️</div><div><b id="uNome">Carlos Silva</b><small id="uRole">Síndico</small></div></div>
+    <div class="perfil" title="Trocar de perfil na demo (sem login)">
+      <button id="pfAdmin" class="on" onclick="setPerfil('admin')">🛡️ Síndico</button>
+      <button id="pfMor" onclick="setPerfil('morador')">👤 Morador</button>
+    </div>
+    <p class="demo-note">Demo interativa · dados de exemplo · sem login. <a href="../">← Todas as demos</a></p>
+  </div>
+</aside>
+<main>
+  <header class="top">
+    <button class="menuBtn" onclick="document.getElementById('side').classList.toggle('open')">☰</button>
+    <h2 id="titulo">Dashboard</h2><span class="pill" id="pendPill" style="display:none"></span>
+    <div class="right"><span class="mut" id="dataHoje"></span><span title="Notificações">🔔</span></div>
+  </header>
+  <div class="content" id="view"></div>
+  <footer>CondoConnect Hub / <b>XCondoAI</b> — gestão condominial inteligente: síndico no painel, morador resolvendo pelo WhatsApp com o agente de IA (botão verde).<br>
+  Demo de interface com dados fictícios, recriada a partir do sistema real. Criado por <b>Renato Machado</b> — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada.</footer>
+</main>
+</div>
+
+<button class="fab" onclick="toggleChat()" title="Agente WhatsApp (simulado)">💬</button>
+<div class="chat" id="chat">
+  <div class="hd"><div class="avatar">🤖</div><div style="flex:1"><b>Condo — Agente WhatsApp</b><small>online · sempre disponível para ajudar</small></div>
+  <button onclick="toggleChat()" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">✕</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sug" id="sug"></div>
+  <div class="inp"><input id="chatIn" placeholder="Digite uma mensagem…" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hoje=new Date(), iso=d=>d.toISOString().slice(0,10), fmt=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR');
+const maisDias=n=>{const d=new Date(hoje);d.setDate(d.getDate()+n);return iso(d)};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+$('#dataHoje').textContent=hoje.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+
+/* ===== Dados de exemplo (fictícios) ===== */
+let idSeq=100;
+const AREAS=[
+ {id:'salao',nome:'Salão de Festas',desc:'Capacidade 50 pessoas',ic:'🎉'},
+ {id:'churras',nome:'Churrasqueira',desc:'Carvão e grelha inclusos',ic:'🔥'},
+ {id:'acad',nome:'Academia',desc:'Uso de 1h por reserva',ic:'🏋️'},
+ {id:'piscina',nome:'Piscina',desc:'Aberta das 8h às 20h',ic:'🌊'}];
+const VAGAS=['Vaga 01','Vaga 02','Vaga 03','Vaga 04','Vaga 05','Vaga 06'];
+const DB={
+ reservas:[
+  {id:1,nome:'Maria Oliveira',unidade:'Bloco B - 404',recurso:'Salão de Festas',data:maisDias(3),status:'Pendente'},
+  {id:2,nome:'João Silva',unidade:'Bloco A - 101',recurso:'Churrasqueira',data:maisDias(1),status:'Pendente'},
+  {id:3,nome:'Ana Paula Costa',unidade:'Bloco A - 305',recurso:'Academia',data:maisDias(0),status:'Aprovada'},
+  {id:4,nome:'Pedro Santos',unidade:'Bloco C - 202',recurso:'Piscina',data:maisDias(2),status:'Aprovada'},
+  {id:5,nome:'Luciana Melo',unidade:'Bloco B - 110',recurso:'Salão de Festas',data:maisDias(-4),status:'Rejeitada'},
+  {id:6,nome:'Maria Oliveira',unidade:'Bloco B - 404',recurso:'Churrasqueira',data:maisDias(6),status:'Aprovada'}],
+ encomendas:[
+  {id:1,unidade:'B-304',desc:'Pacote Amazon',data:maisDias(0),status:'Aguardando retirada'},
+  {id:2,unidade:'A-101',desc:'Caixa Mercado Livre',data:maisDias(-1),status:'Entregue'},
+  {id:3,unidade:'C-202',desc:'Envelope Correios',data:maisDias(0),status:'Aguardando retirada'}],
+ avisos:[
+  {id:1,titulo:'Manutenção do elevador B',conteudo:'Na quinta-feira, das 9h às 12h, o elevador do Bloco B estará em manutenção preventiva. Use o elevador social do Bloco A.',data:maisDias(-1)},
+  {id:2,titulo:'Assembleia ordinária',conteudo:'Convocamos todos os moradores para a assembleia do dia 28, às 19h30, no salão de festas. Pauta: prestação de contas e fundo de reserva.',data:maisDias(-3)},
+  {id:3,titulo:'Coleta seletiva',conteudo:'Separe vidro, papel e plástico nas lixeiras da garagem. A coleta passa às terças e sextas.',data:maisDias(-6)}],
+ moradores:[
+  {nome:'Maria Oliveira',unidade:'Bloco B - 404',tipo:'Proprietária',veiculo:'Onix · ABC1D23'},
+  {nome:'João Silva',unidade:'Bloco A - 101',tipo:'Proprietário',veiculo:'HB20 · XYZ9K87'},
+  {nome:'Ana Paula Costa',unidade:'Bloco A - 305',tipo:'Inquilina',veiculo:'—'},
+  {nome:'Pedro Santos',unidade:'Bloco C - 202',tipo:'Proprietário',veiculo:'Corolla · DEF4G56'},
+  {nome:'Luciana Melo',unidade:'Bloco B - 110',tipo:'Inquilina',veiculo:'Moto · GHI7J89'},
+  {nome:'Roberto Almeida',unidade:'Bloco C - 501',tipo:'Proprietário',veiculo:'Compass · KLM2N34'}],
+ boletos:[
+  {id:1,nome:'João Silva',unidade:'Bloco A - 101',desc:'Taxa condominial',valor:850,venc:maisDias(5),status:'Pendente'},
+  {id:2,nome:'Maria Oliveira',unidade:'Bloco B - 404',desc:'Taxa condominial',valor:850,venc:maisDias(5),status:'Pago'},
+  {id:3,nome:'Pedro Santos',unidade:'Bloco C - 202',desc:'Taxa condominial + fundo de reserva',valor:935,venc:maisDias(-3),status:'Vencido'},
+  {id:4,nome:'Ana Paula Costa',unidade:'Bloco A - 305',desc:'Taxa condominial',valor:850,venc:maisDias(5),status:'Pendente'}],
+ chamados:[
+  {id:1,nome:'Ana Paula Costa',unidade:'Bloco A - 305',assunto:'Vazamento no banheiro social',cat:'Hidráulica',status:'Aberto',data:maisDias(-1)},
+  {id:2,nome:'João Silva',unidade:'Bloco A - 101',assunto:'Lâmpada queimada no corredor',cat:'Elétrica',status:'Em andamento',data:maisDias(-2)},
+  {id:3,nome:'Maria Oliveira',unidade:'Bloco B - 404',assunto:'Interfone sem áudio',cat:'Portaria',status:'Resolvido',data:maisDias(-5)}],
+ ocorrencias:[
+  {id:1,titulo:'Barulho após as 22h',unidade:'Bloco B - 402',desc:'Relato de som alto na madrugada de sábado.',status:'Em apuração',data:maisDias(-1)},
+  {id:2,titulo:'Carro em vaga de visitante',unidade:'Garagem',desc:'Veículo sem identificação ocupando a Vaga 03 há 2 dias.',status:'Aberta',data:maisDias(0)}],
+ visitantes:[
+  {id:1,nome:'Fernanda Lima',unidade:'Bloco B - 404',motivo:'Visita familiar',data:maisDias(0),status:'No condomínio'},
+  {id:2,nome:'Técnico Vivo',unidade:'Bloco A - 101',motivo:'Instalação de internet',data:maisDias(0),status:'Saiu'},
+  {id:3,nome:'Entregador iFood',unidade:'Bloco C - 202',motivo:'Entrega',data:maisDias(0),status:'Saiu'}],
+ enquetes:[
+  {id:1,pergunta:'Qual o melhor horário para a academia aos fins de semana?',opcoes:[{t:'6h às 22h',v:42},{t:'8h às 20h',v:27},{t:'24 horas',v:18}],votou:false},
+  {id:2,pergunta:'Aprova a instalação de carregadores para carros elétricos na garagem?',opcoes:[{t:'Sim',v:58},{t:'Não',v:11},{t:'Preciso de mais informações',v:9}],votou:false}],
+ assembleias:[
+  {id:1,titulo:'Assembleia ordinária — prestação de contas',data:maisDias(8),hora:'19h30',local:'Salão de Festas + transmissão online',confirmado:false},
+  {id:2,titulo:'Assembleia extraordinária — fundo de reserva',data:maisDias(22),hora:'19h',local:'Salão de Festas',confirmado:false}],
+ documentos:[
+  {nome:'Convenção do condomínio.pdf',tam:'2,4 MB',data:maisDias(-90)},
+  {nome:'Regimento interno.pdf',tam:'1,1 MB',data:maisDias(-90)},
+  {nome:'Prestação de contas — mês anterior.pdf',tam:'860 KB',data:maisDias(-12)},
+  {nome:'Ata da última assembleia.pdf',tam:'320 KB',data:maisDias(-30)}]
+};
+let perfil='admin', tab='dashboard', dataSel=iso(hoje);
+const TABS_ADMIN=[['dashboard','Dashboard','▦'],['reservas','Reservas','☑'],['boletos','Financeiro','🧾'],['chamados','Chamados','💬'],['ocorrencias','Ocorrências','⚠️'],['convidados','Visitantes','✅'],['portaria','Encomendas','📦'],['enquetes','Enquetes','🗳️'],['assembleias','Assembleias','👥'],['documentos','Documentos','📄'],['avisos','Avisos','🔔'],['moradores','Moradores','👤']];
+const TABS_MOR=[['areas','Áreas Comuns','🌴'],['estacionamento','Estacionamento','🚗'],['minhas','Minhas Reservas','☑'],['boletos','Boletos','🧾'],['chamados','Chamados','💬'],['enquetes','Enquetes','🗳️'],['documentos','Documentos','📄'],['convidados','Visitantes','👥'],['assembleias','Assembleias','🎥'],['avisos','Avisos','🔔']];
+const ME={nome:'Maria Oliveira',unidade:'Bloco B - 404'};
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
+function stBadge(s){const c={'Pendente':'p','Aprovada':'a','Pago':'ok','Rejeitada':'r','Vencido':'bad','Aberto':'p','Aberta':'p','Em andamento':'n','Em apuração':'n','Resolvido':'ok','No condomínio':'ok','Saiu':'n','Aguardando retirada':'p','Entregue':'ok'}[s]||'n';
+ const ic={'Pendente':'🕐','Aprovada':'✓','Pago':'✓','Rejeitada':'✕','Vencido':'✕'}[s]||'';return `<span class="st ${c}">${ic} ${esc(s)}</span>`}
+function setPerfil(p){perfil=p;tab=p==='admin'?'dashboard':'areas';
+ $('#pfAdmin').classList.toggle('on',p==='admin');$('#pfMor').classList.toggle('on',p==='morador');
+ $('#uNome').textContent=p==='admin'?'Carlos Silva':ME.nome;$('#uRole').textContent=p==='admin'?'Síndico':ME.unidade;
+ $('#uAv').textContent=p==='admin'?'🛡️':'👤';$('#logoSub').textContent=p==='admin'?'Admin · CondoConnect Hub':'CondoConnect Hub';
+ render();toast(p==='admin'?'Perfil Síndico — painel administrativo':'Perfil Morador — '+ME.unidade)}
+function go(t){tab=t;$('#side').classList.remove('open');render();window.scrollTo(0,0)}
+function render(){
+ const tabs=perfil==='admin'?TABS_ADMIN:TABS_MOR, pend=DB.reservas.filter(r=>r.status==='Pendente').length;
+ $('#nav').innerHTML=tabs.map(([id,l,ic])=>`<button class="${tab===id?'on':''}" onclick="go('${id}')"><span>${ic}</span>${l}${id==='reservas'&&pend?`<span class="bdg">${pend}</span>`:''}</button>`).join('');
+ $('#titulo').textContent=(tabs.find(t=>t[0]===tab)||[])[1]||'Dashboard';
+ const pill=$('#pendPill');
+ if(perfil==='admin'&&tab==='reservas'&&pend){pill.style.display='';pill.textContent=pend+' pendente'+(pend>1?'s':'')}else pill.style.display='none';
+ $('#view').innerHTML=VIEWS[tab]();
+}
+const kpi=(ic,n,l,cor)=>`<div class="card kpi" style="border-left-color:${cor}"><div class="ic">${ic}</div><div class="n">${n}</div><div class="l">${l}</div></div>`;
+const tbl=(heads,rows)=>`<div class="tblwrap"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${heads.length}" class="mut" style="text-align:center;padding:28px">Nada por aqui ainda.</td></tr>`}</tbody></table></div>`;
+
+const VIEWS={
+dashboard(){const r=DB.reservas,pend=r.filter(x=>x.status==='Pendente');
+ return `<div class="grid kpis">
+ ${kpi('📅',r.length,'Total Reservas','#3b82f6')}${kpi('✅',r.filter(x=>x.status==='Aprovada').length,'Aprovadas','#10b981')}
+ ${kpi('🕐',pend.length,'Pendentes','#f59e0b')}${kpi('❌',r.filter(x=>x.status==='Rejeitada').length,'Rejeitadas','#ef4444')}
+ ${kpi('📦',DB.encomendas.filter(e=>e.status!=='Entregue').length,'Encomendas aguardando','#3b82f6')}</div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:16px">
+ <div class="card"><h3>🕐 Reservas Pendentes</h3>${pend.length?tbl(['Morador','Unidade','Recurso','Data','Ação'],pend.map(x=>`<tr><td><b>${esc(x.nome)}</b></td><td class="mut">${esc(x.unidade)}</td><td>${esc(x.recurso)}</td><td>${fmt(x.data)}</td><td><button class="btn ok sm" onclick="decidir(${x.id},'Aprovada')">Aprovar</button> <button class="btn danger sm" onclick="decidir(${x.id},'Rejeitada')">Rejeitar</button></td></tr>`).join('')):'<p class="mut" style="text-align:center;padding:24px">✅<br>Nenhuma reserva pendente de aprovação</p>'}</div>
+ <div class="card"><h3>🔔 Últimos avisos</h3>${DB.avisos.slice(0,3).map(a=>`<p style="margin:0 0 12px"><b>${esc(a.titulo)}</b><br><small class="mut">${fmt(a.data)} · ${esc(a.conteudo.slice(0,90))}…</small></p>`).join('')}
+ <button class="btn ghost sm" onclick="go('avisos')">Ver mural de avisos</button>
+ <h3 style="margin-top:22px">💬 XCondoAI no WhatsApp</h3><p class="mut" style="font-size:14px">Moradores reservam áreas, pedem 2ª via de boleto e autorizam visitantes conversando com o agente — sem baixar aplicativo. Teste no botão verde.</p>
+ <button class="btn sm" style="background:#25d366" onclick="toggleChat(true)">Abrir agente WhatsApp</button></div></div>`},
+reservas(){return `<div class="card"><div class="row"><input id="q" placeholder="Buscar por morador, unidade ou recurso..." style="flex:1;min-width:220px" oninput="filtraReservas(this.value)">
+ <select id="fSt" onchange="filtraReservas()"><option value="">Todos os status</option><option>Pendente</option><option>Aprovada</option><option>Rejeitada</option></select></div>
+ <div id="listaRes" style="margin-top:8px">${resRows(DB.reservas)}</div></div>`},
+areas(){return `<div class="row" style="margin-bottom:16px"><label><b>📅 Data:</b> <input type="date" value="${dataSel}" onchange="dataSel=this.value;render()"></label>
+ <span class="mut">Escolha o dia e reserve a área comum — a solicitação vai para aprovação do síndico.</span></div>
+ <div class="grid areas">${AREAS.map(a=>{const r=DB.reservas.find(x=>x.recurso===a.nome&&x.data===dataSel&&x.status!=='Rejeitada');
+  return `<div class="card area"><div class="row" style="align-items:flex-start"><div class="ic">${a.ic}</div><span class="sp"></span>${r?stBadge(r.status==='Aprovada'?'Aprovada':'Pendente'):stBadge('Disponível').replace('> Dispon','>✓ Dispon')}</div>
+  <h3 style="margin-bottom:4px">${a.nome}</h3><p class="mut" style="margin:0 0 16px;font-size:14px">${a.desc}${r?`<br>Reservado por ${esc(r.nome)} (${esc(r.unidade)})`:''}</p>
+  <button class="btn" style="width:100%" ${r?'disabled':''} onclick="reservar('${a.nome}')">${r?(r.status==='Pendente'?'Aguardando aprovação':'Reservado'):'Reservar'}</button></div>`}).join('')}</div>`},
+estacionamento(){const ocup={'Vaga 03':'Bloco C - 202','Vaga 05':'Bloco A - 101'};
+ return `<div class="row" style="margin-bottom:16px"><label><b>📅 Data:</b> <input type="date" value="${dataSel}" onchange="dataSel=this.value;render()"></label><span class="mut">Vagas de visitante — reserve para o seu convidado.</span></div>
+ <div class="grid areas">${VAGAS.map(v=>{const r=DB.reservas.find(x=>x.recurso===v&&x.data===dataSel&&x.status!=='Rejeitada');const o=r?r.unidade:ocup[v];
+  return `<div class="card area"><div class="ic">🚗</div><h3 style="margin-bottom:4px">${v}</h3><p class="mut" style="margin:0 0 16px;font-size:14px">${o?'Ocupada · '+esc(o):'Livre nesta data'}</p>
+  <button class="btn" style="width:100%" ${o?'disabled':''} onclick="reservar('${v}')">${o?'Ocupada':'Reservar vaga'}</button></div>`}).join('')}</div>`},
+minhas(){const minhas=DB.reservas.filter(r=>r.unidade===ME.unidade);
+ return `<div class="card"><h3>Minhas reservas — ${ME.unidade}</h3>${tbl(['Recurso','Data','Status','Ação'],minhas.map(r=>`<tr><td><b>${esc(r.recurso)}</b></td><td>${fmt(r.data)}</td><td>${stBadge(r.status)}</td><td>${r.status!=='Rejeitada'?`<button class="btn danger sm" onclick="cancelar(${r.id})">Cancelar</button>`:''}</td></tr>`).join(''))}
+ <p style="margin-top:16px"><button class="btn" onclick="go('areas')">＋ Nova reserva</button></p></div>`},
+boletos(){const lista=perfil==='morador'?DB.boletos.filter(b=>b.unidade===ME.unidade):DB.boletos;
+ const tot=DB.boletos.filter(b=>b.status==='Pago').reduce((s,b)=>s+b.valor,0), aberto=DB.boletos.filter(b=>b.status!=='Pago').reduce((s,b)=>s+b.valor,0);
+ return `${perfil==='admin'?`<div class="grid kpis" style="margin-bottom:16px">${kpi('✅',brl(tot),'Recebido no mês','#10b981')}${kpi('🕐',brl(aberto),'Em aberto','#f59e0b')}${kpi('🧾',DB.boletos.length,'Boletos emitidos','#3b82f6')}</div>
+ <div class="card" style="margin-bottom:16px"><h3>Emitir Novo Boleto</h3><form onsubmit="return emitirBoleto(event)"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+ <div class="f"><label>Morador</label><select id="bMor">${DB.moradores.map(m=>`<option value="${esc(m.nome)}|${esc(m.unidade)}">${esc(m.nome)} - ${esc(m.unidade)}</option>`).join('')}</select></div>
+ <div class="f"><label>Descrição</label><input id="bDesc" placeholder="Ex: Taxa condominial" required></div>
+ <div class="f"><label>Valor (R$)</label><input id="bVal" type="number" step="0.01" min="1" placeholder="0,00" required></div>
+ <div class="f"><label>Vencimento</label><input id="bVenc" type="date" value="${maisDias(10)}" required></div></div>
+ <button class="btn">Emitir Boleto</button></form></div>`:''}
+ <div class="card"><h3>${perfil==='morador'?'Meus boletos':'Lista de Boletos'}</h3>
+ ${tbl(['Morador','Unidade','Descrição','Valor','Vencimento','Status','Ação'],lista.map(b=>`<tr><td><b>${esc(b.nome)}</b></td><td class="mut">${esc(b.unidade)}</td><td>${esc(b.desc)}</td><td><b>${brl(b.valor)}</b></td><td>${fmt(b.venc)}</td><td>${stBadge(b.status)}</td>
+ <td>${b.status!=='Pago'?`<button class="btn ok sm" onclick="pagar(${b.id})">${perfil==='morador'?'Pagar via Pix':'Baixar (pago)'}</button> <button class="btn ghost sm" onclick="toast('2ª via enviada para o WhatsApp de ${esc(b.nome)} 📲')">2ª via</button>`:'<span class="mut">—</span>'}</td></tr>`).join(''))}</div>`},
+chamados(){const lista=perfil==='morador'?DB.chamados.filter(c=>c.unidade===ME.unidade):DB.chamados;
+ return `<div class="card" style="margin-bottom:16px"><h3>${perfil==='morador'?'Abrir chamado':'Registrar chamado'}</h3>
+ <form onsubmit="return novoChamado(event)"><div class="grid" style="grid-template-columns:2fr 1fr">
+ <div class="f"><label>Assunto</label><input id="cAss" placeholder="Ex: Vazamento, lâmpada queimada, interfone..." required></div>
+ <div class="f"><label>Categoria</label><select id="cCat"><option>Hidráulica</option><option>Elétrica</option><option>Portaria</option><option>Limpeza</option><option>Outro</option></select></div></div>
+ <button class="btn">Abrir chamado</button></form></div>
+ <div class="card"><h3>${perfil==='morador'?'Meus chamados':'Chamados dos moradores'}</h3>
+ ${tbl(['Assunto','Morador','Categoria','Data','Status','Ação'],lista.map(c=>`<tr><td><b>${esc(c.assunto)}</b></td><td>${esc(c.nome)}<br><small class="mut">${esc(c.unidade)}</small></td><td>${esc(c.cat)}</td><td>${fmt(c.data)}</td><td>${stBadge(c.status)}</td>
+ <td>${perfil==='admin'&&c.status!=='Resolvido'?`<button class="btn sm" onclick="avancaChamado(${c.id})">${c.status==='Aberto'?'Atender':'Resolver'}</button>`:'<span class="mut">—</span>'}</td></tr>`).join(''))}</div>`},
+ocorrencias(){return `<div class="card" style="margin-bottom:16px"><h3>Registrar ocorrência</h3>
+ <form onsubmit="return novaOcorrencia(event)"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+ <div class="f"><label>Título</label><input id="oTit" required placeholder="Ex: Barulho após as 22h"></div>
+ <div class="f"><label>Local / unidade</label><input id="oLoc" required placeholder="Ex: Bloco B - 402"></div>
+ <div class="f"><label>Descrição</label><input id="oDesc" required placeholder="Descreva o ocorrido"></div></div>
+ <button class="btn">Registrar</button></form></div>
+ <div class="card"><h3>Ocorrências</h3>${tbl(['Título','Local','Descrição','Data','Status','Ação'],DB.ocorrencias.map(o=>`<tr><td><b>${esc(o.titulo)}</b></td><td>${esc(o.unidade)}</td><td class="mut">${esc(o.desc)}</td><td>${fmt(o.data)}</td><td>${stBadge(o.status)}</td>
+ <td>${o.status!=='Resolvida'?`<button class="btn ok sm" onclick="resolveOcorrencia(${o.id})">Resolver</button>`:'—'}</td></tr>`).join(''))}</div>`},
+convidados(){const lista=perfil==='morador'?DB.visitantes.filter(v=>v.unidade===ME.unidade):DB.visitantes;
+ return `<div class="card" style="margin-bottom:16px"><h3>${perfil==='morador'?'Autorizar visitante':'Registrar visitante na portaria'}</h3>
+ <form onsubmit="return novoVisitante(event)"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+ <div class="f"><label>Nome do visitante</label><input id="vNome" required placeholder="Ex: Fernanda Lima"></div>
+ ${perfil==='admin'?`<div class="f"><label>Unidade destino</label><input id="vUni" required placeholder="Ex: Bloco B - 404"></div>`:''}
+ <div class="f"><label>Motivo</label><select id="vMot"><option>Visita familiar</option><option>Prestador de serviço</option><option>Entrega</option><option>Outro</option></select></div></div>
+ <button class="btn">${perfil==='morador'?'Autorizar e avisar a portaria':'Registrar entrada'}</button></form></div>
+ <div class="card"><h3>Visitantes de hoje</h3>${tbl(['Visitante','Unidade','Motivo','Status','Ação'],lista.map(v=>`<tr><td><b>${esc(v.nome)}</b></td><td>${esc(v.unidade)}</td><td class="mut">${esc(v.motivo)}</td><td>${stBadge(v.status)}</td>
+ <td>${v.status==='No condomínio'?`<button class="btn ghost sm" onclick="saidaVisitante(${v.id})">Registrar saída</button>`:'—'}</td></tr>`).join(''))}</div>`},
+portaria(){return `<div class="card" style="margin-bottom:16px"><h3>Registrar Encomenda</h3>
+ <form onsubmit="return novaEncomenda(event)"><div class="grid" style="grid-template-columns:1fr 2fr">
+ <div class="f"><label>Unidade destino</label><input id="eUni" required placeholder="Unidade destino (Ex: B-304)"></div>
+ <div class="f"><label>Descrição</label><input id="eDesc" required placeholder="Descrição (Ex: Pacote Amazon)"></div></div>
+ <button class="btn">Registrar e avisar morador</button></form></div>
+ <div class="card"><h3>Encomendas Recentes</h3>${tbl(['Unidade','Descrição','Recebida em','Status','Ação'],DB.encomendas.map(e=>`<tr><td><b>${esc(e.unidade)}</b></td><td>${esc(e.desc)}</td><td>${fmt(e.data)}</td><td>${stBadge(e.status)}</td>
+ <td>${e.status!=='Entregue'?`<button class="btn ok sm" onclick="entregaEncomenda(${e.id})">Entregar</button>`:'—'}</td></tr>`).join(''))}</div>`},
+enquetes(){return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+ ${DB.enquetes.map(e=>{const tot=e.opcoes.reduce((s,o)=>s+o.v,0);return `<div class="card"><h3>🗳️ ${esc(e.pergunta)}</h3>
+ ${e.opcoes.map((o,i)=>`<div style="margin-bottom:12px"><div class="row"><span>${esc(o.t)}</span><span class="sp"></span><b>${Math.round(o.v/tot*100)}%</b><small class="mut">${o.v} votos</small>
+ ${e.votou?'':`<button class="btn ghost sm" onclick="votar(${e.id},${i})">Votar</button>`}</div><div class="bar" style="margin-top:5px"><i style="width:${o.v/tot*100}%"></i></div></div>`).join('')}
+ <small class="mut">${tot} votos · ${e.votou?'Você já votou ✓':'Vote para ver o resultado atualizar'}</small></div>`}).join('')}
+ ${perfil==='admin'?`<div class="card"><h3>Nova enquete</h3><form onsubmit="return novaEnquete(event)">
+ <div class="f"><label>Pergunta</label><input id="qPerg" required placeholder="Ex: Aprova a reforma da portaria?"></div>
+ <div class="f"><label>Opções (separadas por vírgula)</label><input id="qOps" required placeholder="Sim, Não, Abstenção"></div>
+ <button class="btn">Publicar enquete</button></form></div>`:''}</div>`},
+assembleias(){return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+ ${DB.assembleias.map(a=>`<div class="card"><div class="ic" style="font-size:30px">🎥</div><h3 style="margin-top:10px">${esc(a.titulo)}</h3>
+ <p class="mut">📅 ${fmt(a.data)} às ${a.hora}<br>📍 ${esc(a.local)}</p>
+ <button class="btn ${a.confirmado?'ok':''}" onclick="confirmarAssembleia(${a.id})">${a.confirmado?'✓ Presença confirmada':'Confirmar presença'}</button></div>`).join('')}</div>`},
+documentos(){return `<div class="card"><h3>Documentos do condomínio</h3>
+ ${tbl(['Documento','Tamanho','Atualizado em','Ação'],DB.documentos.map(d=>`<tr><td>📄 <b>${esc(d.nome)}</b></td><td class="mut">${d.tam}</td><td>${fmt(d.data)}</td>
+ <td><button class="btn ghost sm" onclick="baixarDoc('${esc(d.nome)}')">⬇ Baixar</button></td></tr>`).join(''))}
+ <p class="mut" style="font-size:13px">Convenção, regimento, atas e prestações de contas sempre à mão — transparência para o morador.</p></div>`},
+avisos(){return `${perfil==='admin'?`<div class="card" style="margin-bottom:16px"><h3>Publicar Aviso</h3>
+ <form onsubmit="return novoAviso(event)"><div class="f"><label>Título</label><input id="aTit" required placeholder="Título do aviso"></div>
+ <div class="f"><label>Conteúdo</label><textarea id="aCon" rows="3" required placeholder="Conteúdo do aviso..."></textarea></div>
+ <button class="btn">Publicar no mural</button></form></div>`:''}
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+ ${DB.avisos.map(a=>`<div class="card"><div class="row"><h3 style="margin:0">🔔 ${esc(a.titulo)}</h3><span class="sp"></span>${perfil==='admin'?`<button class="btn danger sm" onclick="apagaAviso(${a.id})">Excluir</button>`:''}</div>
+ <small class="mut">${fmt(a.data)}</small><p style="line-height:1.55">${esc(a.conteudo)}</p></div>`).join('')||'<div class="card mut">Nenhum aviso publicado</div>'}</div>`},
+moradores(){return `<div class="card" style="margin-bottom:16px"><div class="row"><input placeholder="Buscar morador ou unidade..." style="flex:1;min-width:220px" oninput="filtraMoradores(this.value)">
+ <span class="mut">${DB.moradores.length} moradores · ${DB.reservas.length} reservas no total</span></div></div>
+ <div class="card"><div id="listaMor">${morRows(DB.moradores)}</div>
+ <h3 style="margin-top:22px">Cadastrar morador</h3><form onsubmit="return novoMorador(event)"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+ <div class="f"><label>Nome</label><input id="mNome" required placeholder="Ex: Maria Oliveira"></div>
+ <div class="f"><label>Unidade</label><input id="mUni" required placeholder="Ex: Bloco B - 404"></div>
+ <div class="f"><label>Tipo</label><select id="mTipo"><option>Proprietário</option><option>Proprietária</option><option>Inquilino</option><option>Inquilina</option></select></div>
+ <div class="f"><label>Veículo</label><input id="mVei" placeholder="Ex: Onix · ABC1D23"></div></div>
+ <button class="btn">Cadastrar</button></form></div>`}
+};
+function resRows(lista){return tbl(['Morador','Unidade','Recurso','Data','Status','Ação'],lista.map(r=>`<tr><td><b>${esc(r.nome)}</b></td><td class="mut">${esc(r.unidade)}</td><td>${esc(r.recurso)}</td><td>${fmt(r.data)}</td><td>${stBadge(r.status)}</td>
+<td>${r.status==='Pendente'?`<button class="btn ok sm" onclick="decidir(${r.id},'Aprovada')">Aprovar</button> <button class="btn danger sm" onclick="decidir(${r.id},'Rejeitada')">Rejeitar</button>`:`<button class="btn danger sm" onclick="excluirReserva(${r.id})">Excluir</button>`}</td></tr>`).join(''))}
+function morRows(lista){return tbl(['Morador','Unidade','Tipo','Veículo'],lista.map(m=>`<tr><td><b>${esc(m.nome)}</b></td><td>${esc(m.unidade)}</td><td>${esc(m.tipo)}</td><td class="mut">${esc(m.veiculo)}</td></tr>`).join(''))}
+function filtraReservas(){const q=($('#q')?.value||'').toLowerCase(),s=$('#fSt')?.value||'';
+ $('#listaRes').innerHTML=resRows(DB.reservas.filter(r=>(!s||r.status===s)&&(!q||(r.nome+r.unidade+r.recurso).toLowerCase().includes(q))))}
+function filtraMoradores(q){q=q.toLowerCase();$('#listaMor').innerHTML=morRows(DB.moradores.filter(m=>(m.nome+m.unidade).toLowerCase().includes(q)))}
+
+/* ===== Ações ===== */
+function decidir(id,st){const r=DB.reservas.find(x=>x.id===id);r.status=st;render();toast(st==='Aprovada'?`Reserva aprovada ✓ ${r.nome} foi avisado(a) no WhatsApp`:'Reserva rejeitada')}
+function excluirReserva(id){DB.reservas=DB.reservas.filter(x=>x.id!==id);render();toast('Reserva excluída')}
+function cancelar(id){DB.reservas=DB.reservas.filter(x=>x.id!==id);render();toast('Reserva cancelada')}
+function reservar(recurso){if(dataSel<iso(hoje)){toast('Não é possível reservar datas passadas');return}
+ DB.reservas.unshift({id:++idSeq,nome:ME.nome,unidade:ME.unidade,recurso,data:dataSel,status:'Pendente'});render();
+ toast(`Reserva de ${recurso} solicitada! Aguardando aprovação do administrador.`)}
+function emitirBoleto(e){e.preventDefault();const[n,u]=$('#bMor').value.split('|');
+ DB.boletos.unshift({id:++idSeq,nome:n,unidade:u,desc:$('#bDesc').value,valor:+$('#bVal').value,venc:$('#bVenc').value,status:'Pendente'});
+ render();toast('Boleto emitido com sucesso! Enviado ao morador.');return false}
+function pagar(id){const b=DB.boletos.find(x=>x.id===id);b.status='Pago';render();toast(`Pagamento confirmado ✓ ${brl(b.valor)} — recibo enviado.`)}
+function novoChamado(e){e.preventDefault();DB.chamados.unshift({id:++idSeq,nome:perfil==='morador'?ME.nome:'Carlos Silva (síndico)',unidade:perfil==='morador'?ME.unidade:'Administração',assunto:$('#cAss').value,cat:$('#cCat').value,status:'Aberto',data:iso(hoje)});
+ render();toast('Chamado aberto! Você acompanha o andamento por aqui e no WhatsApp.');return false}
+function avancaChamado(id){const c=DB.chamados.find(x=>x.id===id);c.status=c.status==='Aberto'?'Em andamento':'Resolvido';render();toast('Chamado: '+c.status)}
+function novaOcorrencia(e){e.preventDefault();DB.ocorrencias.unshift({id:++idSeq,titulo:$('#oTit').value,unidade:$('#oLoc').value,desc:$('#oDesc').value,status:'Aberta',data:iso(hoje)});render();toast('Ocorrência registrada');return false}
+function resolveOcorrencia(id){DB.ocorrencias.find(x=>x.id===id).status='Resolvida';render();toast('Ocorrência resolvida ✓')}
+function novoVisitante(e){e.preventDefault();DB.visitantes.unshift({id:++idSeq,nome:$('#vNome').value,unidade:perfil==='morador'?ME.unidade:$('#vUni').value,motivo:$('#vMot').value,data:iso(hoje),status:'No condomínio'});
+ render();toast(perfil==='morador'?'Visitante autorizado ✓ A portaria já foi avisada.':'Entrada registrada na portaria ✓');return false}
+function saidaVisitante(id){DB.visitantes.find(x=>x.id===id).status='Saiu';render();toast('Saída registrada')}
+function novaEncomenda(e){e.preventDefault();DB.encomendas.unshift({id:++idSeq,unidade:$('#eUni').value,desc:$('#eDesc').value,data:iso(hoje),status:'Aguardando retirada'});
+ render();toast('Encomenda registrada — morador avisado no WhatsApp 📦');return false}
+function entregaEncomenda(id){DB.encomendas.find(x=>x.id===id).status='Entregue';render();toast('Encomenda entregue ✓')}
+function votar(id,i){const e=DB.enquetes.find(x=>x.id===id);e.opcoes[i].v++;e.votou=true;render();toast('Voto registrado ✓ Obrigado por participar!')}
+function novaEnquete(e){e.preventDefault();DB.enquetes.unshift({id:++idSeq,pergunta:$('#qPerg').value,opcoes:$('#qOps').value.split(',').map(t=>({t:t.trim(),v:0})).filter(o=>o.t),votou:false});render();toast('Enquete publicada para os moradores');return false}
+function confirmarAssembleia(id){const a=DB.assembleias.find(x=>x.id===id);a.confirmado=!a.confirmado;render();toast(a.confirmado?'Presença confirmada ✓ Lembrete será enviado no WhatsApp.':'Confirmação cancelada')}
+function baixarDoc(nome){const blob=new Blob(['Documento de demonstração: '+nome+'\n\nCondoConnect Hub / XCondoAI — demo com dados fictícios.\nCriado por Renato Machado.'],{type:'text/plain'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome.replace('.pdf','')+' (demo).txt';a.click();toast('Download iniciado: '+nome)}
+function novoAviso(e){e.preventDefault();DB.avisos.unshift({id:++idSeq,titulo:$('#aTit').value,conteudo:$('#aCon').value,data:iso(hoje)});render();toast('Aviso publicado no mural e enviado aos moradores 🔔');return false}
+function apagaAviso(id){DB.avisos=DB.avisos.filter(x=>x.id!==id);render();toast('Aviso removido')}
+function novoMorador(e){e.preventDefault();DB.moradores.unshift({nome:$('#mNome').value,unidade:$('#mUni').value,tipo:$('#mTipo').value,veiculo:$('#mVei').value||'—'});render();toast('Morador cadastrado ✓');return false}
+
+/* ===== Agente WhatsApp (simulado, responde e executa) ===== */
+let chatAberto=false, chatIniciado=false;
+function toggleChat(forcar){chatAberto=forcar?true:!chatAberto;$('#chat').classList.toggle('open',chatAberto);
+ if(chatAberto&&!chatIniciado){chatIniciado=true;
+  botMsg('Olá! Sou o Condo 👋\nSeu assistente virtual do condomínio. Como posso ajudar?\n\nPosso reservar áreas comuns, enviar a 2ª via do boleto, autorizar visitantes e mostrar os avisos — tudo por aqui, sem aplicativo.');
+  sugestoes()}
+ if(chatAberto)$('#chatIn').focus()}
+function sugestoes(){$('#sug').innerHTML=['Quais áreas posso reservar?','Reservar a churrasqueira','2ª via do meu boleto','Tenho encomendas pendentes?','Quais são os avisos recentes?','Autorizar um visitante']
+ .map(s=>`<button onclick="pergunta('${s}')">${s}</button>`).join('')}
+function addMsg(txt,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9}
+function botMsg(txt){addMsg('🤖 digitando…','bot');const m=$('#msgs').lastChild;
+ setTimeout(()=>{m.textContent=txt;$('#msgs').scrollTop=1e9},650)}
+function pergunta(s){$('#chatIn').value=s;sendChat()}
+function sendChat(){const inp=$('#chatIn'),txt=inp.value.trim();if(!txt)return;inp.value='';addMsg(txt,'me');
+ const t=txt.toLowerCase();let r;
+ const area=AREAS.find(a=>t.includes(a.nome.toLowerCase().split(' ')[0])||(a.id==='churras'&&t.includes('churras'))||(a.id==='salao'&&t.includes('sal')));
+ if(t.includes('reserv')&&area){const data=maisDias(t.includes('sábado')||t.includes('sabado')?((6-hoje.getDay()+7)%7||7):2);
+   if(DB.reservas.some(x=>x.recurso===area.nome&&x.data===data&&x.status!=='Rejeitada'))r=`A ${area.nome} já está reservada em ${fmt(data)} 😕\nQuer que eu tente outro dia? É só me dizer a data.`;
+   else{DB.reservas.unshift({id:++idSeq,nome:ME.nome,unidade:ME.unidade,recurso:area.nome,data,status:'Pendente'});
+     r=`Pronto, Maria! ✅\nSolicitei a reserva da *${area.nome}* para ${fmt(data)} (${ME.unidade}).\nAssim que o síndico aprovar, te aviso por aqui. Você também pode acompanhar em "Minhas Reservas" no painel.`;if(perfil==='morador')render()}}
+ else if(t.includes('área')||t.includes('area')||t.includes('reservar'))r='Você pode reservar:\n'+AREAS.map(a=>`${a.ic} ${a.nome} — ${a.desc}`).join('\n')+'\n\nÉ só me dizer, por exemplo: "reservar a churrasqueira sábado".';
+ else if(t.includes('boleto')||t.includes('segunda via')||t.includes('2ª')||t.includes('pix')){const b=DB.boletos.find(x=>x.unidade===ME.unidade&&x.status!=='Pago');
+   r=b?`Aqui está a 2ª via do seu boleto 🧾\n${b.desc} · ${brl(b.valor)} · vence em ${fmt(b.venc)}\n\nPix copia e cola (demonstração):\n00020126demo-condoconnect-xcondoai\n\nPagando por aqui, a baixa é automática. ✅`:'Você não tem boletos em aberto 🎉 Está tudo em dia!'}
+ else if(t.includes('encomenda')||t.includes('pacote')){const e=DB.encomendas.filter(x=>x.status!=='Entregue');
+   r=e.length?`Na portaria aguardando retirada 📦\n${e.map(x=>`• ${x.desc} — unidade ${x.unidade}`).join('\n')}\nÉ só passar na portaria com um documento.`:'Nenhuma encomenda aguardando retirada no momento. 📦'}
+ else if(t.includes('aviso'))r='Avisos recentes do condomínio 🔔\n'+DB.avisos.slice(0,3).map(a=>`• ${a.titulo} (${fmt(a.data)})`).join('\n');
+ else if(t.includes('visitante')||t.includes('autorizar')){const nome=txt.match(/visitante[:\s]+([A-Za-zÀ-ÿ ]+)/i);
+   if(nome&&nome[1].trim().length>2){DB.visitantes.unshift({id:++idSeq,nome:nome[1].trim(),unidade:ME.unidade,motivo:'Visita familiar',data:iso(hoje),status:'No condomínio'});
+     r=`Visitante autorizado ✅\n${nome[1].trim()} já está liberado(a) na portaria para a unidade ${ME.unidade}.`;if(tab==='convidados')render()}
+   else r='Claro! Me diga o nome completo do visitante, por exemplo:\n"autorizar visitante: Fernanda Lima"\n\nEu aviso a portaria na hora. 🚪'}
+ else if(t.includes('vaga')||t.includes('estacionamento'))r='Temos vagas de visitante livres hoje 🚗\n'+VAGAS.filter(v=>!['Vaga 03','Vaga 05'].includes(v)).join(', ')+'\nQuer que eu reserve uma para o seu convidado?';
+ else if(t.includes('assembleia'))r='Próxima assembleia 👥\n'+DB.assembleias.map(a=>`• ${a.titulo}\n  ${fmt(a.data)} às ${a.hora} — ${a.local}`).join('\n')+'\nPosso confirmar sua presença pelo painel, em Assembleias.';
+ else if(t.includes('oi')||t.includes('olá')||t.includes('ola')||t.includes('bom dia')||t.includes('boa'))r='Olá, Maria! 👋 Como posso ajudar?\nPosso reservar áreas, enviar boleto, autorizar visitante ou mostrar os avisos.';
+ else r='Entendi! Na versão completa eu resolvo isso direto por aqui 🤖\nNesta demonstração, experimente:\n• "Reservar a churrasqueira sábado"\n• "2ª via do meu boleto"\n• "Quais são os avisos recentes?"\n• "Autorizar visitante: Fernanda Lima"';
+ botMsg(r)}
+render();
+</script></body></html>
