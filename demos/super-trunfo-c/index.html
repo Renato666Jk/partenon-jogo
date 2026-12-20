@@ -1,4 +1,75 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Super Trunfo em C — cadastro_carta.c</title><style>body{margin:0;font-family:system-ui;background:#0b1020;color:#eef2ff}main{max-width:900px;margin:auto;padding:32px 20px}a{color:#8fb0ff}pre{background:#0f1730;border:1px solid #2a3557;border-radius:12px;padding:18px;overflow:auto;font-size:13px;line-height:1.5}.card{background:#151c33;border:1px solid #2a3557;border-radius:16px;padding:24px}</style></head><body><main><p><a href="../">← Voltar às demos</a></p><h1>🃏 Super Trunfo em C — cadastro_carta.c</h1><p>Programa original em C (console), publicado exatamente como está no repositório — sem interface web inventada.</p><p><a href="https://github.com/Renato666Jk/super_trunfo.c">Ver repositório no GitHub: Renato666Jk/super_trunfo.c</a></p><pre><code>#include &lt;stdio.h&gt;
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Super Trunfo em C — cadastro_carta.c</title><style>body{margin:0;font-family:system-ui;background:#0b1020;color:#eef2ff}main{max-width:900px;margin:auto;padding:32px 20px}a{color:#8fb0ff}pre{background:#0f1730;border:1px solid #2a3557;border-radius:12px;padding:18px;overflow:auto;font-size:13px;line-height:1.5}.card{background:#151c33;border:1px solid #2a3557;border-radius:16px;padding:24px}</style></head><body><main><p><a href="../">← Voltar às demos</a></p><h1>🃏 Super Trunfo em C — cadastro_carta.c</h1><p>Programa original em C (console). Abaixo, o mesmo fluxo do <code>cadastro_carta.c</code> rodando no navegador — cadastre as cartas e compare. O código-fonte original está no fim da página, exatamente como no repositório.</p><p><a href="https://github.com/Renato666Jk/super_trunfo.c">Ver repositório no GitHub: Renato666Jk/super_trunfo.c</a></p>
+<section class="card" aria-label="Terminal do Super Trunfo em C">
+<div id="term" style="background:#050914;border:1px solid #2a3557;border-radius:12px;padding:16px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-height:55vh;overflow:auto"></div>
+<form id="term-form" style="display:flex;gap:8px;margin-top:12px">
+<input id="term-input" autocomplete="off" placeholder="Digite aqui e aperte Enter" style="flex:1;min-width:0;background:#0f1730;color:#eef2ff;border:1px solid #2a3557;border-radius:10px;padding:12px;font:inherit">
+<button type="submit" style="background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;cursor:pointer">Enviar</button>
+<button type="button" id="term-restart" style="background:#151c33;color:#eef2ff;border:1px solid #2a3557;border-radius:10px;padding:12px 14px;font:inherit;cursor:pointer">Reiniciar</button>
+</form>
+</section>
+<script>
+(function(){
+var term=document.getElementById('term'),input=document.getElementById('term-input'),form=document.getElementById('term-form');
+var MAX=8,cartas=[],atual=null,etapa='',indice1=null;
+function print(t){term.textContent+=t;term.scrollTop=term.scrollHeight;}
+function fmt(n,d){return Number(n).toFixed(d===undefined?2:d);}
+function exibir(c,i){print("\n--- Carta "+i+" ---\nCidade: "+c.nome_cidade+"\nPais: "+c.nome_pais+"\nPopulacao: "+c.populacao+"\nArea: "+fmt(c.area)+" km2\nPIB: "+c.pib+" milhoes de US$\nPontos Turisticos: "+c.pontos_turisticos+"\nDensidade Populacional: "+fmt(c.densidade_populacional)+" hab/km2\nPIB per capita: "+fmt(c.pib_per_capita)+" US$\nSuper Poder: "+c.super_poder+"\n-----------------\n");}
+function vencedor(rotulo,v1,v2,menor,c1,c2){
+ if(v1===v2){print(rotulo+": Empate!\n");return;}
+ var ganha1=menor?v1<v2:v1>v2;
+ print(rotulo+": Vencedor -> "+(ganha1?c1.nome_cidade:c2.nome_cidade)+"\n");}
+function comparar(c1,c2){
+ print("\n--- Resultado da Comparacao ---\nComparando "+c1.nome_cidade+" (Carta 1) vs "+c2.nome_cidade+" (Carta 2)\n\n");
+ vencedor("Populacao",c1.populacao,c2.populacao,false,c1,c2);
+ vencedor("Area",c1.area,c2.area,false,c1,c2);
+ vencedor("PIB",c1.pib,c2.pib,false,c1,c2);
+ vencedor("Pontos Turisticos",c1.pontos_turisticos,c2.pontos_turisticos,false,c1,c2);
+ vencedor("Densidade Populacional",c1.densidade_populacional,c2.densidade_populacional,true,c1,c2);
+ vencedor("PIB per capita",c1.pib_per_capita,c2.pib_per_capita,false,c1,c2);
+ vencedor("Super Poder",c1.super_poder,c2.super_poder,false,c1,c2);
+ print("-------------------------------\n\nDigite qualquer coisa para jogar de novo.\n");etapa='fim';}
+function pedir(e,texto){etapa=e;print(texto);input.focus();}
+function novoCadastro(){
+ if(cartas.length>=MAX){print("Limite de cartas atingido.\n");return finalizar();}
+ atual={};print("\n--- Cadastro da Carta "+(cartas.length+1)+" ---\n");pedir('cidade',"Nome da cidade: ");}
+function finalizar(){
+ print("--- Cartas Cadastradas ---\n");
+ cartas.forEach(function(c,i){exibir(c,i+1);});
+ if(cartas.length>=2){print("\n--- Modo de Comparacao ---\nEscolha duas cartas para comparar (1 a "+cartas.length+").\n");pedir('indice1',"Indice da primeira carta: ");}
+ else{print("\nVoce precisa de pelo menos 2 cartas para iniciar o modo de comparacao.\n\nDigite qualquer coisa para jogar de novo.\n");etapa='fim';}}
+function numero(v){return Number(String(v).replace(/\./g,'').replace(',','.'));}
+function inteiro(v){var n=numero(v);return isFinite(n)?Math.trunc(n):NaN;}
+function reiniciar(){cartas=[];atual=null;indice1=null;term.textContent='';
+ print("Bem-vindo ao Super Trunfo - Paises!\nVamos cadastrar suas cartas. Voce pode cadastrar ate "+MAX+" cartas.\n");
+ novoCadastro();}
+form.addEventListener('submit',function(ev){ev.preventDefault();
+ var v=input.value.trim();input.value='';print(v+"\n");
+ if(etapa==='fim'){reiniciar();return;}
+ if(etapa==='cidade'){if(!v)return pedir('cidade',"Nome da cidade: ");atual.nome_cidade=v.slice(0,49);pedir('pais',"Nome do pais: ");}
+ else if(etapa==='pais'){if(!v)return pedir('pais',"Nome do pais: ");atual.nome_pais=v.slice(0,49);pedir('populacao',"Populacao (Ex: 1000000): ");}
+ else if(etapa==='populacao'){var n=inteiro(v);if(!isFinite(n)||n<=0)return pedir('populacao',"Valor invalido. Populacao (Ex: 1000000): ");atual.populacao=n;pedir('area',"Area (km2): ");}
+ else if(etapa==='area'){var a=numero(v);if(!isFinite(a)||a<=0)return pedir('area',"Valor invalido. Area (km2): ");atual.area=a;pedir('pib',"PIB (milhoes de US$): ");}
+ else if(etapa==='pib'){var p=inteiro(v);if(!isFinite(p)||p<0)return pedir('pib',"Valor invalido. PIB (milhoes de US$): ");atual.pib=p;pedir('pontos',"Pontos turisticos: ");}
+ else if(etapa==='pontos'){var pt=inteiro(v);if(!isFinite(pt)||pt<0)return pedir('pontos',"Valor invalido. Pontos turisticos: ");
+   atual.pontos_turisticos=pt;
+   atual.densidade_populacional=atual.populacao/atual.area;
+   atual.pib_per_capita=atual.pib/atual.populacao;
+   atual.super_poder=atual.populacao+Math.trunc(atual.area)+atual.pib+atual.pontos_turisticos;
+   cartas.push(atual);atual=null;
+   if(cartas.length>=MAX){print("\nLimite de cartas atingido.\n");finalizar();}
+   else pedir('continuar',"\nDeseja cadastrar outra carta? (s/n): ");}
+ else if(etapa==='continuar'){print("\n");if(v==='s'||v==='S')novoCadastro();else finalizar();}
+ else if(etapa==='indice1'){var i1=inteiro(v);if(!isFinite(i1))return pedir('indice1',"Indice da primeira carta: ");indice1=i1;pedir('indice2',"Indice da segunda carta: ");}
+ else if(etapa==='indice2'){var i2=inteiro(v);
+   if(indice1>=1&&indice1<=cartas.length&&i2>=1&&i2<=cartas.length)comparar(cartas[indice1-1],cartas[i2-1]);
+   else{print("\nIndices invalidos. Por favor, reinicie o programa e tente novamente.\n\nDigite qualquer coisa para jogar de novo.\n");etapa='fim';}}
+});
+document.getElementById('term-restart').addEventListener('click',reiniciar);
+reiniciar();
+})();
+</script>
+<h2>Código-fonte original — cadastro_carta.c</h2>
+<pre><code>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 

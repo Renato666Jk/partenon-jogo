@@ -630,6 +630,27 @@ canvas {
 
 
 
+
+/* Correções da demo: responsivo no celular + tabela rolável + resultados só no fim */
+.table-container{overflow-x:auto}
+#speed-final-results:not(.hide){display:grid}
+@media (max-width:900px){
+ body{flex-direction:column}
+ .sidebar{width:100%;padding:16px 0 8px}
+ .logo{margin-bottom:14px;padding:0 18px}
+ nav{flex-direction:row;flex-wrap:wrap}
+ nav a{padding:10px 14px;border-left:none;border-bottom:3px solid transparent}
+ nav a:hover,nav a.active{border-left:none;border-bottom:3px solid var(--primary)}
+ .content{padding:22px 14px;overflow:visible}
+ header{flex-wrap:wrap;gap:14px;margin-bottom:22px}
+ header h1{font-size:26px}
+ .stats-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .charts-grid{grid-template-columns:1fr;gap:16px}
+ .radar-box{width:min(320px,88vw);height:min(320px,88vw)}
+ table{min-width:640px}
+ .speed-card{width:calc(100vw - 32px);max-width:480px;padding:24px 16px;box-sizing:border-box}
+}
+@media (max-width:480px){.stats-grid{grid-template-columns:1fr}}
 </style>
     <!-- DEMO ESTÁTICA: mock mínimo das rotas Flask de app.py (/api/*) com dados de EXEMPLO rotulados.
          HTML/CSS/JS abaixo são os originais de Renato666Jk/Wi-Fi-Analyzer-Pro-Security-Dashboard. -->
@@ -673,7 +694,7 @@ canvas {
         };
         // /api/export original (CSV do app.py): na demo, gera o mesmo CSV a partir dos dados de exemplo.
         document.addEventListener("DOMContentLoaded", function () {
-            var link = document.querySelector('a[href="/api/export"]');
+            var link = document.getElementById('export-csv');
             if (!link) return;
             link.addEventListener("click", function (e) {
                 e.preventDefault();
@@ -706,13 +727,13 @@ canvas {
             <h2>Analyzer Pro</h2>
         </div>
         <nav>
-            <a href="#" id="menu-radar" onclick="switchTab('radar')" class="active">Radar Wi-Fi</a>
-            <a href="#" id="menu-lan" onclick="switchTab('lan')">Scanner Câmeras LAN <span class="badge badge-red"
+            <a href="#" id="menu-radar" onclick="switchTab('radar');return false" class="active">Radar Wi-Fi</a>
+            <a href="#" id="menu-lan" onclick="switchTab('lan');return false">Scanner Câmeras LAN <span class="badge badge-red"
                     style="font-size: 10px; padding: 2px 6px; margin-left: 5px;">NOVO!</span></a>
-            <a href="/api/export" target="_blank"
+            <a href="#" id="export-csv"
                 onclick="setTimeout(() => { if(document.getElementById('stat-total').innerText === '0') alert('Você deve apertar o botão de Escanear primeiro!')}, 100)">Exportar
                 Excel (CSV)</a>
-            <a href="#" onclick="alert('Em breve: Configurações de Senhas de Roteadores')">Configurações</a>
+            <a href="#" onclick="alert('Em breve: Configurações de Senhas de Roteadores');return false">Configurações</a>
         </nav>
     </div>
 
@@ -867,7 +888,7 @@ canvas {
             <div class="speed-unit" id="speed-label-unit">Calculando...</div>
             
             <!-- Linha de Resultados Finais -->
-            <div id="speed-final-results" class="hide" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div id="speed-final-results" class="hide" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); grid-template-columns: 1fr 1fr; gap: 15px;">
                 <div style="text-align: left;">
                     <small style="color: var(--text-muted); display: block;">Download Total</small>
                     <strong id="final-down" style="color: var(--green); font-size: 18px;">--</strong>
@@ -945,7 +966,7 @@ canvas {
                             </td>
                             <td>
                                 <div style="display: flex; gap: 8px;">
-                                    <a href="${dev.url}" target="_blank" style="text-decoration: none;">
+                                    <a href="#" onclick="alert('Demo: acesso ao dispositivo só na rede local, com o app.py rodando.');return false" style="text-decoration: none;">
                                         <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;">Acessar</button>
                                     </a>
                                     <button class="btn-primary" style="padding: 8px 16px; font-size: 13px; background-color: var(--yellow-text);" onclick="auditDevice('${dev.ip}')">Auditar Falhas</button>
@@ -990,7 +1011,7 @@ canvas {
             // Estado visual de carregamento UI
             btn.classList.add('loading');
             spinner.classList.remove('hide');
-            tbody.innerHTML = `<tr><td colspan="4" class="text-center">Escaneando o ambiente ao seu redor... (Isso leva cerca de 5 segundos)</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center">Escaneando o ambiente ao seu redor... (Isso leva cerca de 5 segundos)</td></tr>`;
 
             try {
                 // Chama a API Python escondida por baixo dos panos!
@@ -1004,10 +1025,10 @@ canvas {
                     updateCharts(data.networks);
                     updateRadar(data.networks); // Chama o novo radar visual
                 } else {
-                    tbody.innerHTML = `<tr><td colspan="4" class="text-center text-red">Erro retornado pelo Python: ${data.error}</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="5" class="text-center text-red">Erro retornado pelo Python: ${data.error}</td></tr>`;
                 }
             } catch (err) {
-                tbody.innerHTML = `<tr><td colspan="4" class="text-center text-red">Erro interno. O Backend Python (Flask) não está rodando!</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-red">Erro interno. O Backend Python (Flask) não está rodando!</td></tr>`;
             } finally {
                 // Remove o modo loading e devolve a tela pro usuario
                 btn.classList.remove('loading');
@@ -1015,12 +1036,13 @@ canvas {
             }
         }
 
+        function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
         function updateTable(networks) {
             const tbody = document.getElementById('table-body');
             tbody.innerHTML = '';
 
             if (networks.length === 0) {
-                tbody.innerHTML = `<tr class="empty-state"><td colspan="4">Nenhuma rede vizinha encontrada.</td></tr>`;
+                tbody.innerHTML = `<tr class="empty-state"><td colspan="5">Nenhuma rede vizinha encontrada.</td></tr>`;
                 return;
             }
 
@@ -1038,15 +1060,15 @@ canvas {
                     net.security.level === 'Vulneravel' ? 'badge-red' : 'badge-yellow';
 
                 row.innerHTML = `
-                    <td><strong>${net.ssid}</strong></td>
+                    <td><strong>${esc(net.ssid)}</strong></td>
                     <td>
                         <div class="col-stack">
-                            <span>${net.fabricante}</span>
-                            <small>${net.bssid}</small>
+                            <span>${esc(net.fabricante)}</span>
+                            <small>${esc(net.bssid)}</small>
                         </div>
                     </td>
                     <td>
-                        <span class="badge ${secBadgeClass}">${net.security.protocol}</span>
+                        <span class="badge ${secBadgeClass}">${esc(net.security.protocol)}</span>
                     </td>
                     <td>
                         <div class="signal-wrapper">
@@ -1057,9 +1079,10 @@ canvas {
                         </div>
                     </td>
                     <td>
-                        <button class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick='openSpeedtest(${JSON.stringify(net)})'>🛠️ Testar</button>
+                        <button class="btn-primary btn-testar" style="padding: 6px 12px; font-size: 12px;">🛠️ Testar</button>
                     </td>
                 `;
+                row.querySelector('.btn-testar').addEventListener('click', () => openSpeedtest(net));
                 tbody.appendChild(row);
             });
         }
@@ -1071,7 +1094,7 @@ canvas {
         }
 
         function updateCharts(networks) {
-            // Mostra a grade de graficos que comeca escondida
+            if (typeof Chart === 'undefined') return; // CDN indisponível: segue sem gráficos
             document.getElementById('charts-container').classList.remove('hide');
 
             // Grafico 1: Pizza de Seguranca
@@ -1241,6 +1264,7 @@ canvas {
 
         // --- FUNÇÕES DO VELOCÍMETRO DE AUDITORIA ---
         let speedInterval = null;
+        let speedTimeouts = [];
 
         function openSpeedtest(net) {
             const modal = document.getElementById('speed-modal');
@@ -1280,13 +1304,15 @@ canvas {
                 }
             }, 80);
 
+            speedTimeouts.forEach(clearTimeout); speedTimeouts = [];
+            clearInterval(speedInterval);
             // Sequência de fases
-            setTimeout(() => {
+            speedTimeouts.push(setTimeout(() => {
                 phase = 'up';
                 current = 0;
                 labelUnit.innerText = "Testando Upload...";
                 
-                setTimeout(() => {
+                speedTimeouts.push(setTimeout(() => {
                     // Finaliza Teste
                     clearInterval(speedInterval);
                     phase = 'final';
@@ -1300,8 +1326,8 @@ canvas {
                     document.getElementById('final-total').innerText = `${(targetDown + targetUp).toFixed(1)} Mbps`;
                     finalResults.classList.remove('hide');
                     
-                }, 4000); // 4 seg de Upload
-            }, 4000); // 4 seg de Download
+                }, 4000)); // 4 seg de Upload
+            }, 4000)); // 4 seg de Download
         }
 
         function closeSpeedModal() {
@@ -1309,6 +1335,7 @@ canvas {
             const needle = document.getElementById('speed-needle');
             
             clearInterval(speedInterval);
+            speedTimeouts.forEach(clearTimeout); speedTimeouts = [];
             modal.classList.remove('show');
             needle.style.transform = 'rotate(-90deg)';
         }
