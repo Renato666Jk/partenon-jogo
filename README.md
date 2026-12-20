@@ -169,7 +169,7 @@ Ao publicar uma nova versão, o cache do service worker (`pwa/sw.js`) é version
 
 ## 👨‍💻 Quem criou
 
-**Renato Machado** — desenvolvedor full-stack júnior e engenheiro de IA aplicada, de Porto Alegre (RS), cofundador da **Alpha Nova Sistemas de Software**.
+**Renato Machado** — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada, de Porto Alegre (RS), cofundador da **Alpha Nova Sistemas de Software**.
 
 - GitHub: [@Renato666Jk](https://github.com/Renato666Jk)
 - LinkedIn: [renatomachado8792](https://www.linkedin.com/in/renatomachado8792)
