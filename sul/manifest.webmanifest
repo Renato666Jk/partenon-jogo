@@ -1,0 +1,13 @@
+{
+ "name": "O Sul é Meu País — O Jogo das Três Estrelas",
+ "short_name": "Sul é Meu País",
+ "description": "Jogo educativo de plataforma e quiz pelas 25 cidades do Sul: PR, SC e RS.",
+ "lang": "pt-BR",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#041e49",
+ "theme_color": "#08306e",
+ "icons": []
+}
