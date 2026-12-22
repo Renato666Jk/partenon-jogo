@@ -38,7 +38,9 @@ body.playing canvas{flex:none;width:100%;height:auto;aspect-ratio:16/9;max-heigh
 #infoCard button{width:100%;margin:8px 0 0;background:#083a9e;color:#fff}
 body.playing #hud{margin:4px 0;text-align:center;font-size:16px;flex:none}
 body.playing .controls{flex:none;margin-top:2px;padding-bottom:env(safe-area-inset-bottom)}
-body.playing .controls button{font-size:30px;padding:16px 30px;min-width:84px;min-height:68px;border-radius:16px}
+body.playing .controls button{font-size:13px;padding:6px 8px;min-width:0;min-height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;overflow:hidden}
+body.playing .controls .ic{font-size:21px;line-height:1}
+body.playing #bL,body.playing #bR{font-size:22px}
 body.playing #game>p:last-child{display:none}
 body.playing #quiz{max-height:58dvh;overflow-y:auto;margin:6px 0}
 body.playing #quiz .guide img{height:64px!important}
@@ -60,9 +62,11 @@ body.playing #quiz .guide img{height:64px!important}
  body.playing #gFact{max-height:13dvh;font-size:13px}
  body.playing canvas{aspect-ratio:10/9;max-height:54dvh}
  body.playing #hud{font-size:15px}
- body.playing .controls{display:grid;grid-template-columns:.72fr .72fr 1.12fr .92fr .92fr 1.12fr;gap:8px}
+ body.playing .controls{display:grid;grid-template-columns:.62fr .62fr 1.08fr .94fr .94fr 1fr;gap:6px;width:100%}
  body.playing .controls>div{display:contents}
- body.playing .controls button{min-width:0;width:100%;margin:0;padding:18px 6px;font-size:28px;min-height:72px}
+ body.playing .controls button{min-width:0;width:100%;margin:0;padding:5px 2px;font-size:12px;min-height:56px;height:56px}
+ body.playing .controls .ic{font-size:20px}
+ body.playing #bL,body.playing #bR{font-size:20px}
  #infoCard p{font-size:16px}
 }
 /* --- celular deitado: SÓ o jogo ocupando a tela + botões por cima --- */
@@ -71,8 +75,12 @@ body.playing #quiz .guide img{height:64px!important}
  body.playing #gTitle,body.playing #game .guide,body.playing #hud,body.playing .kbdHint,body.playing #mapBtn{display:none!important}
  body.playing #stage{position:fixed;inset:0;z-index:1}
  body.playing canvas{width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;border:0;border-radius:0;margin:0}
- body.playing .controls{position:fixed;left:0;right:0;bottom:0;z-index:3;margin:0;padding:0 14px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
- body.playing .controls button{pointer-events:auto;background:#ffffffd9;font-size:26px;padding:14px 26px;min-width:76px;min-height:60px;box-shadow:0 4px 16px #0007}
+ body.playing .controls{position:fixed;left:0;right:0;bottom:0;z-index:3;margin:0;padding:0 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none;display:flex;align-items:flex-end;gap:8px}
+ body.playing .controls>div{display:flex;gap:8px;margin-right:auto}
+ body.playing .controls button{pointer-events:auto;background:#ffffffc9;font-size:11px;padding:4px 2px;width:66px;height:52px;min-height:52px;margin:0;box-shadow:0 4px 16px #0007}
+ body.playing .controls .ic{font-size:19px}
+ body.playing #bL,body.playing #bR{width:56px;height:56px;font-size:20px}
+ body.playing #bJ{width:72px;height:58px}
  #infoCard{inset:auto 12px 84px 12px;max-height:62dvh;overflow-y:auto}
  body.playing.quizzing #stage,body.playing.quizzing .controls{display:none!important}
  body.playing.quizzing #quiz{position:fixed;inset:0;z-index:4;max-height:none;margin:0;border-radius:0;overflow-y:auto}
@@ -130,7 +138,7 @@ body.playing #quiz .guide img{height:64px!important}
 <h2 id="gTitle"></h2><div class="guide"><img class="mascotImg" alt="Mascote guia" style="height:110px"><div class="balloon" id="gFact"></div></div>
 <div id="stage"><canvas id="cv" width="960" height="540"></canvas><div id="infoCard" class="hidden"></div></div>
 <p id="hud" style="font-weight:800"></p>
-<div class="controls"><div><button id="bL">◀</button><button id="bR">▶</button></div><button id="bF">★ Bandeira</button><button id="bM">🐂 Manada</button><button id="bB">🚀 Bazuca</button><button id="bJ">⬆ Pular</button></div>
+<div class="controls"><div><button id="bL">◀</button><button id="bR">▶</button></div><button id="bF"><span class="ic">★</span><span>Bandeira</span></button><button id="bM"><span class="ic">🐂</span><span>Manada</span></button><button id="bB"><span class="ic">🚀</span><span>Bazuca</span></button><button id="bJ"><span class="ic">⬆</span><span>Pular</span></button></div>
 <p class="kbdHint"><small>Teclado: setas ou A/D para andar, espaço/W para pular, F ou X para jogar a bandeira, M para soltar a manada de bois, B para atirar com a bazuca. Colete as 3 estrelas e chegue à bandeira azul. Cavalo, helicóptero, tanque e manada só comprando na Loja do Sul com pontos.</small></p>
 <div id="quiz" class="card quiz hidden"></div>
 <p id="mapBtn"><button class="alt" onclick="showMap()">← Mapa</button></p></section>
