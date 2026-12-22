@@ -255,7 +255,7 @@ function loop(){raf=requestAnimationFrame(loop);if(!cur||paused)return;const p=p
   if(v.fleeing){v.x+=v.dir*5.2;v.dist+=5.2;if(v.x<-180||v.x>2780)v.alive=false;return}
   v.x+=v.dir*v.vel;v.dist+=v.vel;if(v.x<v.min||v.x>v.max)v.dir*=-1;
   if(Math.abs(p.x+31-(v.x+26))<48&&p.y+p.h>v.y&&p.y<v.y+v.h){
-   if(vehicle=='tank'){v.fleeing=true;v.dir=p.face;v.frase='Ai! O tanque do Sul!';prog.points+=10;saveProg()}
+   if(vehicle=='tank'){v.fleeing=true;v.dir=p.face;v.frase='Basta de Brasília!';prog.points+=10;saveProg();if(!blasts.some(b=>b.t<14))blasts.push({x:v.x+26,y:v.y+10,t:0,face:p.face})}
    else if(vehicle=='heli'){}
    else if(p.vy>2&&p.y+p.h<v.y+42){v.fleeing=true;v.dir=p.face;v.frase='Ai! A bandeira do Sul!';prog.points+=10;saveProg();p.vy=-11}
    else if(Date.now()>invuln){hearts--;invuln=Date.now()+1800;p.vx=-p.face*3;if(hearts<=0){hearts=5;p.x=60;p.y=300;p.vx=0}}}});

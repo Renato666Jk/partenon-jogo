@@ -46,7 +46,7 @@ mascote do mapa PR/SC/RS como guia da jornada.
   Loja do Sul por 30 pontos** — comprando, você começa a próxima fase já
   montado, mais rápido e pulando mais alto. Na loja também há
   **helicóptero (80 pontos)** para voar por cima da multidão, **tanque de
-  guerra (120 pontos)** que espanta os militantes ao encostar, **bazuca
+  guerra (120 pontos)** que ao encostar nos militantes ativa o “Basta de Brasília” e espanta a multidão, **bazuca
   “Basta de Brasília” (90 pontos, 5 tiros)** com a frase escrita no tiro e
   o **ataque do gaudério (60 pontos)** — a manada de bois que atravessa a
   fase e põe a multidão para fugir, desbloqueada só depois de comprar o
