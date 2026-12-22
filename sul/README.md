@@ -1,0 +1,83 @@
+# O Sul é Meu País — O Jogo das Três Estrelas ★★★
+
+Jogo educativo em **PWA** (instalável no celular e jogável offline), criado por
+**Renato Machado** — Desenvolvedor Full-Stack e Engenheiro de IA Aplicada —
+como trabalho voluntário de divulgação da história, da cultura e das ideias
+do movimento **O Sul é Meu País**.
+
+▶️ **Jogar agora:** https://renato666jk.github.io/partenon-jogo/sul/
+
+## A proposta
+
+Conscientizar e atrair pessoas para o movimento que defende a emancipação
+política e administrativa dos três estados do Sul — **Paraná, Santa Catarina
+e Rio Grande do Sul** — de forma leve e educativa, no mesmo estilo do jogo
+*Partenon Literário: Uma Jornada de Conhecimento*.
+
+A identidade visual segue as cores reais do movimento: **azul e branco**,
+com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
+mascote do mapa PR/SC/RS como guia da jornada.
+
+## Como o jogo funciona
+
+- **25 fases** pelas cidades históricas dos três estados (Lapa, Laguna,
+  Morretes, São Francisco do Sul, Antonina, Joinville, Ponta Grossa,
+  Blumenau, Foz do Iguaçu, Pomerode, Londrina, Lages, Maringá, Itajaí,
+  Paranaguá, Urussanga…), com **uma capital a cada três fases** — Curitiba,
+  Florianópolis e Porto Alegre se revezando. A fase final é na Orla do Guaíba.
+- **Personagens:** o jogador escolhe entre **O Sulista** e **A Sulista**, com
+  animação de caminhada, pulo e queda.
+- **Mascote guia:** o mascote azul do mapa dos três estados apresenta cada
+  cidade, acompanha o quiz e conta o que o movimento defende.
+- **Plataforma:** em cada fase, colete as **3 estrelas** e chegue à bandeira
+  azul. A cada estrela coletada, aparece um cartão com uma informação sobre
+  o movimento e o que ele defende (autodeterminação, bandeira, fundação em
+  1992 em Laguna, impostos, cultura sulista, autonomia…).
+- **Vilões:** uma **multidão de militantes contra o movimento** (sem nome de
+  partido) patrulha as fases com cartazes “CONTRA O SUL!”. Pule sobre eles
+  para derrotá-los; encostar de lado tira coração.
+- **Cavalo:** em cada fase há um cavalo esperando — basta **encostar nele
+  para montar** e cavalgar mais rápido e pular mais alto até o fim da fase.
+- **Quiz:** ao concluir a fase, duas perguntas — uma sobre a história do
+  lugar e outra sobre o movimento. São **50 perguntas** no total.
+- **Progresso salvo** no aparelho: complete uma fase para liberar a próxima.
+- **Contribuição voluntária:** no início, no fim do jogo e ao final de cada
+  fase há o convite para contribuir com **R$ 20 via Pix** (QR Code
+  escaneável e Pix copia e cola), para manter o jogo no ar e continuar
+  conscientizando sobre o movimento.
+
+## Tecnologia
+
+- HTML5, CSS e JavaScript puro (Canvas 2D), sem framework.
+- PWA com `manifest.webmanifest` e service worker: instalável na tela
+  inicial e jogável offline após a primeira abertura.
+- Artes das 25 fases (uma paisagem única por cidade, sem repetição),
+  sprites dos personagens, do cavalo e dos militantes embutidos no jogo.
+- Controles por botões na tela (celular em pé ou deitado, em tela cheia) e
+  por teclado (setas ou A/D para andar, espaço/W para pular).
+- Publicado com GitHub Pages.
+
+## Como rodar localmente
+
+```bash
+git clone https://github.com/Renato666Jk/partenon-jogo.git
+cd partenon-jogo/sul
+python3 -m http.server 8000
+# abra http://localhost:8000
+```
+
+## Autor
+
+**Renato Machado** — Desenvolvedor Full-Stack, Engenheiro de IA Aplicada e
+analista de dados. Cofundador da Alpha Nova Sistemas de Software e fundador
+da Tendyaaz (Radar Agtech Brasil 2022).
+
+- GitHub: https://github.com/Renato666Jk
+- Portfólio: https://renato666jk.github.io/partenon-jogo/portfolio/
+- LinkedIn: https://www.linkedin.com/in/renatomachado8792
+- Instagram: https://www.instagram.com/renatomachado199
+
+---
+
+*Trabalho voluntário, sem fins lucrativos, feito para divulgar a história e
+a cultura do Sul. O Sul é o nosso país! ★★★*
