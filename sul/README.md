@@ -33,11 +33,17 @@ mascote do mapa PR/SC/RS como guia da jornada.
   azul. A cada estrela coletada, aparece um cartão com uma informação sobre
   o movimento e o que ele defende (autodeterminação, bandeira, fundação em
   1992 em Laguna, impostos, cultura sulista, autonomia…).
-- **Vilões:** uma **multidão de militantes contra o movimento** (sem nome de
-  partido) patrulha as fases com cartazes “CONTRA O SUL!”. Pule sobre eles
-  para derrotá-los; encostar de lado tira coração.
-- **Cavalo:** em cada fase há um cavalo esperando — basta **encostar nele
-  para montar** e cavalgar mais rápido e pular mais alto até o fim da fase.
+- **Vilões:** uma **multidão variada de militantes contra o movimento** —
+  homens, mulheres, jovens e idosos, todos diferentes (sem nome de partido) —
+  patrulha as fases com cartazes “CONTRA O SUL!” e balõezinhos como
+  “Abaixo o movimento!”. A arma secreta do Sulista e da Sulista é **jogar
+  bandeiras azuis do movimento** neles (botão ★ Bandeira ou tecla F/X):
+  quem é atingido **foge** da fase. Encostar de lado tira coração.
+- **Pontos e Loja do Sul:** colete estrelas (+5), faça militantes fugirem
+  com bandeiras (+10), acerte o quiz (+10) e conclua fases (+20). O
+  **cavalo não aparece solto na fase**: ele só pode ser **comprado na
+  Loja do Sul por 30 pontos** — comprando, você começa a próxima fase já
+  montado, mais rápido e pulando mais alto.
 - **Quiz:** ao concluir a fase, duas perguntas — uma sobre a história do
   lugar e outra sobre o movimento. São **50 perguntas** no total.
 - **Progresso salvo** no aparelho: complete uma fase para liberar a próxima.
@@ -54,7 +60,7 @@ mascote do mapa PR/SC/RS como guia da jornada.
 - Artes das 25 fases (uma paisagem única por cidade, sem repetição),
   sprites dos personagens, do cavalo e dos militantes embutidos no jogo.
 - Controles por botões na tela (celular em pé ou deitado, em tela cheia) e
-  por teclado (setas ou A/D para andar, espaço/W para pular).
+  por teclado (setas ou A/D para andar, espaço/W para pular, F/X para jogar bandeiras).
 - Publicado com GitHub Pages.
 
 ## Como rodar localmente
