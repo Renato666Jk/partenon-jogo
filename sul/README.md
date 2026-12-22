@@ -44,7 +44,13 @@ mascote do mapa PR/SC/RS como guia da jornada.
   com bandeiras (+10), acerte o quiz (+10) e conclua fases (+20). O
   **cavalo não aparece solto na fase**: ele só pode ser **comprado na
   Loja do Sul por 30 pontos** — comprando, você começa a próxima fase já
-  montado, mais rápido e pulando mais alto.
+  montado, mais rápido e pulando mais alto. Na loja também há
+  **helicóptero (80 pontos)** para voar por cima da multidão, **tanque de
+  guerra (120 pontos)** que espanta os militantes ao encostar, **bazuca
+  “Basta de Brasília” (90 pontos, 5 tiros)** com a frase escrita no tiro e
+  o **ataque do gaudério (60 pontos)** — a manada de bois que atravessa a
+  fase e põe a multidão para fugir, desbloqueada só depois de comprar o
+  cavalo. Os tiros de bandeira têm alcance longo.
 - **Quiz:** ao concluir a fase, duas perguntas — uma sobre a história do
   lugar e outra sobre o movimento. São **50 perguntas** no total.
 - **Progresso salvo** no aparelho: complete uma fase para liberar a próxima.
@@ -59,9 +65,9 @@ mascote do mapa PR/SC/RS como guia da jornada.
 - PWA com `manifest.webmanifest` e service worker: instalável na tela
   inicial e jogável offline após a primeira abertura.
 - Artes das 25 fases (uma paisagem única por cidade, sem repetição),
-  sprites dos personagens, do cavalo e dos militantes embutidos no jogo.
+  sprites animados dos personagens, da multidão em protesto, do cavalo, do helicóptero, do tanque, da manada e da bazuca embutidos no jogo.
 - Controles por botões na tela (celular em pé ou deitado, em tela cheia) e
-  por teclado (setas ou A/D para andar, espaço/W para pular, F/X para jogar bandeiras).
+  por teclado (setas ou A/D para andar, espaço/W para pular, F/X para jogar bandeiras, M para a manada, B para a bazuca).
 - Publicado com GitHub Pages.
 
 ## Como rodar localmente
